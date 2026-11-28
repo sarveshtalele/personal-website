@@ -48,7 +48,7 @@ highlights:
     linkLabel: Read on arXiv
   - title: Open-source educator
     icon: book
-    description: My Claude exam guide is my most-starred project on GitHub, and the 360 practice questions here are free.
+    description: My open-source Claude exam guide is my most-starred project on GitHub.
     href: https://github.com/sarveshtalele/claude-architect-exam-guide
     linkLabel: View the repo
 ---

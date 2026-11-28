@@ -14,156 +14,271 @@
 [![arXiv](https://img.shields.io/badge/arXiv-2604.09685-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2604.09685)
 
 Personal website of **Sarvesh Talele**, AI Engineer and Claude Certified Architect: portfolio, evidence-backed
-dashboard, a newsletter, and a free Claude Certified Architect (CCAR-F) mock exam with 360 practice questions
-(also as downloadable PDFs).
+dashboard, and **Sarvesh's AI Newsletter**.
 
-**Everything on the site is generated from Markdown.** Edit a `.md` file, push, and every card, page, tag, feed,
-search entry, and dashboard tile that depends on it updates on the next deploy.
-
-**Publishing a newsletter article?** Read [HOW-TO-PUBLISH.md](HOW-TO-PUBLISH.md): five steps, all on github.com.
-**What lives where?** [content/README.md](content/README.md).
+**Everything on the site comes from Markdown files in [`content/`](content).** You never need to touch code. Change a
+file, open a pull request, merge it, and the site updates itself about two minutes later.
 
 ---
 
-## Pages
+## Contents
 
-| Route                                                                                                                                                      | What it shows                                                                                                                                                                                                                                                                                                                | Source of truth                                                     |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `/`                                                                                                                                                        | Space voyage: a first-person Three.js flight (lazy-loaded, CSS sky fallback). Scrolling is the throttle; each chapter is a world you pass, ending in open deep space, with cockpit readouts and an optional soundtrack (off by default)                                                                                      | profile, dashboard, project settings, newsletter, media, experience |
-| `/dashboard`                                                                                                                                               | Recruiter view: every metric links to proof, live GitHub stats, verified badges, credentials, research                                                                                                                                                                                                                       | `dashboard/metrics.md` + GitHub API + certifications + publications |
-| `/projects`                                                                                                                                                | Every public repo, pinned first; search, category + language filters, sort by stars/forks/updated/name                                                                                                                                                                                                                       | GitHub API + `project-settings/projects.md`                         |
-| `/newsletter`, `/newsletter/archive`, `/newsletter/notes`, `/newsletter/products`, `/newsletter/about`, `/newsletter/<slug>`, `/newsletter/topics/<topic>` | Sarvesh's AI Newsletter: path hero with 3D step cards (from curious to certified), featured article + latest list, reading-list notes, topic shelves; archive with search, multi-topic filters, sort, year, grid/list, pagination; Topmate products; Substack-style article page. Dark by default, optional light paper mode | `newsletter/<slug>/index.md`, `products/products.md`                |
-| `/claude` (Claude Prep)                                                                                                                                    | Both Anthropic badges (verify on Credly), practice hub, study guides                                                                                                                                                                                                                                                         | certifications + `claude/exams/*.md`                                |
-| `/claude/foundations`                                                                                                                                      | CCAR-F guide: glance, domains, scenarios, mental model, resources                                                                                                                                                                                                                                                            | `claude/exams/foundations.md`                                       |
-| `/claude/quiz`                                                                                                                                             | Timed 60-question mock exam (scored by domain) + untimed practice                                                                                                                                                                                                                                                            | `claude/questions/*.md` (`mock: true`)                              |
-| `/claude/review`                                                                                                                                           | All 360 questions grouped by task statement, test mode, doc links, PDF downloads (Study + Practice editions)                                                                                                                                                                                                                 | `claude/questions/*.md`                                             |
-| `/about`, `/experience`, `/certifications`, `/publications`, `/contact`                                                                                    | Story, timeline, badges, papers, channels                                                                                                                                                                                                                                                                                    | profile, experience, certifications, publications                   |
+1. [The 30-second version](#the-30-second-version)
+2. [Publish a new newsletter article](#1-publish-a-new-newsletter-article)
+3. [Covers: what readers and LinkedIn see](#2-covers-what-readers-and-linkedin-see)
+4. [Images inside an article](#3-images-inside-an-article)
+5. [Drafts, edits and taking an article down](#4-drafts-edits-and-taking-an-article-down)
+6. [Add a note to your reading list](#5-add-a-note-to-your-reading-list)
+7. [Update products, podcasts and your profile](#6-update-products-podcasts-and-your-profile)
+8. [Approving changes (pull requests)](#7-approving-changes-pull-requests)
+9. [One-time setup: protect `main`](#8-one-time-setup-protect-main)
+10. [When something goes wrong](#9-when-something-goes-wrong)
+11. [Working on your computer (optional)](#10-working-on-your-computer-optional)
+12. [Where everything lives](#where-everything-lives)
+13. [How the site works](#how-the-site-works)
 
-## Quick start
+---
+
+## The 30-second version
+
+| I want to…           | Do this                                                                                                                            |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Publish an article   | Create `content/newsletter/<article-name>/index.md` on github.com → commit to a **new branch** → open the pull request → **Merge** |
+| Add something I read | Edit `content/notes/notes.md`, add an item at the top → new branch → pull request → **Merge**                                      |
+| Fix a typo           | Open the file on github.com → pencil icon → fix → new branch → pull request → **Merge**                                            |
+| See what's live      | [sarveshtalele.org](https://sarveshtalele.org) (updates about 2 minutes after a merge)                                             |
+
+**Nothing goes live until you click Merge.** That's the approval.
+
+---
+
+## 1. Publish a new newsletter article
+
+Everything below works on **github.com** in your browser.
+
+1. Open [`content/newsletter/`](content/newsletter) in the repository.
+2. Click **Add file → Create new file**.
+3. In the name box, type `your-article-name/index.md`. Typing the `/` creates the folder. The folder name becomes the
+   web address: `sarveshtalele.org/newsletter/your-article-name`. Use lowercase words joined by dashes.
+4. Paste this at the very top, then write the article underneath in normal Markdown:
+
+   ```md
+   ---
+   title: 'Claude Code Hooks, Explained'
+   description: 'One or two sentences. Shown on the card, in Google, and when shared on LinkedIn.'
+   pubDate: 2026-12-05
+   tags: [Claude, Agents]
+   draft: false
+   ---
+
+   Your article starts here. Use ## for section headings; they become the article's table of contents.
+   ```
+
+5. Click **Commit changes…**, choose **"Create a new branch for this commit and start a pull request"**, and click
+   **Propose changes**, then **Create pull request**.
+6. Wait for the check **"Lint, type-check, validate content, build"** to turn green (about a minute).
+7. Click **Merge pull request** → **Confirm merge**. The article is live about two minutes later.
+
+### The fields at the top (frontmatter)
+
+| Field               | Required | What it does                                                                                                            |
+| ------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `title`             | yes      | The headline (up to 140 characters). Also printed on the generated cover.                                               |
+| `description`       | yes      | 1–2 sentences (up to 300). Shown on cards, in Google and in LinkedIn previews.                                          |
+| `pubDate`           | yes      | `YYYY-MM-DD`. Newest articles appear first.                                                                             |
+| `tags`              | no       | `[Claude, Career]`. The first tag is the topic on the cover and card; each tag gets a topic page and an archive filter. |
+| `seoTitle`          | no       | Shorter title for Google results (about 60 characters).                                                                 |
+| `coverTitle`        | no       | Shorter title just for the cover image, if the real one is long.                                                        |
+| `cover`, `coverAlt` | no       | Your own cover image instead of the generated one (see section 2).                                                      |
+| `linkedin`          | no       | Link to the LinkedIn post where you shared it. Adds a "Discuss on LinkedIn" button.                                     |
+| `canonical`         | no       | If the article first appeared elsewhere (e.g. Medium).                                                                  |
+| `updatedDate`       | no       | Set it when you make a real revision.                                                                                   |
+| `draft`             | no       | `true` keeps it off the live site, even after merging.                                                                  |
+
+### Already wrote it somewhere else?
+
+Markdown or MDX from other tools usually works as-is. Rename it `index.md` (or `index.mdx`), put it in its own folder,
+put its images in an `images/` folder next to it, and make sure the top has `title`, `description` and `pubDate`.
+Delete a `# Title` line at the very top if there is one; the page already shows the title.
+
+---
+
+## 2. Covers: what readers and LinkedIn see
+
+**You don't need to make a cover.** Every article gets one automatically in the site's deep-space style: your photo,
+the article title, its first tag as the topic, and "Sarvesh's AI Newsletter".
+
+- **Size:** 1920 × 1080, which is LinkedIn's recommended article/newsletter cover size.
+- **Where:** after the article is live, download it from `https://sarveshtalele.org/covers/<article-name>.png` and
+  upload the same image as the cover of your LinkedIn article or newsletter edition.
+- **On the site:** it's the image on every card, and the preview when someone shares the link. The article page itself
+  shows no cover, so readers go straight to the words.
+- **Title too long for the cover?** Add `coverTitle: 'Shorter version'` to the frontmatter.
+- **Want your own image instead?** Upload it to the article's `images/` folder, then add
+  `cover: ./images/your-image.png` and `coverAlt: 'What the image shows'`. Use 1920 × 1080 (16:9) and avoid putting
+  text near the edges.
+
+---
+
+## 3. Images inside an article
+
+1. Switch to your article's branch (the branch menu at the top-left of the file list), open the article's folder.
+2. **Add file → Upload files**, drag your images in, and name the folder by uploading them as `images/...`. Commit to
+   the same branch, so they join the same pull request.
+3. In the article text, add an image like this: `![What the image shows](./images/screenshot-1.png)`.
+
+The automatic check fails if an image the article mentions is missing, so you can't publish a broken image by
+accident. Images are resized and compressed for you.
+
+---
+
+## 4. Drafts, edits and taking an article down
+
+- **Not finished?** Leave the pull request open (nothing is published), or merge it with `draft: true`.
+- **Fixing an article:** open its `index.md`, click the pencil icon, edit, commit to a new branch, merge the pull
+  request. Add `updatedDate:` only for real revisions.
+- **Taking one down:** set `draft: true` (keeps the file) or delete its folder, then merge.
+
+---
+
+## 5. Add a note to your reading list
+
+Notes are links to other people's articles, papers or talks that you found useful. They show on the newsletter's
+**Notes** tab and in "From my reading list" on the newsletter home.
+
+Open [`content/notes/notes.md`](content/notes/notes.md), click the pencil icon, and add an item **at the top** of
+`items:` (keep the two-space indentation):
+
+```yaml
+- title: Building effective agents
+  url: https://www.anthropic.com/research/building-effective-agents
+  source: Anthropic
+  author: Erik Schluntz, Barry Zhang
+  added: 2026-12-05
+  note: The clearest explanation of when you need an agent and when a simple workflow is enough.
+  topics: [Agents, Claude]
+```
+
+Commit to a new branch, open the pull request, merge.
+
+---
+
+## 6. Update products, podcasts and your profile
+
+| To change…                                              | Edit                                                                                                                                                                          |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Topmate products (Products tab)                         | `content/products/products.md`: `title`, `type`, `price` (`Free`, `$6`, or `See price on Topmate`), `summary`, `includes`, `href`. `profile:` is also the "Get unstuck" step. |
+| Podcasts and talks                                      | `content/media/appearances.md`: add the YouTube **video ID** (the part after `v=`), title, show, date, summary. The thumbnail is automatic.                                   |
+| Name, headline, quote, socials, skills, About page text | `content/profile/sarvesh.md` (`about:` is the About page intro, highlights and certifications)                                                                                |
+| "How I build AI systems" steps and diagrams             | `content/profile/sarvesh.md` → `approach:` (each step's `diagram:` lists its layers bottom → top)                                                                             |
+| Newsletter name, tagline, about text                    | `content/profile/sarvesh.md` → `newsletter:`                                                                                                                                  |
+| Dashboard numbers                                       | `content/dashboard/metrics.md` (every number needs a `proof:` link)                                                                                                           |
+| Jobs, certifications, papers                            | `content/experience/`, `content/certifications/`, `content/publications/`                                                                                                     |
+| Pinned GitHub projects                                  | `content/project-settings/projects.md` → `pinned:`                                                                                                                            |
+
+Field-by-field details: [`docs/UPDATING.md`](docs/UPDATING.md). Map of every content file:
+[`content/README.md`](content/README.md).
+
+---
+
+## 7. Approving changes (pull requests)
+
+Every change, whether you wrote it, an AI assistant wrote it, or a dependency update did, arrives as a **pull
+request**.
+
+1. Open the **Pull requests** tab and click the request.
+2. **Files changed** shows exactly what will change. For an article, you'll see the Markdown and any images.
+3. Wait for the green check **"Lint, type-check, validate content, build"**. It proves the site builds with the change.
+4. Click **Merge pull request**. That's your approval; the **Actions** tab shows "Deploy to GitHub Pages", and the
+   site updates about two minutes later.
+
+Don't want it? Click **Close pull request** instead. Nothing changes.
+
+---
+
+## 8. One-time setup: protect `main`
+
+This makes "nothing goes live until I merge it" a hard rule instead of a habit.
+
+1. Repository → **Settings** → **Rules** → **Rulesets** → **New ruleset** → **New branch ruleset**.
+2. **Ruleset name:** `Protect main`. **Enforcement status:** Active. Leave the bypass list empty.
+3. **Target branches:** Add target → **Include default branch**.
+4. Tick:
+   - **Restrict deletions**
+   - **Require a pull request before merging** (leave required approvals at 0; GitHub doesn't let you approve your
+     own pull request, so merging is the approval)
+   - **Require status checks to pass** → Add checks → `Lint, type-check, validate content, build`
+   - **Block force pushes**
+5. Click **Create**.
+
+---
+
+## 9. When something goes wrong
+
+| What you see                        | What to do                                                                                                                                                                                                           |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Red ✗ on the pull request           | Click **Details**. The message names the file and the problem, e.g. `newsletter/my-article: image not found → ./images/cover.png` or `add pubDate: to the frontmatter`. Fix it on the same branch; the check reruns. |
+| Merged, but the site didn't change  | Open **Actions** → "Deploy to GitHub Pages". If it's red, click it for the error; if it's still running, wait. Then hard-refresh the page.                                                                           |
+| The article isn't on the newsletter | Check `draft: false` and that `pubDate` isn't in the future-dated format by mistake (`YYYY-MM-DD`).                                                                                                                  |
+| The cover has the wrong text        | The cover uses `title` (or `coverTitle`) and the first tag. Change those and merge.                                                                                                                                  |
+
+---
+
+## 10. Working on your computer (optional)
 
 ```bash
-nvm use            # Node 24 (minimum 22.23.4, see .nvmrc)
+nvm use                     # Node 24 (minimum 22.23.4, see .nvmrc)
 pnpm install
-pnpm dev           # http://localhost:4321 (drafts are visible in dev)
-pnpm build         # production build into dist/
-pnpm preview
+pnpm new:article "Claude Code Hooks, Explained" --tags "Claude, Agents"   # creates the folder and file (as a draft)
+pnpm dev                    # preview at http://localhost:4321 (drafts are visible here)
+pnpm covers                 # regenerate the covers in public/covers/
+pnpm check:content          # checks images and frontmatter
+pnpm build                  # full production build
 ```
 
-## Updating content (the only thing you normally touch)
+Then commit on a branch, push, and open a pull request. Don't push to `main`.
 
-| To change…                                                                               | Edit this file                                                                                 |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Name, headline, hero label, quote, socials, skills, education, achievements, About story | `content/profile/sarvesh.md`                                                                   |
-| Dashboard impact numbers (each needs a `proof:` link)                                    | `content/dashboard/metrics.md`                                                                 |
-| Pinned / hidden repos, filter categories, repo description overrides                     | `content/project-settings/projects.md`                                                         |
-| A newsletter article                                                                     | `content/newsletter/<slug>/index.md` (+ `images/`), see [HOW-TO-PUBLISH.md](HOW-TO-PUBLISH.md) |
-| Notes (reading list)                                                                     | `content/notes/notes.md`                                                                       |
-| Podcasts and talks                                                                       | `content/media/appearances.md` (YouTube video ID)                                              |
-| Claude questions, answers, explanations, mock-exam selection                             | `content/claude/questions/domain-1.md` … `domain-5.md`                                         |
-| Claude exam guide pages                                                                  | `content/claude/exams/*.md`                                                                    |
-| Jobs                                                                                     | `content/experience/*.md`                                                                      |
-| Certifications (badge image + verify URL)                                                | `content/certifications/*.md`                                                                  |
-| Papers (with badge links)                                                                | `content/publications/*.md`                                                                    |
+---
 
-**Full guide:** [docs/UPDATING.md](docs/UPDATING.md) explains, for every part of the site, which file to edit,
-when to edit it, and what changes on the site as a result.
-
-Frontmatter is validated at build time (`content.config.ts`); a typo fails the build with the file and field
-name instead of shipping a broken page.
-
-### Publish a newsletter article
-
-On github.com: create `content/newsletter/<slug>/index.md`, add the frontmatter, upload images to `images/`, commit.
-Step by step: [HOW-TO-PUBLISH.md](HOW-TO-PUBLISH.md). Locally:
-
-```bash
-pnpm new:article "Claude Code Hooks, Explained" --tags "Claude, Agents"
-```
-
-Articles get topic pages from their tags and appear on the homepage, `/newsletter`, the archive, the sitemap, and
-search. `pnpm check:content` verifies every referenced image exists.
-
-### Pin a repository
-
-Add its exact name under `pinned:` in `content/project-settings/projects.md`. Pinned repos show first (in that
-order), get a "Pinned" badge, and appear on the landing page. Add a GitHub topic listed under `categories:` to put a
-repo in a filter.
-
-### Edit the Claude question bank
-
-Questions are plain Markdown; the format is documented in
-[`content/claude/README.md`](content/claude/README.md). `pnpm check:content` validates every question (four
-options, exactly one `[x]`, an explanation for each wrong option, an `https://` doc link) and compiles the JSON the
-exam pages load.
-
-## How it works
+## Where everything lives
 
 ```
-content/**.md(x) ─► zod schemas (content.config.ts) ─► src/lib/content.ts ─► pages & components
-claude/questions/*.md ─► scripts/build-claude-data.mjs ─► public/claude/**.json  (generated, git-ignored)
-                      └► scripts/build-claude-pdf.mjs ─► verify-claude-pdf.mjs ─► public/claude/downloads/*.pdf
-GitHub API ───────────► scripts/fetch-github.mjs ──────► src/data/github.json   (committed fallback snapshot)
-astro build ─► scripts/csp.mjs (hash inline scripts → CSP meta) ─► pagefind (search) ─► GitHub Pages
+content/                     ← everything you edit (map: content/README.md)
+  newsletter/<name>/index.md   one folder per article (+ images/); _template/ is a starter
+  notes/notes.md               reading list
+  products/products.md         Topmate products
+  media/appearances.md         podcasts and talks
+  profile/sarvesh.md           you: name, headline, about, skills, approach diagrams, newsletter name
+  dashboard/metrics.md         dashboard numbers (with proof links)
+  project-settings/            pinned / hidden GitHub repos
+  experience/ certifications/ publications/ projects/
+src/                         ← the site's code (components, pages, styles)
+scripts/                     ← build helpers: build-covers, fetch-github, validate-content, csp, new-article
+docs/                        ← UPDATING.md (field reference), design notes and plans
+HOW-TO-PUBLISH.md            ← short publishing checklist (points here)
+CLAUDE.md                    ← rules for AI assistants editing this repo
+progress.md                  ← timestamped log of every change
 ```
 
-| Script                                     | Purpose                                                                                                     |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
-| `pnpm build`                               | Compile questions → build + verify PDFs → sync GitHub → validate content → Astro build → CSP → search index |
-| `pnpm check:content`                       | Validate question banks, newsletter images and dates, pinned/hidden repo names                              |
-| `pnpm new:article "Title"`                 | Scaffold a newsletter article folder                                                                        |
-| `pnpm claude:pdf`                          | Rebuild and verify the two question-bank PDFs                                                               |
-| `pnpm github:sync`                         | Refresh the GitHub snapshot (set `GITHUB_TOKEN` for higher rate limits)                                     |
-| `pnpm claude:build`                        | Recompile only the Claude question JSON                                                                     |
-| `pnpm check` / `pnpm lint` / `pnpm format` | Type-check, ESLint, Prettier                                                                                |
-
-**Stack:** Astro 7, Tailwind CSS 4, MDX, KaTeX, Shiki, Pagefind, Lucide, Three.js (homepage scene only), pdfkit. Font: the system font stack (SF Pro on
-Apple devices), no web fonts. No client-side frameworks, no third-party scripts.
-
-**Design:** "Deep Space". The site is dark: indigo void, starlight text, nebula violet and gold. Newsletter
-readers can switch to a light paper mode. The homepage is a cinematic Three.js flight; everything else is calm. All
-motion respects `prefers-reduced-motion`, sound never plays until you tap it, and every page works without WebGL or
-JavaScript.
-
-**Publishing is pull-request only:** `main` is protected, and merging a pull request is what publishes. See
-[HOW-TO-PUBLISH.md](HOW-TO-PUBLISH.md).
-
-## Deployment
-
-`.github/workflows/deploy.yml` deploys to GitHub Pages on every push to `main` **and daily at 03:17 UTC** so star
-and fork counts stay fresh. `retry-pages-deploy.yml` re-runs transient Pages failures with backoff.
-
-One-time setup: **Settings → Pages → Source: GitHub Actions**. Custom domain is set by `public/CNAME`
-(`sarveshtalele.org`).
-
-## Quality & security
-
-- `ci.yml` on every PR: content validation, ESLint, `astro check`, full build, `pnpm audit --audit-level high`
-- CodeQL weekly and on PRs; Dependabot for npm and GitHub Actions
-- Strict CSP with hashed inline scripts, `object-src 'none'`, `base-uri 'self'`; referrer policy; `noopener
-noreferrer` on external links; content links restricted to `https:`/`mailto:`/site paths
-- See [SECURITY.md](SECURITY.md) to report a vulnerability
-
-## Repository layout
+## How the site works
 
 ```
-content/              ← all editable content (Markdown); map in content/README.md
-  newsletter/         ← one folder per article (+ _template/)
-  notes/ media/ products/ ← reading list, podcasts and talks, Topmate products
-  profile/ dashboard/ project-settings/ projects/ experience/ certifications/ publications/ claude/
-src/
-  components/         ← IntroHero, MissionScene, MissionHUD, SoundToggle, newsletter/*, PodcastCard, …
-  layouts/            ← BaseLayout, PageLayout, ArticleLayout
-  lib/                ← site.ts (tech config), content.ts, github.ts, newsletter.ts
-  pages/              ← routes
-  scripts/            ← client modules (mission-scene.ts: the Three.js scene)
-  data/               ← github.json snapshot, claude-stats.json (generated)
-  styles/global.css   ← theme tokens + shared component classes
-scripts/              ← build-claude-data, build/verify-claude-pdf, fetch-github, validate-content, csp, new-article
-docs/                 ← UPDATING.md (owner guide), DESIGN-PLAN.md, PLAN-2026-11.md
-HOW-TO-PUBLISH.md     ← publishing a newsletter article from github.com
-progress.md           ← timestamped log of every structural decision
-CLAUDE.md             ← rules for AI agents editing this repo
+content/**.md(x) ─► zod schemas (src/content.config.ts) ─► src/lib/content.ts ─► pages & components
+content/newsletter/* ─► scripts/build-covers.mjs ─► public/covers/<name>.png (1920×1080) + <name>-card.webp
+GitHub API ─► scripts/fetch-github.mjs ─► src/data/github.json (committed fallback snapshot)
+astro build ─► scripts/csp.mjs (security policy) ─► pagefind (site search) ─► GitHub Pages
 ```
+
+- **Pages:** `/` (a first-person space voyage with one world per section), `/dashboard`, `/projects`, `/newsletter`
+  (Home · Archive · Notes · Products · About), `/newsletter/<article>`, `/about`, `/experience`, `/certifications`,
+  `/publications`, `/contact`, `/search`.
+- **Design:** "Deep Space": dark, indigo void, starlight text, nebula violet and gold. Newsletter readers can switch to
+  light paper. All motion respects reduced-motion settings; the optional soundtrack never plays until tapped.
+- **Deploy:** merging into `main` runs `.github/workflows/deploy.yml`; it also rebuilds daily at 03:17 UTC so GitHub
+  stars and forks stay current. Pull requests run CI (content check, lint, type-check, build, dependency audit) and
+  CodeQL.
+- **Stack:** Astro 7, Tailwind CSS 4, MDX, Three.js (homepage scene only), sharp (covers), Pagefind, Lucide. No
+  client-side frameworks, no third-party scripts, strict Content Security Policy.
 
 ## License
 

@@ -5,8 +5,8 @@ Guidance for AI coding agents (and humans) working on **sarveshtalele.org**.
 ## What this is
 
 A static Astro 7 site deployed to GitHub Pages. **All content is Markdown/MDX in `content/`.** Pages, cards,
-dashboards, newsletter pages and topic pages, sitemap, search index, the Claude mock exam, and the question-bank PDFs are
-all generated from those files at build time. The owner should only ever need to edit Markdown.
+dashboards, newsletter pages and topic pages, newsletter covers, sitemap and search index are all generated from those
+files at build time. The owner should only ever need to edit Markdown.
 
 ## Rules
 
@@ -53,14 +53,13 @@ Before creating product-style illustrations, animated diagrams, UI demos or moti
 ## Commands
 
 ```bash
-pnpm dev               # compile question banks, start dev server (drafts visible)
+pnpm dev               # generate covers, start dev server (drafts visible)
 pnpm build             # full production build: data → validate → astro → CSP → pagefind
-pnpm check:content     # validate question banks, newsletter images, pinned repo names
+pnpm check:content     # validate newsletter images and dates, pinned repo names
 pnpm check && pnpm lint
 pnpm new:article "Title" --tags "MCP, Agents" # newsletter article scaffold
-pnpm claude:pdf        # rebuild + verify the two question-bank PDFs
+pnpm covers            # regenerate newsletter covers (public/covers/, git-ignored)
 pnpm github:sync       # refresh src/data/github.json (GITHUB_TOKEN optional)
-pnpm claude:build      # recompile Claude question banks only
 ```
 
 Node 24 (see `.nvmrc`; minimum 22.23.4), pnpm 11.
@@ -77,31 +76,28 @@ Node 24 (see `.nvmrc`; minimum 22.23.4), pnpm 11.
 | About page intro, highlights, recognition                                                | `content/profile/sarvesh.md` → `about:`                                             |
 | Notes (reading list on `/newsletter/notes`)                                              | `content/notes/notes.md`                                                            |
 | Podcasts and talks (YouTube ID)                                                          | `content/media/appearances.md`                                                      |
-| Claude questions (360) and mock exam selection                                           | `content/claude/questions/domain-*.md` (format: `content/claude/README.md`)         |
-| Claude exam guide pages                                                                  | `content/claude/exams/*.md`                                                         |
 | Jobs                                                                                     | `content/experience/*.md`                                                           |
 | Certifications (badge + verify link)                                                     | `content/certifications/*.md`                                                       |
 | Papers                                                                                   | `content/publications/*.md`                                                         |
 | Optional project case studies (`/projects/<id>`)                                         | `content/projects/*.mdx`                                                            |
 | Nav links, analytics ID, Giscus                                                          | `src/lib/site.ts`                                                                   |
 
-Owner-facing guides: `HOW-TO-PUBLISH.md`, `content/README.md`, `docs/UPDATING.md`. Keep it in sync when content files or fields change.
+Owner-facing guides: `README.md` (the full step-by-step guide), `HOW-TO-PUBLISH.md`, `content/README.md`,
+`docs/UPDATING.md`. Claude Prep (mock exam, question bank, PDFs) was removed; `/claude/*` redirects to `/newsletter`.
+Article pages show no cover; cards use the article's `cover:` or the generated `/covers/<slug>-card.webp`. Keep it in sync when content files or fields change.
 
 ## Architecture
 
 ```
 content/**.md(x) ──► content.config.ts (zod schemas) ──► src/lib/content.ts ──► pages/components
-content/claude/questions/*.md ──► scripts/build-claude-data.mjs ──► public/claude/**.json (git-ignored)
-                              └─► scripts/build-claude-pdf.mjs ──► verify-claude-pdf.mjs ──► public/claude/downloads/*.pdf
+content/newsletter/* ──► scripts/build-covers.mjs ──► public/covers/<slug>.png (1920×1080) + <slug>-card.webp (git-ignored)
 GitHub API ──► scripts/fetch-github.mjs ──► src/data/github.json (committed snapshot) ──► src/lib/github.ts
 astro build ──► scripts/csp.mjs (CSP meta) ──► pagefind (search index) ──► dist/ ──► GitHub Pages
 ```
 
 Pages: `/`, `/dashboard`, `/projects`, `/newsletter`, `/newsletter/archive`, `/newsletter/notes`, `/newsletter/products`,
 `/newsletter/about`,
-`/newsletter/[slug]`, `/newsletter/topics/[topic]`,
-`/claude`,
-`/claude/[exam]`, `/claude/quiz`, `/claude/review`, `/about`, `/experience`, `/certifications`, `/publications`,
+`/newsletter/[slug]`, `/newsletter/topics/[topic]`, `/about`, `/experience`, `/certifications`, `/publications`,
 `/contact`, `/search`, `/privacy`, `/404`.
 
 ## Deploy

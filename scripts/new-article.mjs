@@ -54,8 +54,9 @@ seoTitle: ${yamlString(title.slice(0, 60))}
 description: ${yamlString('One or two sentences for the article card, Google, and LinkedIn previews.')}
 pubDate: ${today}
 tags: [${tags.map(yamlString).join(', ')}]
+# A cover is generated for you. For your own image instead, uncomment both lines:
 # cover: ./images/cover.png
-coverAlt: ''
+# coverAlt: ''
 # linkedin: https://www.linkedin.com/posts/...
 draft: true
 ---

@@ -31,7 +31,6 @@ export const NAV_LINKS = [
   { label: 'Dashboard', href: '/dashboard' },
   { label: 'Projects', href: '/projects' },
   { label: 'Newsletter', href: '/newsletter' },
-  { label: 'Claude Prep', href: '/claude' },
   { label: 'About', href: '/about' },
 ] as const;
 
@@ -39,7 +38,6 @@ export const FOOTER_LINKS = [
   { label: 'Experience', href: '/experience' },
   { label: 'Certifications', href: '/certifications' },
   { label: 'Publications', href: '/publications' },
-  { label: 'Mock exam', href: '/claude/quiz' },
   { label: 'Contact', href: '/contact' },
   { label: 'Privacy', href: '/privacy' },
 ] as const;

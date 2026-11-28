@@ -9,7 +9,6 @@ import Icon from '@components/Icon.astro';
 import { ArrowUpRight, FlaskConical } from '@lucide/astro';
 import { getDashboard } from '@lib/content';
 import { byDateDesc, formatDate } from '@utils/format';
-import claudeStats from '../data/claude-stats.json';
 
 const dashboard = await getDashboard();
 const publications = (await getCollection('publications')).sort(byDateDesc((p) => p.data.pubDate));
@@ -110,25 +109,6 @@ const isExternal = (href: string) => href.startsWith('http');
             )}
           </div>
         </div>
-      ))
-    }
-  </div>
-
-  <h2 class="mt-16 font-display text-3xl font-semibold text-fg sm:text-4xl" data-reveal>What I've shared</h2>
-  <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-    {
-      [
-        { v: claudeStats.total, l: 'Practice questions authored', h: '/claude/review' },
-        { v: claudeStats.mock, l: 'Mock exam questions', h: '/claude/quiz' },
-        { v: claudeStats.tasks, l: 'Task statements mapped', h: '/claude/foundations' },
-        { v: claudeStats.domains, l: 'Exam domains covered', h: '/claude/foundations' },
-      ].map((s) => (
-        <a href={s.h} class="card card-hover flex flex-col gap-1 p-5" data-reveal>
-          <span class="font-display text-4xl font-semibold text-gold" data-count>
-            {s.v}
-          </span>
-          <span class="text-xs text-fg-muted">{s.l}</span>
-        </a>
       ))
     }
   </div>

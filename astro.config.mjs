@@ -17,6 +17,11 @@ export default defineConfig({
     '/blog': '/newsletter',
     '/blog/i-built-a-financial-ai-that-refuses-to-guess': '/newsletter',
     '/references': '/newsletter/notes',
+    '/claude': '/newsletter',
+    '/claude/quiz': '/newsletter',
+    '/claude/review': '/newsletter',
+    '/claude/foundations': '/newsletter',
+    '/claude/professional': '/newsletter',
   },
   integrations: [mdx(), sitemap()],
   markdown: {

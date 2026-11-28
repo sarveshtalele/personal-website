@@ -6,7 +6,7 @@
  * offerings, and the registration guide. Night scene by default; a day version
  * shows in the newsletter's light mode.
  */
-import { BookOpen, Library, Video, Award, ArrowRight, Play } from '@lucide/astro';
+import { BookOpen, Headphones, Video, Award, ArrowRight, Play } from '@lucide/astro';
 import FollowLinkedIn from '@components/FollowLinkedIn.astro';
 import { getProducts, getIssues, getAppearances, getProfile } from '@lib/content';
 
@@ -16,8 +16,6 @@ const products = await getProducts();
 const issues = await getIssues();
 const [podcast] = await getAppearances();
 const guide = issues.find((i) => /register/i.test(i.id)) ?? issues[0];
-const bundle = products.items.find((p) => p.icon === 'bundle');
-const call = products.items.find((p) => p.icon === 'call');
 
 const steps = [
   {
@@ -30,17 +28,17 @@ const steps = [
   },
   {
     n: 2,
-    title: 'Practise for free',
-    note: '360 questions + mock exam',
-    href: '/claude/review',
-    Icon: Library,
-    ext: false,
+    title: 'Watch the podcast',
+    note: 'How I moved into AI',
+    href: podcast?.url ?? '/newsletter/about',
+    Icon: Headphones,
+    ext: !!podcast,
   },
   {
     n: 3,
     title: 'Get unstuck',
-    note: bundle && /free/i.test(bundle.price) ? 'Free prep bundle + 1:1 calls' : 'Prep bundle + 1:1 calls',
-    href: bundle?.href ?? call?.href ?? products.profile,
+    note: '1:1 calls on Topmate',
+    href: products.profile,
     Icon: Video,
     ext: true,
   },
@@ -48,7 +46,7 @@ const steps = [
     n: 4,
     title: 'Get certified',
     note: 'How to register, step by step',
-    href: guide ? `/newsletter/${guide.id}` : '/claude',
+    href: guide ? `/newsletter/${guide.id}` : '/newsletter/archive',
     Icon: Award,
     ext: false,
   },
