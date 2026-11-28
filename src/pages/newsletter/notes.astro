@@ -70,7 +70,7 @@ const topics = count(notes.items.flatMap((n) => n.topics));
     }
 
     <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4 text-sm">
-      <p class="text-fg-muted" aria-live="polite" data-count></p>
+      <p class="text-fg-muted" aria-live="polite" data-results></p>
       <button type="button" class="hidden items-center gap-1.5 font-semibold text-accent hover:underline" data-clear>
         <X class="h-4 w-4" aria-hidden="true" /> Clear filters
       </button>
@@ -96,7 +96,7 @@ const topics = count(notes.items.flatMap((n) => n.topics));
     const q = root.querySelector<HTMLInputElement>('[data-q]')!;
     const srcBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-source]')];
     const topicBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-topic]')];
-    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const count = root.querySelector<HTMLElement>('[data-results]')!;
     const clear = root.querySelector<HTMLButtonElement>('[data-clear]')!;
     const empty = root.querySelector<HTMLElement>('[data-empty]')!;
     const params = new URLSearchParams(location.search);

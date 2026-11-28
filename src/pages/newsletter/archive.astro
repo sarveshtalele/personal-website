@@ -87,7 +87,7 @@ const years = [...new Set(articles.map((a) => a.data.pubDate.getFullYear()))].so
     }
 
     <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4 text-sm">
-      <p class="text-fg-muted" aria-live="polite" data-count></p>
+      <p class="text-fg-muted" aria-live="polite" data-results></p>
       <button type="button" class="hidden items-center gap-1.5 font-semibold text-accent hover:underline" data-clear>
         <X class="h-4 w-4" aria-hidden="true" /> Clear filters
       </button>
@@ -206,7 +206,7 @@ const years = [...new Set(articles.map((a) => a.data.pubDate.getFullYear()))].so
     const yearSel = root.querySelector<HTMLSelectElement>('[data-year]');
     const topicBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-topic]')];
     const viewBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-view]')];
-    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const count = root.querySelector<HTMLElement>('[data-results]')!;
     const clear = root.querySelector<HTMLButtonElement>('[data-clear]')!;
     const empty = root.querySelector<HTMLElement>('[data-empty]')!;
     const pager = root.querySelector<HTMLElement>('[data-pager]')!;
