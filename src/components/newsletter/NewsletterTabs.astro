@@ -1,12 +1,13 @@
 ---
 /** Home · Archive · Products · About tabs, shared by every newsletter page. */
 interface Props {
-  active: 'home' | 'archive' | 'products' | 'about';
+  active: 'home' | 'archive' | 'notes' | 'products' | 'about';
 }
 const { active } = Astro.props;
 const tabs = [
   { id: 'home', label: 'Home', href: '/newsletter' },
   { id: 'archive', label: 'Archive', href: '/newsletter/archive' },
+  { id: 'notes', label: 'Notes', href: '/newsletter/notes' },
   { id: 'products', label: 'Products', href: '/newsletter/products' },
   { id: 'about', label: 'About', href: '/newsletter/about' },
 ] as const;

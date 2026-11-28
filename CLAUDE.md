@@ -20,16 +20,17 @@ all generated from those files at build time. The owner should only ever need to
 4. **Links from content must be `https://`, `mailto:`, or start with `/`** (enforced by the `link` schema). External
    links use `target="_blank" rel="noopener noreferrer"`.
 5. **Colours only via theme tokens** in `src/styles/global.css` (`--bg`, `--fg`, `--primary`, `--accent`, `--ion`, …).
-   "Andromeda Voyage": the site is **dark-only** (`.dark` tokens: indigo void, starlight ink, gold `--primary`, nebula
-   violet `--accent`). The light `:root` tokens are the newsletter's **paper** mode (default on `/newsletter/*`, reader can
-   switch; `nl-theme` in localStorage, set by the head script in `BaseHead.astro`). System fonts only (newsletter body
+   "Deep Space": the site is **dark** (`.dark` tokens: indigo void, starlight ink, gold `--primary`, nebula violet
+   `--accent`). The light `:root` tokens are an optional **paper** mode readers can switch to on `/newsletter/*` only
+   (`nl-theme` in localStorage, set by the head script in `BaseHead.astro`; dark is the default). System fonts only (newsletter body
    uses the system serif stack). Owner-requested motion: homepage voyage (`MissionScene.astro` + `src/scripts/mission-scene.ts`:
-   first-person Three.js flight, one world per chapter, procedural Andromeda, warp streaks; `MissionHUD.astro` cockpit
-   frame, readouts and chapter rail), hero without photo (`IntroHero.astro`), optional Web Audio soundtrack
+   first-person Three.js flight, one world per chapter, ends in open deep space, warp streaks; `MissionHUD.astro` cockpit
+   frame, readouts and chapter rail), hero without photo (`IntroHero.astro`; the photo is in the navbar), optional Web Audio soundtrack
    (`SoundToggle.astro` + `src/scripts/sound.ts`, **off by default, only starts from a tap**), newsletter night-sky hero
-   and storybook path (`src/components/newsletter/`), credential cards, skills bento, stacking-card scroll story,
-   ⌘K quick menu, card spotlight + tilt, magnetic buttons, back-to-top progress ring, heading wipe-ins. The owner's photo
-   is not shown on the homepage. Film-inspired moods only: never copy ships, characters, logos or music from films.
+   path hero with 3D step cards (`src/components/newsletter/PathSection.astro`), exploded-view diagrams for the
+   "How I build AI systems" steps (`ExplodedStack.astro`, data in `approach[].diagram`), credential cards, skills bento, stacking-card scroll story,
+   ⌘K quick menu, card spotlight + tilt, magnetic buttons, back-to-top progress ring, heading wipe-ins. The word
+   "Andromeda" is not used anywhere. Film-inspired moods only: never copy ships, characters, logos or music from films.
 6. Shared component classes (`.card`, `.chip`, `.pill`, `.field`, `.btn-primary`, `.link-arrow`, `.verify-btn`) live in
    `@layer components` in `global.css` so Tailwind utilities can override them. Don't put shared classes in a single
    component's `<style is:global>`.
@@ -37,7 +38,8 @@ all generated from those files at build time. The owner should only ever need to
 8. Mobile first: test at 375px. No horizontal overflow (long slugs need `break-all`).
 9. **Log every decision and action in `progress.md`** with a UTC timestamp, before and after the change:
    `[YYYY-MM-DD HH:MM UTC] TYPE — note` (TYPE = PLAN, DECISION, ACTION, DONE, ISSUE).
-10. Commits are authored by the repo owner. Do not add AI co-author trailers.
+10. Commits are authored by the repo owner. Do not add AI co-author trailers. **`main` is protected: never push to it.**
+    Work on a branch and open a pull request; the owner merges it (merging is the approval that publishes).
 11. Never render the owner's email address anywhere on the site. Contact is Topmate + LinkedIn.
 12. Decorative layers (SVG lines, blobs, glows) must be `pointer-events: none` so they never cover links.
 13. Copy is first person, plain, and human (see `docs/UPDATING.md` → Writing style). Design rationale: `docs/DESIGN-PLAN.md`.
@@ -71,8 +73,9 @@ Node 24 (see `.nvmrc`; minimum 22.23.4), pnpm 11.
 | Dashboard impact tiles and highlights                                                    | `content/dashboard/metrics.md`                                                      |
 | Pinned / hidden repos, category filters, repo description overrides                      | `content/project-settings/projects.md`                                              |
 | Newsletter articles                                                                      | `content/newsletter/<slug>/index.md` + `images/` (owner guide: `HOW-TO-PUBLISH.md`) |
-| Newsletter products (Topmate) → `content/products/products.md`                           |
-| LinkedIn posts / external articles                                                       | `content/references/links.md`                                                       |
+| Newsletter products (Topmate)                                                            | `content/products/products.md`                                                      |
+| About page intro, highlights, recognition                                                | `content/profile/sarvesh.md` → `about:`                                             |
+| Notes (reading list on `/newsletter/notes`)                                              | `content/notes/notes.md`                                                            |
 | Podcasts and talks (YouTube ID)                                                          | `content/media/appearances.md`                                                      |
 | Claude questions (360) and mock exam selection                                           | `content/claude/questions/domain-*.md` (format: `content/claude/README.md`)         |
 | Claude exam guide pages                                                                  | `content/claude/exams/*.md`                                                         |
@@ -94,13 +97,14 @@ GitHub API ──► scripts/fetch-github.mjs ──► src/data/github.json (co
 astro build ──► scripts/csp.mjs (CSP meta) ──► pagefind (search index) ──► dist/ ──► GitHub Pages
 ```
 
-Pages: `/`, `/dashboard`, `/projects`, `/newsletter`, `/newsletter/archive`, `/newsletter/products`, `/newsletter/about`,
+Pages: `/`, `/dashboard`, `/projects`, `/newsletter`, `/newsletter/archive`, `/newsletter/notes`, `/newsletter/products`,
+`/newsletter/about`,
 `/newsletter/[slug]`, `/newsletter/topics/[topic]`,
-`/references`, `/claude`,
+`/claude`,
 `/claude/[exam]`, `/claude/quiz`, `/claude/review`, `/about`, `/experience`, `/certifications`, `/publications`,
 `/contact`, `/search`, `/privacy`, `/404`.
 
 ## Deploy
 
-Push to `main` → `.github/workflows/deploy.yml` builds and deploys. It also runs daily (03:17 UTC) so GitHub stars and
+Merging a pull request into `main` → `.github/workflows/deploy.yml` builds and deploys. It also runs daily (03:17 UTC) so GitHub stars and
 forks stay current. PRs run `ci.yml` (content validation, lint, type-check, build, audit) and CodeQL.

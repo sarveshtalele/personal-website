@@ -35,14 +35,15 @@ Use the tokens and values already established in `src/styles/global.css`:
 
 | Role | Palette |
 |---|---|
-| Background | parchment cream in light mode; espresso in dark mode |
-| Main ink | espresso / ivory |
-| Surface | warm cream / walnut |
-| Primary accent | cocoa brown |
-| Secondary accent | antique gold / champagne |
-| Muted text | warm taupe |
+| Background | deep-space void (dark, the default everywhere) |
+| Main ink | starlight |
+| Surface | indigo glass panels |
+| Primary accent | warm gold |
+| Secondary accent | nebula violet, ion blue |
+| Muted text | lavender grey |
 
-Reference values include `#f6f0e4`, `#fbf7ef`, `#2a1d14`, `#6b4226`, `#a67c3d`, `#14100c`, `#f2e8d8` and `#d9b77e`.
+Reference values (see the tokens in `src/styles/global.css`): `#070814`, `#121530`, `#eef0ff`, `#f3c77a`, `#a48bff`,
+`#4cc2ff`, `#b8bce0`. The newsletter's optional light paper mode uses `#f6f5f0`, `#1c1a16` and `#4b2fc9`.
 
 Use the existing system font stack. Monospace is for code, identifiers and aligned numbers only. Avoid remote fonts, neon gradients, generic AI sparkles, invented logos and decorative UI that does not support the story.
 

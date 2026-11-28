@@ -8,8 +8,8 @@ content/
 ├── newsletter/            One folder per article: <slug>/index.md + images/ → /newsletter
 │   └── _template/         Copy this to start an article (it's a draft, never published)
 ├── products/products.md   Topmate products, rating, testimonials              → /newsletter/products
-├── references/links.md    Your LinkedIn posts and articles published elsewhere  → /references
-├── media/appearances.md   Podcasts and talks (YouTube ID → thumbnail)           → homepage "On air", /references
+├── notes/notes.md         Your reading list: useful articles by others          → /newsletter/notes
+├── media/appearances.md   Podcasts and talks (YouTube ID → thumbnail)           → homepage "Podcasts & talks", newsletter About
 ├── profile/sarvesh.md     Name, headline, quote, hero badges, socials, credentials, skills, steps, About story
 ├── dashboard/metrics.md   Impact numbers (each with a proof link)                → /dashboard, homepage
 ├── project-settings/      Pinned and hidden GitHub repos, filter categories     → /projects, homepage
@@ -24,6 +24,8 @@ content/
 ```
 
 **Publishing a newsletter article?** Follow [`HOW-TO-PUBLISH.md`](../HOW-TO-PUBLISH.md).
+
+Every change arrives as a pull request; merging it is what publishes (see `HOW-TO-PUBLISH.md`).
 
 Rules the build enforces, so mistakes can't go live:
 

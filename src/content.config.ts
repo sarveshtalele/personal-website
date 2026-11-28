@@ -33,7 +33,24 @@ const profile = defineCollection({
     newsletter: z
       .object({ name: z.string(), tagline: z.string(), about: z.string() })
       .default({ name: 'Newsletter', tagline: '', about: '' }),
-    approach: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
+    approach: z
+      .array(
+        z.object({
+          title: z.string(),
+          text: z.string(),
+          diagram: z
+            .object({
+              flow: z.enum(['up', 'down-up', 'fan']).default('up'),
+              layers: z
+                .array(z.object({ title: z.string(), items: z.array(z.string()), mark: z.string().optional() }))
+                .min(2)
+                .max(4),
+              badge: z.object({ text: z.string(), tone: z.enum(['gold', 'red', 'green']) }).optional(),
+            })
+            .optional(),
+        }),
+      )
+      .default([]),
     quotes: z.array(z.object({ text: z.string(), author: z.string(), source: z.string().optional() })).min(1),
     socials: z.object({
       github: link,
@@ -57,6 +74,13 @@ const profile = defineCollection({
         imageAlt: z.string().optional(),
       }),
     ),
+    about: z
+      .object({
+        intro: z.array(z.string()).default([]),
+        highlights: z.array(z.string()).default([]),
+        recognition: z.array(z.object({ text: z.string(), href: link.optional() })).default([]),
+      })
+      .default({ intro: [], highlights: [], recognition: [] }),
     achievements: z.array(z.object({ text: z.string(), href: link.optional() })),
     education: z.array(z.object({ degree: z.string(), institution: z.string(), year: z.string(), detail: z.string() })),
     skills: z.array(z.object({ group: z.string(), items: z.array(z.string()) })),
@@ -218,10 +242,10 @@ const media = defineCollection({
 });
 
 /* -------------------------------------------------------------------------- */
-/* References: links to posts and articles published elsewhere               */
+/* Notes: my reading list of useful articles by others (newsletter tab)       */
 /* -------------------------------------------------------------------------- */
-const references = defineCollection({
-  loader: glob({ pattern: '*.md', base: './content/references' }),
+const notes = defineCollection({
+  loader: glob({ pattern: '*.md', base: './content/notes' }),
   schema: z.object({
     title: z.string(),
     intro: z.string(),
@@ -231,7 +255,8 @@ const references = defineCollection({
           title: z.string(),
           url: link,
           source: z.string(),
-          date: z.coerce.date(),
+          author: z.string().optional(),
+          added: z.coerce.date(),
           note: z.string().default(''),
           topics: z.array(z.string()).default([]),
         }),
@@ -308,7 +333,7 @@ export const collections = {
   projectSettings,
   projects,
   newsletter,
-  references,
+  notes,
   media,
   products,
   claudeExams,

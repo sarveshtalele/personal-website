@@ -1,7 +1,7 @@
 /**
- * "Andromeda Voyage": the homepage is a first-person flight. Scrolling is the
- * throttle; each homepage chapter is a world the ship passes on the way to the
- * Andromeda galaxy, which grows from a smudge to the whole view by the end.
+ * Space voyage: the homepage is a first-person flight. Scrolling is the
+ * throttle; each homepage chapter is a world the ship passes, and the journey
+ * ends by opening into deep space: a dense star cloud inside soft nebulae.
  *
  * Everything is built from primitives, particles and canvas-drawn textures, so
  * there are no model or image files. Original designs throughout.
@@ -475,44 +475,26 @@ const BUILDERS: Record<string, (q: Quality) => World> = {
 };
 
 /* ------------------------------------------------------------------------ */
-/* Andromeda: an original procedural spiral of glowing particles              */
+/* Deep space: where the voyage ends. A dense star cloud inside soft nebulae. */
 /* ------------------------------------------------------------------------ */
-function andromeda(q: Quality) {
-  const n = q.low ? 16000 : 60000;
+function deepSpace(q: Quality) {
+  const n = q.low ? 9000 : 30000;
   const pos = new Float32Array(n * 3);
   const col = new Float32Array(n * 3);
   const rand = seeded(77);
-  const core = new Color('#fff1d6');
-  const warm = new Color('#f3c77a');
-  const arm = new Color('#a48bff');
-  const blue = new Color('#7fc8ff');
-  const pink = new Color('#ff8fb8');
-  const R = 260;
+  const tones = ['#fff1d6', '#f3c77a', '#a48bff', '#7fc8ff', '#eef0ff', '#ff8fb8'].map((c) => new Color(c));
   for (let i = 0; i < n; i++) {
-    const inCore = rand() < 0.22;
-    let x: number, y: number, z: number;
-    const c = new Color();
-    if (inCore) {
-      const r = Math.pow(rand(), 2.2) * R * 0.22;
-      const a = rand() * Math.PI * 2;
-      x = Math.cos(a) * r;
-      y = Math.sin(a) * r;
-      z = (rand() - 0.5) * 18 * (1 - r / (R * 0.22));
-      c.copy(core).lerp(warm, r / (R * 0.22));
-    } else {
-      const armIdx = rand() < 0.5 ? 0 : Math.PI;
-      const t = Math.pow(rand(), 0.8);
-      const r = R * (0.12 + t * 0.88);
-      const a = armIdx + t * 4.6 + (rand() - 0.5) * (0.5 + t * 0.4);
-      const spread = (rand() - 0.5) * 22 * (0.4 + t);
-      x = Math.cos(a) * r + spread;
-      y = Math.sin(a) * r + (rand() - 0.5) * 22 * (0.4 + t);
-      z = (rand() - 0.5) * 10;
-      c.copy(rand() < 0.6 ? arm : blue).lerp(warm, (1 - t) * 0.5);
-      if (rand() < 0.04) c.copy(pink);
-    }
-    pos.set([x, y, z], i * 3);
-    const dim = 0.55 + rand() * 0.45;
+    // Clumpy distribution: a few dense knots inside a wide, thin cloud.
+    const knot = rand() < 0.45;
+    const r = knot ? Math.pow(rand(), 1.8) * 70 : 60 + Math.pow(rand(), 0.7) * 360;
+    const u = rand() * 2 - 1;
+    const a = rand() * Math.PI * 2;
+    const s = Math.sqrt(1 - u * u);
+    const cx = knot ? [-90, 40, 120][i % 3] : 0;
+    const cy = knot ? [30, -40, 60][i % 3] : 0;
+    pos.set([cx + Math.cos(a) * s * r, cy + u * r * 0.6, Math.sin(a) * s * r], i * 3);
+    const c = tones[Math.floor(rand() * tones.length)];
+    const dim = 0.5 + rand() * 0.5;
     col.set([c.r * dim, c.g * dim, c.b * dim], i * 3);
   }
   const geo = new BufferGeometry();
@@ -520,16 +502,27 @@ function andromeda(q: Quality) {
   geo.setAttribute('color', new BufferAttribute(col, 3));
   const pts = new Points(
     geo,
-    add(new PointsMaterial({ size: q.low ? 2.6 : 2, map: glow(), vertexColors: true, opacity: 0.85, fog: false })),
+    add(new PointsMaterial({ size: q.low ? 2.4 : 1.8, map: glow(), vertexColors: true, opacity: 0.85, fog: false })),
   );
   const g = new Group();
-  const coreGlow = halo('#ffe8c0', 160, 0.75);
-  const outerGlow = halo('#a48bff', 620, 0.18);
-  coreGlow.material.fog = false;
-  outerGlow.material.fog = false;
-  g.add(pts, coreGlow, outerGlow);
-  g.scale.y = 0.42; // seen at an angle, like the real galaxy
-  g.rotation.set(-0.3, 0.2, -0.55);
+  g.add(pts);
+  const soft = glow([
+    [0, 'rgba(255,255,255,0.9)'],
+    [0.5, 'rgba(255,255,255,0.25)'],
+    [1, 'rgba(255,255,255,0)'],
+  ]);
+  const clouds: [string, number, number, number, number][] = [
+    ['#7b5cff', -120, 20, 0, 420],
+    ['#4cc2ff', 140, -30, -60, 360],
+    ['#ff7aa8', 30, 90, -120, 300],
+    ['#a48bff', 0, -80, 80, 480],
+  ];
+  for (const [c, x, y, z, sc] of clouds) {
+    const h = halo(c, sc, 0.16, soft);
+    h.material.fog = false;
+    h.position.set(x, y, z);
+    g.add(h);
+  }
   return { group: g, spin: pts };
 }
 
@@ -545,7 +538,7 @@ export function startMissionScene(canvas: HTMLCanvasElement, chapterIds: string[
   try {
     renderer = new WebGLRenderer({ canvas, antialias: !low, alpha: true, powerPreference: 'high-performance' });
   } catch {
-    return null; // No WebGL: the CSS galaxy behind the canvas stays as the fallback.
+    return null; // No WebGL: the CSS sky behind the canvas stays as the fallback.
   }
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, low ? 1.25 : 1.75));
   renderer.outputColorSpace = SRGBColorSpace;
@@ -613,9 +606,9 @@ export function startMissionScene(canvas: HTMLCanvasElement, chapterIds: string[
   });
 
   const end = -(chapterIds.length - 1) * SPACING - 40;
-  const galaxy = andromeda(q);
-  galaxy.group.position.set(30, 40, end - 520);
-  scene.add(galaxy.group);
+  const deep = deepSpace(q);
+  deep.group.position.set(10, 20, end - 420);
+  scene.add(deep.group);
 
   function resize() {
     const w = canvas.clientWidth || innerWidth;
@@ -693,7 +686,7 @@ export function startMissionScene(canvas: HTMLCanvasElement, chapterIds: string[
       look.lerp(near.group.position, k);
     }
     if (u > chapterIds.length - 1.6)
-      look.lerp(galaxy.group.position, Math.min((u - (chapterIds.length - 1.6)) * 0.6, 0.6));
+      look.lerp(deep.group.position, Math.min((u - (chapterIds.length - 1.6)) * 0.6, 0.6));
     camera.lookAt(look);
     camera.rotation.z += pointer.x * -0.04;
     const fov = baseFov + warp * 10;
@@ -725,7 +718,7 @@ export function startMissionScene(canvas: HTMLCanvasElement, chapterIds: string[
     for (const w of worlds) {
       if (Math.abs(w.z - camPos.z) < 600) w.update?.(dt, now);
     }
-    galaxy.spin.rotation.z += dt * 0.006;
+    deep.spin.rotation.y += dt * 0.004;
 
     if (now - lastEmit > 100) {
       lastEmit = now;

@@ -39,16 +39,7 @@ const socials = [
 
 <section id="intro" class="hero relative">
   <div class="intro mx-auto flex max-w-6xl flex-col justify-center px-4 sm:px-6" data-intro>
-    <p class="status fade-up">
-      <span class="status-dot" aria-hidden="true"></span>
-      <span>Departure</span>
-      <span class="status-sep" aria-hidden="true">/</span>
-      <span>{profile.location}</span>
-      <span class="status-sep" aria-hidden="true">/</span>
-      <span>Destination: Andromeda</span>
-    </p>
-
-    <p class="eyebrow mt-8">{profile.role}</p>
+    <p class="eyebrow">{profile.role}</p>
     {
       quote && (
         <figure class="mt-5 max-w-4xl">
@@ -129,40 +120,6 @@ const socials = [
     padding-block: 3.5rem 5rem;
     position: relative;
   }
-  .status {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-    width: fit-content;
-    border-radius: 9999px;
-    border: 1px solid var(--border);
-    background: color-mix(in srgb, var(--card) 60%, transparent);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    padding: 0.4rem 0.9rem;
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--fg-muted);
-  }
-  .status-dot {
-    height: 0.45rem;
-    width: 0.45rem;
-    border-radius: 9999px;
-    background: var(--success);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 25%, transparent);
-    animation: blink 2s ease-in-out infinite;
-  }
-  .status-sep {
-    color: var(--fg-faint);
-  }
-  @keyframes blink {
-    50% {
-      opacity: 0.35;
-    }
-  }
   .word {
     display: inline-block;
     white-space: pre;
@@ -188,9 +145,6 @@ const socials = [
   }
   .fade-up {
     transition-delay: 1s;
-  }
-  .status.fade-up {
-    transition-delay: 0s;
   }
   .cap-line {
     display: inline-block;
@@ -268,7 +222,6 @@ const socials = [
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .status-dot,
     .launch :global(svg) {
       animation: none;
     }

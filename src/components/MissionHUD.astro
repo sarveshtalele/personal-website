@@ -2,7 +2,7 @@
 /**
  * Cockpit overlay for the homepage voyage:
  *  - a thin window frame at the screen edges (decorative, click-through)
- *  - readouts: current sector, velocity, distance to Andromeda, sound chip
+ *  - readouts: current sector, velocity, mission progress, sound chip
  *  - on wide screens, a rail of chapter dots you can click to jump
  * It also tells the soundtrack which chapter you're in ('voyage:chapter').
  */
@@ -35,8 +35,8 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
       <span class="ro-value"><span data-ro-speed>0.02</span> c</span>
     </span>
     <span class="ro-cell" aria-hidden="true">
-      <span class="ro-label">To Andromeda</span>
-      <span class="ro-value"><span data-ro-dist>2.537</span>M ly</span>
+      <span class="ro-label">Mission</span>
+      <span class="ro-value"><span data-ro-dist>0</span>%</span>
     </span>
     <button type="button" class="ro-sound" data-ro-sound aria-label="Turn on the soundtrack">
       <span class="ro-sound-dot" aria-hidden="true"></span>
@@ -295,8 +295,8 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     readouts?.classList.toggle('is-on', scrollY > innerHeight * 0.55);
     const max = document.documentElement.scrollHeight - innerHeight;
     const p = max > 0 ? Math.min(scrollY / max, 1) : 0;
-    // 2.537 million light-years to Andromeda, counted down as you scroll.
-    if (distEl) distEl.textContent = (2.537 * (1 - p)).toFixed(3);
+    // Mission progress, 0–100% from launch to the last chapter.
+    if (distEl) distEl.textContent = String(Math.round(p * 100));
   };
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
