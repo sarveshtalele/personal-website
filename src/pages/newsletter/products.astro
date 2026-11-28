@@ -2,7 +2,6 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import NewsletterMasthead from '@components/newsletter/NewsletterMasthead.astro';
 import NewsletterTabs from '@components/newsletter/NewsletterTabs.astro';
-import PathSection from '@components/newsletter/PathSection.astro';
 import { Package, Video, Heart, BookOpen, Check, ArrowUpRight, Star, Quote } from '@lucide/astro';
 import { getProducts, getProfile } from '@lib/content';
 
@@ -105,8 +104,6 @@ const onTopmate = (price: string) => /topmate/i.test(price);
       )
     }
   </div>
-
-  <PathSection />
 </BaseLayout>
 
 <style>

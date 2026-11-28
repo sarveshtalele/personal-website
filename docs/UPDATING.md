@@ -16,7 +16,7 @@ page is generated from Markdown in `content/`, so you never need to touch code t
 | You shared the article on LinkedIn                 | That article's `linkedin:` field                                                                                                   | "Join the discussion on LinkedIn" at the end of the article                                           |
 | It first appeared on Medium                        | Set `canonical:` to the Medium URL                                                                                                 | Search engines credit the original                                                                    |
 | You fix a typo in an old article                   | That article's `index.md` (add `updatedDate:` only for real revisions)                                                             | The article; "Updated" date if set                                                                    |
-| You post on LinkedIn or write elsewhere            | `content/references/links.md` → `items:`                                                                                           | `/references` (filters by source and topic)                                                           |
+| You read something worth sharing                   | `content/notes/notes.md` → `items:` (title, url, source, note)                                                                     | Newsletter Notes tab and "From my reading list" on the newsletter home                                |
 | You appear on a podcast or give a talk             | `content/media/appearances.md` → `items:` (YouTube video ID)                                                                       | Homepage "On air" with thumbnail, `/references`                                                       |
 | You start a new job or get promoted                | `content/experience/<company-role>.md` (set old job's `current: false` + `endDate:`)                                               | Experience page, landing "Journey", dashboard "Currently" card                                        |
 | A new impact number you can prove                  | `content/dashboard/metrics.md` → `impact:`                                                                                         | Dashboard + landing impact tiles                                                                      |
@@ -117,10 +117,17 @@ Each item: `title`, `type` (e.g. `Video call · 30 min`), `price` (`Free`, a pri
 `rating`/`ratings` (shown with a link to Topmate as proof) and `testimonials`. The free bundle also feeds step 3 of the
 "From curious to certified" path.
 
-### `content/references/links.md`, posts and articles elsewhere
+### `content/notes/notes.md`, your reading list
 
-Each item: `title`, `url` (https), `source` (e.g. `LinkedIn`, `Medium`), `date`, optional `note` and `topics`.
-Sources and topics become filters on `/references` automatically.
+Each item: `title`, `url` (https), `source` (e.g. `Anthropic`, `Medium`, `arXiv`), optional `author`, `added`
+(YYYY-MM-DD), `note` (one line on why it's worth reading), `topics`. Sources and topics become filters on
+`/newsletter/notes`; the three newest appear on the newsletter home.
+
+### `content/profile/sarvesh.md` → `about:`, the About page
+
+`intro` (paragraphs), `highlights` (bullets) and `recognition` (text + proof link). Your longer story is the body of the
+same file and appears below as "How I got here". Each `approach:` step can carry a `diagram:` (layers bottom → top,
+`flow`, `badge`) for the exploded 3D diagrams in "How I build AI systems".
 
 ### `content/media/appearances.md`, podcasts and talks
 
@@ -164,27 +171,28 @@ Only one entry should have `current: true`.
 
 ## 3. Theme (do not change by accident)
 
-The site is **"Andromeda Voyage"**: dark-only, deep indigo space with starlight text, nebula violet accents and the
-warm gold of the galaxy's core for buttons. The newsletter also has a **light paper** reading mode.
+The site is **"Deep Space"**: dark, deep indigo space with starlight text, nebula violet accents and warm gold for
+buttons. Newsletter readers can switch to a **light paper** reading mode.
 
-- **Homepage voyage** (`MissionScene.astro`, `src/scripts/mission-scene.ts`): you fly first-person toward the
-  Andromeda galaxy. Scrolling is the throttle; fast scrolling stretches the stars into warp streaks. Each chapter is a
-  world you pass: Earth (Departure), an orbital station (Flight Clearance), an asteroid field (Flight Protocol), a
-  ringed giant (Mission Telemetry), a shipyard moon (Engineering Bay), a nebula relay (Transmissions), a pulsar (Comms
-  Channel), an ice world (Flight Academy), binary stars (Instrument Panel), a wormhole (Voyage Log), and a black hole
-  before Andromeda fills the screen (Open Channel). Phones get a lighter scene; reduced motion gets still frames; no
-  WebGL gets a CSS galaxy. Chapter names and headings live in `src/pages/index.astro` (`chapters`).
-- **Cockpit** (`MissionHUD.astro`): window frame, sector name, velocity, a countdown of the 2.537 million light-years
-  to Andromeda, a sound chip, and (on wide screens) a chapter rail.
+- **Homepage voyage** (`MissionScene.astro`, `src/scripts/mission-scene.ts`): you fly first-person through space.
+  Scrolling is the throttle; fast scrolling stretches the stars into warp streaks. Each chapter is a world you pass:
+  Earth (Departure), an orbital station (Flight Clearance), an asteroid field (Flight Protocol), a ringed giant (Mission
+  Telemetry), a shipyard moon (Engineering Bay), a nebula relay (Transmissions), a pulsar (Comms Channel), an ice world
+  (Flight Academy), binary stars (Instrument Panel), a wormhole (Voyage Log), and a black hole before the view opens
+  into deep space (Open Channel). Phones get a lighter scene; reduced motion gets still frames; no WebGL gets a CSS sky.
+- **Cockpit** (`MissionHUD.astro`): window frame, sector name, velocity, mission progress (0–100%), a sound chip, and
+  (on wide screens) a chapter rail.
 - **Soundtrack** (`SoundToggle.astro`, `src/scripts/sound.ts`): a speaker icon in the navbar. **Off by default**, it
   only starts when someone taps it. Generated live in the browser (no audio files): an ambient pad that changes chord
   per chapter, an engine hum that follows scroll speed, soft hover blips, and a whoosh at warp.
-- **Hero** (`IntroHero.astro`): no photo. Status line, role, the quote rising in word by word, headline, tagline,
+- **Hero** (`IntroHero.astro`): no photo (it's in the navbar). Role, the quote rising in word by word, headline, tagline,
   buttons, highlight tags (Claude certifications and GitHub stars are automatic; the rest come from `heroChips:`), and
   socials.
-- **Newsletter** (`src/components/newsletter/`): a night-sky illustration hero with your photo and a giant wordmark,
-  the "From curious to certified" storybook path, and a Substack-style article page. A sun/moon switch appears only on
-  newsletter pages; light paper is the default.
+- **Newsletter** (`src/components/newsletter/`): the hero is a night hillside with a small explorer and four 3D step
+  cards along a glowing trail (from curious to certified), under your photo and the newsletter name. A sun/moon switch
+  on newsletter pages lets readers pick light paper; dark is the default.
+- **How I build AI systems** (`ScrollStory.astro` + `ExplodedStack.astro`): each step has an exploded 3D diagram whose
+  layers pull apart as the card arrives, with a signal travelling through them.
 - **Credential cards**, **toolbox bento**, **stacking "How I build AI systems" cards**, **⌘K quick menu**, card
   spotlight + tilt, heading wipe-ins, count-ups and a back-to-top progress ring work as before.
 
@@ -238,13 +246,13 @@ workflow re-runs it automatically.
 
 ## 7. Suggested cadence
 
-| How often                       | What                                                                                  |
-| ------------------------------- | ------------------------------------------------------------------------------------- |
-| Every article                   | New newsletter folder; add the LinkedIn post to `linkedin:` and `references/links.md` |
-| Monthly                         | Review `pinned:` order; add GitHub topics to new repos                                |
-| Quarterly                       | Dashboard metrics, experience highlights, skills                                      |
-| On each credential              | Certification file + badge image; `credentials:` in profile                           |
-| When Anthropic updates the exam | `claude/exams/foundations.md`, affected questions                                     |
+| How often                       | What                                                                            |
+| ------------------------------- | ------------------------------------------------------------------------------- |
+| Every article                   | New newsletter folder (as a pull request); add the LinkedIn post to `linkedin:` |
+| Monthly                         | Review `pinned:` order; add GitHub topics to new repos                          |
+| Quarterly                       | Dashboard metrics, experience highlights, skills                                |
+| On each credential              | Certification file + badge image; `credentials:` in profile                     |
+| When Anthropic updates the exam | `claude/exams/foundations.md`, affected questions                               |
 
 ## 8. Writing style
 

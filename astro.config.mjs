@@ -16,6 +16,7 @@ export default defineConfig({
   redirects: {
     '/blog': '/newsletter',
     '/blog/i-built-a-financial-ai-that-refuses-to-guess': '/newsletter',
+    '/references': '/newsletter/notes',
   },
   integrations: [mdx(), sitemap()],
   markdown: {

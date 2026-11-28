@@ -33,7 +33,7 @@ const claudeCerts = (await getCollection('certifications'))
   .filter((c) => c.data.featured && c.data.badge)
   .sort(byDateDesc((c) => c.data.date));
 
-// The homepage is a voyage to Andromeda: one world per chapter (see MissionScene).
+// The homepage is a space voyage: one world per chapter (see MissionScene).
 // `label` is the themed sector name; `title` is the plain heading.
 const chapters = [
   { id: 'launch', label: 'Departure', title: 'Introduction' },
@@ -165,8 +165,8 @@ const eyebrow = (id: string) => `Sector ${n(id)} · ${ch(id).label}`;
             eyebrow={eyebrow('on-air')}
             title={ch('on-air').title}
             description="Conversations about moving into AI, shipping it for real, and the Claude exams."
-            href="/references"
-            linkLabel="All references"
+            href="/newsletter/about"
+            linkLabel="More about me"
           >
             <div class="grid gap-6" data-reveal>
               {appearances.slice(0, 2).map((a) => (

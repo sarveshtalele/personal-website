@@ -3,13 +3,15 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import NewsletterMasthead from '@components/newsletter/NewsletterMasthead.astro';
 import NewsletterTabs from '@components/newsletter/NewsletterTabs.astro';
 import FollowLinkedIn from '@components/FollowLinkedIn.astro';
+import PodcastCard from '@components/PodcastCard.astro';
 import { BadgeCheck, ArrowRight } from '@lucide/astro';
-import { getIssues, getProfile } from '@lib/content';
+import { getIssues, getProfile, getAppearances } from '@lib/content';
 import { topicIndex } from '@lib/newsletter';
 
 const { data: profile } = await getProfile();
 const nl = profile.newsletter;
 const articles = await getIssues();
+const appearances = await getAppearances();
 const topics = topicIndex(articles);
 const creds = profile.credentials.slice(0, 4);
 ---
@@ -42,6 +44,18 @@ const creds = profile.credentials.slice(0, 4);
                 <a href={`/newsletter/archive?topic=${t.slug}`} class="pill">
                   {t.label} <span class="opacity-60">{t.count}</span>
                 </a>
+              ))}
+            </div>
+          </>
+        )
+      }
+      {
+        appearances.length > 0 && (
+          <>
+            <h2>Hear me talk about it</h2>
+            <div class="not-prose mt-5 grid gap-5">
+              {appearances.slice(0, 2).map((a) => (
+                <PodcastCard item={a} />
               ))}
             </div>
           </>

@@ -107,8 +107,8 @@ const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [per
 <script is:inline>
   (function () {
     const d = document.documentElement;
-    // The site is dark-only. Newsletter pages open in light "paper" mode and
-    // the reader can switch; that choice is remembered for newsletter pages.
+    // The site is dark. On newsletter pages a reader can switch to light "paper"
+    // mode; that choice is remembered for newsletter pages.
     const nl = /^\/newsletter(\/|$)/.test(location.pathname);
     let stored = null;
     if (nl) {
@@ -118,7 +118,7 @@ const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [per
         /* storage blocked */
       }
     }
-    d.classList.toggle('dark', nl ? stored === 'dark' : true);
+    d.classList.toggle('dark', nl ? stored !== 'light' : true);
     if (nl) d.classList.add('nl');
     d.classList.add('js');
   })();

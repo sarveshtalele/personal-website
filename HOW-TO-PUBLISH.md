@@ -1,11 +1,14 @@
 # How to publish a newsletter article
 
-You don't need to install anything. Everything below works on **github.com** in your browser. When you commit to
-`main`, the site rebuilds and your article is live at `sarveshtalele.org/newsletter/<folder-name>` in about two minutes.
+You don't need to install anything. Everything below works on **github.com** in your browser.
+
+**Nothing goes live until you approve it.** `main` is protected: every new article (and every other change) arrives
+as a **pull request**, an automatic check validates it, and it only goes live when you click **Merge**. About two
+minutes later it's at `sarveshtalele.org/newsletter/<folder-name>`.
 
 ---
 
-## The 5-step version
+## Publishing an article (6 steps)
 
 1. **Open** [`content/newsletter/`](content/newsletter) on GitHub.
 2. **Create the article file.** Click **Add file → Create new file** and type the name as
@@ -27,26 +30,66 @@ You don't need to install anything. Everything below works on **github.com** in 
    Your article starts here...
    ```
 
-4. **Commit** the file (green **Commit changes** button).
-5. **Add images** (skip if you have none): open your new folder, click **Add file → Upload files**, and drag your
-   images in. Then click **Commit changes**. In the text, add an image like this:
-   `![What the image shows](./images/screenshot-1.png)`. Images must be in an `images/` folder inside the article's
-   folder, so upload them as `images/cover.png` etc., or drag a whole `images` folder from your computer.
+4. **Commit to a new branch.** Click **Commit changes…**, choose **"Create a new branch for this commit and start a
+   pull request"**, and confirm. (Committing straight to `main` is blocked, so this is the only option.)
+5. **Add images** (skip if you have none): switch to your new branch, open the article's folder, click **Add file →
+   Upload files**, and drag your images in, committing to the same branch. In the text, add an image like this:
+   `![What the image shows](./images/screenshot-1.png)`. Images live in an `images/` folder inside the article's
+   folder.
+6. **Approve it.** Open the pull request. When the check **"Lint, type-check, validate content, build"** is green,
+   read the changes under **Files changed**, then click **Merge pull request**. That's your approval: the site
+   rebuilds and the article is live in about two minutes. If the check is red, click **Details** to see what to fix.
 
-That's it. Watch the **Actions** tab: when "Deploy to GitHub Pages" turns green, the article is live.
+Not ready yet? Leave the pull request open, or set `draft: true`. Nothing is published until you merge.
+
+## Adding a note to your reading list
+
+Open [`content/notes/notes.md`](content/notes/notes.md), click the pencil icon, and add an item at the top of
+`items:`:
+
+```yaml
+- title: The article's title
+  url: https://example.com/the-article
+  source: Anthropic
+  author: Who wrote it
+  added: 2026-12-05
+  note: One line on why it's worth reading.
+  topics: [Claude, Agents]
+```
+
+Commit to a new branch and start a pull request, then merge it, the same way as above. It appears on the
+newsletter's **Notes** tab and in "From my reading list" on the newsletter home.
+
+## One-time setup: protect `main` (2 minutes)
+
+This is what makes "nothing goes live until I approve it" true. Do it once:
+
+1. On GitHub, open the repository → **Settings** → **Rules** → **Rulesets** → **New ruleset** → **New branch
+   ruleset**.
+2. **Ruleset name:** `Protect main`. **Enforcement status:** Active. Leave the bypass list empty.
+3. **Target branches:** Add target → **Include default branch**.
+4. Tick these rules:
+   - **Restrict deletions**
+   - **Require a pull request before merging** (leave required approvals at 0; GitHub doesn't let you approve your
+     own pull request, so merging is the approval)
+   - **Require status checks to pass** → Add checks → `Lint, type-check, validate content, build`
+   - **Block force pushes**
+5. Click **Create**.
+
+From then on, every change, including the ones I make, comes to you as a pull request to review and merge.
 
 ---
 
 ## What happens automatically
 
-| You do                                      | The site does                                                                                             |
-| ------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Commit `content/newsletter/<name>/index.md` | Adds the article to `/newsletter` (newest first), the archive, the homepage, the sitemap, and site search |
-| Add `tags:`                                 | Creates a topic page for each tag and adds it to the archive filters and topic shelves                    |
-| Add `cover:`                                | Uses it on the card, at the top of the article, and as the LinkedIn/Twitter preview image                 |
-| Add `seoTitle:`                             | Uses it as the Google title (keep it under ~60 characters); `title` stays on the page                     |
-| Add `linkedin:`                             | Shows "Join the discussion on LinkedIn" at the end of the article                                         |
-| Upload images                               | Resizes and compresses them for fast loading                                                              |
+| You do                                               | The site does                                                                                             |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Merge a PR with `content/newsletter/<name>/index.md` | Adds the article to `/newsletter` (newest first), the archive, the homepage, the sitemap, and site search |
+| Add `tags:`                                          | Creates a topic page for each tag and adds it to the archive filters and topic shelves                    |
+| Add `cover:`                                         | Uses it on the card, at the top of the article, and as the LinkedIn/Twitter preview image                 |
+| Add `seoTitle:`                                      | Uses it as the Google title (keep it under ~60 characters); `title` stays on the page                     |
+| Add `linkedin:`                                      | Shows "Join the discussion on LinkedIn" at the end of the article                                         |
+| Upload images                                        | Resizes and compresses them for fast loading                                                              |
 
 ## Every field
 

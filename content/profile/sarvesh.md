@@ -32,14 +32,60 @@ quotes:
 
 # "How I work" scroll story on the landing page. Steps light up as you scroll.
 approach:
+  # Each step can carry an exploded-view diagram: layers listed bottom → top.
+  # flow: up | down-up | fan. badge: text + tone (gold | red | green), shown on the top layer.
   - title: Understand the problem first.
     text: Before I open an editor, I talk to the people who will use the thing. What do they need, and what happens if it's wrong?
+    diagram:
+      flow: up
+      layers:
+        - title: People & workflows
+          items: [Ops team, Finance, Leadership, Today's process]
+        - title: Needs & cost of failure
+          items: [Must be exact, Must be auditable, Fast enough]
+        - title: Spec
+          items: [Goals, Constraints, Success criteria, Out of scope]
+          mark: Success criteria
+      badge: { text: Spec signed off, tone: green }
   - title: Let code do the maths.
     text: Models are great at reading and explaining. Anything that has to be exact, like money, rules, or IDs, goes through tested code instead.
+    diagram:
+      flow: down-up
+      layers:
+        - title: Tested code & data
+          items: [calculate_emi(), apply_policy(), 214 unit tests]
+          mark: 214 unit tests
+        - title: MCP tool layer
+          items: [schema, validate, call tool]
+        - title: LLM reasons & explains
+          items: ['"What will my EMI be?"', plain-English answer]
+      badge: { text: 'EMI = 43,391.12 (exact)', tone: gold }
   - title: Keep each agent small.
     text: One coordinator, a few focused helpers, and clear hand-offs. Easier to test, easier to fix, cheaper to run.
+    diagram:
+      flow: fan
+      layers:
+        - title: Tools, RAG & memory
+          items: [vector store, APIs, memory, docs]
+        - title: Focused helper agents
+          items: [Research, Drafting, Review, Compliance]
+        - title: Coordinator
+          items: [plan, route, merge]
+          mark: route
+      badge: { text: Hand-off complete, tone: green }
   - title: Ship it, then watch it.
     text: Logs, audits, security checks, and test harnesses from day one, so teams can trust it on a busy Monday morning.
+    diagram:
+      flow: up
+      layers:
+        - title: Gateway & auth
+          items: [SSO, rate limits, audit log]
+        - title: Agents in production
+          items: [traces, tool calls, latency]
+        - title: Evals & guardrails
+          items: [eval suite, PII filter, policy check]
+          mark: policy check
+      badge: { text: 1 unsafe reply blocked, tone: red }
 
 socials:
   github: https://github.com/sarveshtalele
@@ -74,6 +120,29 @@ credentials:
   - label: 8 awards at TCS
     note: Tata Consultancy Services
     href: /experience
+
+# About page: the opening, key highlights, and certifications & recognition.
+about:
+  intro:
+    - AI Engineer specialising in Agentic AI, Generative AI, and Enterprise Automation, focused on building scalable AI solutions that drive business growth, operational efficiency, and intelligent decision-making.
+    - Experienced in designing production-grade multi-agent systems, RAG applications, enterprise AI platforms, and automation solutions using Claude Code, Azure AI, Microsoft Foundry, LangChain, LangGraph, and FastAPI.
+  highlights:
+    - Delivered AI initiatives contributing to the TCS CEO's office for 25% TCV growth and a 40% reduction in executive agentic workflows using Copilot Studio.
+    - Built enterprise AI services and secure AI access that teams across the business rely on every day.
+    - Reduced manual effort through intelligent automation and multi-agent workflows.
+    - Developed award-winning Graph-RAG research recognised among the Top 15 internal research papers.
+    - Deployed a Software Design Document (SDD) framework using Spec-kit to reverse-engineer monolithic legacy codebases, cutting the application modernisation discovery phase by 50%.
+  recognition:
+    - text: Claude Certified Architect, Foundations and Professional (Anthropic)
+      href: /certifications
+    - text: CSAI Professional Certificate (Harvard Extension School)
+      href: /certifications
+    - text: Google Data Analytics Professional Certificate (Google)
+      href: /certifications
+    - text: 8× Award Recipient (Tata Consultancy Services)
+      href: /experience
+    - text: Guinness World Record Participant (2021)
+      href: /about#achievements
 
 achievements:
   - text: 8× awards from Tata Consultancy Services, including an On the Spot Award

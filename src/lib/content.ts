@@ -38,6 +38,13 @@ export async function getIssues(): Promise<(CollectionEntry<'newsletter'> & { is
 
 export { render };
 
+/** Reading-list notes, newest first. */
+export async function getNotes() {
+  const entry = await getEntry('notes', 'notes');
+  if (!entry) throw new Error('Missing content/notes/notes.md');
+  return { ...entry.data, items: [...entry.data.items].sort((a, b) => b.added.valueOf() - a.added.valueOf()) };
+}
+
 /** Topmate products for the newsletter. */
 export async function getProducts() {
   const entry = await getEntry('products', 'products');

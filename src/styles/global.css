@@ -4,7 +4,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Theme tokens: "Andromeda Voyage".
+ * Theme tokens: "Deep Space".
  * Dark (the whole site): indigo void, starlight ink, nebula violet, ion blue,
  *   and the warm gold of the galactic core for primary actions.
  * Light "paper" (newsletter pages only, by reader choice): off-white paper,
@@ -564,7 +564,7 @@ body {
 }
 
 /* ------------------------------------------------------------------ */
-/* Andromeda: cockpit-glass panels and a quiet starfield (dark only)    */
+/* Deep space: cockpit-glass panels and a quiet starfield (dark only)    */
 /* ------------------------------------------------------------------ */
 .dark .card {
   background: linear-gradient(180deg, rgb(26 30 66 / 0.72), rgb(14 16 38 / 0.78));

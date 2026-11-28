@@ -5,7 +5,7 @@ import Button from '@components/Button.astro';
 import SkillsBento from '@components/SkillsBento.astro';
 import CredentialWall from '@components/CredentialWall.astro';
 import VerifiedBadges from '@components/VerifiedBadges.astro';
-import { GraduationCap, Trophy, ArrowRight } from '@lucide/astro';
+import { GraduationCap, Trophy, ArrowRight, Sparkles, BadgeCheck } from '@lucide/astro';
 import { getProfile } from '@lib/content';
 
 const profile = await getProfile();
@@ -17,7 +17,13 @@ const p = profile.data;
   <div class="grid gap-12 lg:grid-cols-[18rem_minmax(0,1fr)]">
     <div class="lg:sticky lg:top-24 lg:self-start" data-reveal>
       <div class="about-arch mx-auto w-56 lg:w-full">
-        <img src={p.photo} alt={p.fullName} width="320" height="400" class="h-full w-full object-cover" />
+        <img
+          src="/images/sarvesh-talele.webp"
+          alt={p.fullName}
+          width="800"
+          height="800"
+          class="h-full w-full object-cover"
+        />
       </div>
       <p class="mt-6 text-center font-display text-2xl font-semibold text-fg lg:text-left">{p.fullName}</p>
       <p class="mt-1 text-center text-sm text-fg-muted lg:text-left">{p.role}</p>
@@ -29,6 +35,58 @@ const p = profile.data;
     </div>
 
     <div class="min-w-0">
+      {
+        p.about.intro.length > 0 && (
+          <div class="about-intro" data-reveal>
+            {p.about.intro.map((para, i) => (
+              <p class:list={[i === 0 ? 'lead' : 'mt-4']}>{para}</p>
+            ))}
+          </div>
+        )
+      }
+
+      {
+        p.about.highlights.length > 0 && (
+          <div class="card mt-10 p-6 sm:p-8" data-reveal>
+            <p class="flex items-center gap-2 text-xl font-bold text-fg">
+              <Sparkles class="h-5 w-5 text-primary" aria-hidden="true" /> Key highlights
+            </p>
+            <ul class="mt-5 grid gap-3">
+              {p.about.highlights.map((h) => (
+                <li class="flex gap-3 text-[0.97rem] leading-relaxed text-fg-muted">
+                  <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-primary" aria-hidden="true" />
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+
+      {
+        p.about.recognition.length > 0 && (
+          <div class="card mt-6 p-6 sm:p-8" data-reveal>
+            <p class="flex items-center gap-2 text-xl font-bold text-fg">
+              <BadgeCheck class="h-5 w-5 text-primary" aria-hidden="true" /> Certifications &amp; recognition
+            </p>
+            <ul class="mt-5 grid gap-2.5 sm:grid-cols-2">
+              {p.about.recognition.map((r) => (
+                <li>
+                  {r.href ? (
+                    <a href={r.href} class="recog">
+                      {r.text}
+                    </a>
+                  ) : (
+                    <span class="recog">{r.text}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+
+      <h2 class="mb-4 mt-14 text-2xl font-bold text-fg" data-reveal>How I got here</h2>
       <div class="prose" data-reveal>
         <Content />
       </div>
@@ -121,6 +179,34 @@ const p = profile.data;
 </PageLayout>
 
 <style>
+  .about-intro {
+    color: var(--fg-muted);
+    font-size: 1.05rem;
+    line-height: 1.75;
+  }
+  .about-intro .lead {
+    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+    line-height: 1.45;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--fg);
+  }
+  .recog {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    border-radius: 0.85rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 0.65rem 0.9rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--fg);
+    transition: border-color 200ms ease;
+  }
+  a.recog:hover {
+    border-color: var(--primary);
+  }
   .about-arch {
     aspect-ratio: 4 / 5;
     overflow: hidden;

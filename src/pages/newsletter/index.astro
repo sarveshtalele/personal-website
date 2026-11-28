@@ -1,18 +1,19 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import NewsletterHero from '@components/newsletter/NewsletterHero.astro';
 import NewsletterTabs from '@components/newsletter/NewsletterTabs.astro';
 import PathSection from '@components/newsletter/PathSection.astro';
 import ArticleCard from '@components/newsletter/ArticleCard.astro';
+import NoteCard from '@components/newsletter/NoteCard.astro';
 import FollowLinkedIn from '@components/FollowLinkedIn.astro';
 import { ArrowLeft, ArrowRight } from '@lucide/astro';
-import { getIssues, getProfile } from '@lib/content';
+import { getIssues, getProfile, getNotes } from '@lib/content';
 import { minutesRead, topicIndex } from '@lib/newsletter';
 import { slugifyTag } from '@utils/format';
 
 const { data: profile } = await getProfile();
 const nl = profile.newsletter;
 const articles = await getIssues();
+const notes = (await getNotes()).items.slice(0, 3);
 const minutes = Object.fromEntries(await Promise.all(articles.map(async (p) => [p.id, await minutesRead(p)] as const)));
 const topics = topicIndex(articles);
 const [featured, ...rest] = articles;
@@ -25,7 +26,7 @@ const shelves = topics
 ---
 
 <BaseLayout title={nl.name} description={nl.tagline}>
-  <NewsletterHero />
+  <PathSection />
   <NewsletterTabs active="home" />
 
   <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
@@ -35,6 +36,7 @@ const shelves = topics
       ) : (
         <div class="grid gap-10 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:gap-12">
           <div data-reveal>
+            <h2 class="mb-6 text-2xl font-bold tracking-tight text-fg">Featured article</h2>
             <ArticleCard article={featured} minutes={minutes[featured.id]} variant="featured" eager />
           </div>
           <aside data-reveal class="reveal-i-2">
@@ -75,7 +77,28 @@ const shelves = topics
     }
   </div>
 
-  <PathSection />
+  {
+    notes.length > 0 && (
+      <section class="mx-auto max-w-6xl px-4 pb-4 pt-6 sm:px-6" aria-labelledby="reading-title">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-t border-line pt-12">
+          <div>
+            <p class="eyebrow">Notes</p>
+            <h2 id="reading-title" class="mt-2 text-2xl font-bold tracking-tight text-fg sm:text-3xl">
+              From my reading list
+            </h2>
+          </div>
+          <a href="/newsletter/notes" class="link-arrow text-sm font-semibold">
+            All notes <ArrowRight class="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+        <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {notes.map((n) => (
+            <NoteCard note={n} />
+          ))}
+        </div>
+      </section>
+    )
+  }
 
   {
     shelves.length > 0 && (

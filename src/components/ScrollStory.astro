@@ -5,6 +5,7 @@
  * Works on touch screens (pure scroll + position: sticky). Steps come from
  * `approach:` in content/profile/sarvesh.md.
  */
+import ExplodedStack from './ExplodedStack.astro';
 import { getProfile } from '@lib/content';
 
 interface Props {
@@ -18,7 +19,7 @@ const steps = profile.approach;
 
 {
   steps.length > 0 && (
-    <section class="mx-auto max-w-5xl px-4 py-20 sm:px-6 sm:py-28" data-stack aria-labelledby="stack-title">
+    <section class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28" data-stack aria-labelledby="stack-title">
       <div class="mx-auto max-w-2xl text-center" data-reveal>
         <p class="eyebrow justify-center">{eyebrow}</p>
         <h2 id="stack-title" class="mt-3 font-display text-4xl font-bold leading-tight text-fg sm:text-5xl">
@@ -33,7 +34,7 @@ const steps = profile.approach;
               <span class="stack-num" aria-hidden="true">
                 {String(i + 1).padStart(2, '0')}
               </span>
-              <div class="relative pr-20 sm:pr-36">
+              <div class:list={['stack-body relative', s.diagram ? 'has-diagram' : 'pr-20 sm:pr-36']}>
                 <div class="max-w-xl">
                   <p class="text-sm font-semibold text-accent">
                     Step {String(i + 1).padStart(2, '0')} of {String(steps.length).padStart(2, '0')}
@@ -41,6 +42,14 @@ const steps = profile.approach;
                   <h3 class="mt-3 font-display text-3xl font-bold leading-tight text-fg sm:text-4xl">{s.title}</h3>
                   <p class="mt-4 text-lg leading-relaxed text-fg-muted">{s.text}</p>
                 </div>
+                {s.diagram && (
+                  <ExplodedStack
+                    layers={s.diagram.layers}
+                    flow={s.diagram.flow}
+                    badge={s.diagram.badge}
+                    label={`Diagram for "${s.title}"`}
+                  />
+                )}
               </div>
               <div class="stack-progress" aria-hidden="true">
                 {steps.map((_, k) => (
@@ -81,6 +90,18 @@ const steps = profile.approach;
     filter: brightness(var(--b, 1));
     will-change: transform;
   }
+  .stack-body.has-diagram {
+    display: grid;
+    gap: 0.5rem;
+    align-items: center;
+    padding-top: 1rem;
+  }
+  @media (min-width: 900px) {
+    .stack-body.has-diagram {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 2rem;
+    }
+  }
   .stack-glow {
     position: absolute;
     right: -15%;
@@ -116,7 +137,7 @@ const steps = profile.approach;
     position: absolute;
     right: clamp(1.25rem, 4vw, 3rem);
     top: clamp(1rem, 3vw, 2.25rem);
-    font-size: clamp(3.25rem, 9vw, 6.5rem);
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.05em;
@@ -124,7 +145,7 @@ const steps = profile.approach;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    opacity: 0.9;
+    opacity: 0.35;
   }
   .stack-progress {
     position: absolute;

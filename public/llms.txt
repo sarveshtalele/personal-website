@@ -4,11 +4,11 @@
 
 ## Key pages
 
-- [Home](https://sarveshtalele.org/): Andromeda Voyage, an interactive story of my work: credentials, impact metrics, how I work, pinned projects, newsletter, podcast, Claude Prep, journey.
+- [Home](https://sarveshtalele.org/): A space voyage, an interactive story of my work: credentials, impact metrics, how I work, pinned projects, newsletter, podcast, Claude Prep, journey.
 - [Dashboard](https://sarveshtalele.org/dashboard): Evidence-backed engineering metrics (each links to its proof), GitHub statistics from the GitHub API, verified credentials and research.
 - [Projects](https://sarveshtalele.org/projects): Every public GitHub repository with stars, forks, language, and categories (Agentic AI, MCP, RAG, Claude Skills, Claude Code, Machine Learning, Developer Tools).
 - [Newsletter](https://sarveshtalele.org/newsletter): Sarvesh's AI Newsletter. Plain-English articles on Claude, AI agents, MCP, and careers in AI. Archive: https://sarveshtalele.org/newsletter/archive · Products: https://sarveshtalele.org/newsletter/products
-- [References](https://sarveshtalele.org/references): Podcasts, talks, LinkedIn posts, and articles published elsewhere.
+- [Notes](https://sarveshtalele.org/newsletter/notes): My reading list of useful articles, papers and talks on AI, each with a one-line note.
 - [Claude](https://sarveshtalele.org/claude): Claude Certified Architect badges, study guides, and free practice tools.
 - [CCAR-F Mock Exam](https://sarveshtalele.org/claude/quiz): Free timed 60-question mock exam for the Claude Certified Architect, Foundations exam (unofficial, not affiliated with Anthropic).
 - [Learn & Review](https://sarveshtalele.org/claude/review): 360 original CCAR-F practice questions grouped by domain and task statement, each with explanations and the Claude documentation page to read. Also as PDFs: https://sarveshtalele.org/claude/downloads/ccar-f-practice-questions-study.pdf and https://sarveshtalele.org/claude/downloads/ccar-f-practice-questions-practice.pdf
