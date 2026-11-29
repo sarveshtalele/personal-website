@@ -183,3 +183,5 @@ Format: `[YYYY-MM-DD HH:MM UTC] TYPE — note` where TYPE is PLAN, DECISION, ACT
 [2026-11-29 15:11 UTC] DONE — Removed the mechanical-engineering/KUKA paragraph from the About Background story at the owner's request.
 
 [2026-11-29 16:08 UTC] DONE — Removed the MIG Welding (8-axis KUKA) certification (content/certifications/kuka-robot-welding.md) at the owner's request; the CEMS job on Experience is unchanged.
+
+[2026-11-29 16:13 UTC] DONE — Removed both CEMS traineeships (industrial robotics, NX11/Teamcenter) from Experience at the owner's request; TCS is now the only role.
