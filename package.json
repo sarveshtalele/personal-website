@@ -11,7 +11,7 @@
   "scripts": {
     "prepare:data": "node scripts/build-covers.mjs && node scripts/copy-vendor.mjs && node scripts/fetch-github.mjs",
     "dev": "node scripts/build-covers.mjs && astro dev",
-    "build": "pnpm prepare:data && node scripts/validate-content.mjs && astro build && node scripts/csp.mjs && pagefind --site dist && node scripts/check-seo.mjs",
+    "build": "pnpm prepare:data && node scripts/validate-content.mjs && astro build && node scripts/canonical-links.mjs && node scripts/csp.mjs && pagefind --site dist && node scripts/check-seo.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "check:content": "node scripts/validate-content.mjs",

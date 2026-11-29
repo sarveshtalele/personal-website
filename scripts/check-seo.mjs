@@ -70,6 +70,17 @@ for (const file of htmlFiles(dist)) {
     }
   }
 
+  // Internal links must point at the URL that answers 200 (folder form), not a redirect.
+  const redirecting = [...html.matchAll(/href="(\/[A-Za-z0-9/_-]*[A-Za-z0-9_-])(?=[?#"])/g)]
+    .map((x) => x[1])
+    .filter(
+      (p) =>
+        existsSync(join(dist, p, 'index.html')) &&
+        !/http-equiv/i.test(readFileSync(join(dist, p, 'index.html'), 'utf8')),
+    );
+  if (redirecting.length)
+    errors.push(`${where}: ${redirecting.length} internal links go through a redirect (e.g. ${redirecting[0]})`);
+
   const indexable = !/noindex/i.test(robots) && path !== '/search/';
   if (indexable && sitemap && !sitemap.includes(`<loc>https://sarveshtalele.org${path}</loc>`))
     errors.push(`${where}: missing from the sitemap`);

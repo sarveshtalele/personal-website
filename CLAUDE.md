@@ -95,7 +95,7 @@ Article pages show no cover; cards use the article's `cover:` or the generated `
 content/**.md(x) ──► content.config.ts (zod schemas) ──► src/lib/content.ts ──► pages/components
 content/newsletter/* ──► scripts/build-covers.mjs ──► public/covers/<slug>.png (1920×1080) + <slug>-card.webp (git-ignored)
 GitHub API ──► scripts/fetch-github.mjs ──► src/data/github.json (committed snapshot) ──► src/lib/github.ts
-astro build ──► scripts/csp.mjs (CSP meta) ──► pagefind (search index) ──► scripts/check-seo.mjs ──► dist/ ──► GitHub Pages ──► IndexNow
+astro build ──► scripts/canonical-links.mjs (folder URLs) ──► scripts/csp.mjs (CSP meta) ──► pagefind (search index) ──► scripts/check-seo.mjs ──► dist/ ──► GitHub Pages ──► IndexNow
 ```
 
 Pages: `/`, `/dashboard`, `/projects`, `/newsletter`, `/newsletter/archive`, `/newsletter/notes`, `/newsletter/products`,
@@ -122,7 +122,8 @@ Pages: `/`, `/dashboard`, `/projects`, `/newsletter`, `/newsletter/archive`, `/n
 `/llms.txt` and `/llms-full.txt` are generated (`src/lib/llms.ts`); don't add static copies to `public/`. JSON-LD lives in
 `BaseHead.astro` (Person, WebSite, WebPage/ProfilePage/BlogPosting) plus page extras via the `jsonLd` prop (Blog on
 `/newsletter`, ItemList on `/newsletter/notes`). The sitemap filter/lastmod is in `astro.config.mjs`. `scripts/check-seo.mjs`
-must stay green; every page needs one `<h1>`. Search-engine verification tokens go in `SEARCH_VERIFICATION`
+must stay green (it also fails on internal links that would hit a redirect; `scripts/canonical-links.mjs` rewrites
+`/page` → `/page/` after the build, so write links either way); every page needs one `<h1>`. Search-engine verification tokens go in `SEARCH_VERIFICATION`
 (`src/lib/site.ts`). The IndexNow key file is `public/97c1bd9fdf300128b8fc84baea90ac05.txt`; keep it.
 
 ## Deploy
