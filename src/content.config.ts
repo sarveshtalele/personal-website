@@ -54,6 +54,12 @@ const profile = defineCollection({
         /** Optional full image (e.g. a certificate photo) shown in a lightbox. */
         image: z.string().optional(),
         imageAlt: z.string().optional(),
+        /** Show as a large, full-width card at the top of the homepage credentials (shows `image`). */
+        featured: z.boolean().default(false),
+        /** One or two sentences shown on a featured card. */
+        detail: z.string().optional(),
+        /** Short facts shown as chips on a featured card, e.g. "112,314 participants". */
+        facts: z.array(z.string()).default([]),
       }),
     ),
     about: z
