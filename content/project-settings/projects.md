@@ -33,6 +33,8 @@ categories:
   developer-tools: Developer Tools
 
 overrides:
+  personal-finance-mcp:
+    description: 100+ deterministic financial calculation tools for BFSI, a meta-advisor and live market data, served over MCP with a Next.js web UI.
   linkedin-autonomous-content-creation-agentic-system:
     description: Autonomous multi-agent system that researches, drafts, and schedules LinkedIn content.
   vulnerability-checks:
