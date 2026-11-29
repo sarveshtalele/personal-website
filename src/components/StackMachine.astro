@@ -1,0 +1,457 @@
+---
+/**
+ * Core stack as a machine: an architecture diagram drawn in CSS 3D.
+ * Each skill group from `skills:` in the profile is one layer of the machine
+ * (first group on top, last group is the base). Every skill is a named module
+ * with a status light on that layer's front face, so labels stay flat and
+ * readable on any screen. Glowing buses carry data up between layers.
+ *
+ * Motion: the layers sit stacked, then separate into an exploded view when the
+ * machine scrolls into view; on desktop it tilts gently toward the pointer.
+ * Without JS, or with reduced motion, it renders exploded and still.
+ */
+import { getProfile } from '@lib/content';
+
+const { data: profile } = await getProfile();
+const groups = profile.skills;
+const total = groups.reduce((n, g) => n + g.items.length, 0);
+// One theme tone per layer, top → bottom.
+const tones = ['var(--ion)', 'var(--primary)', 'var(--accent)', 'var(--success)'];
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<figure class="sm" data-sm aria-label={`Core stack: ${total} tools in ${groups.length} layers`}>
+  <div class="sm-scene">
+    <div class="sm-machine" data-sm-machine>
+      <div class="sm-head" aria-hidden="true">
+        <span class="sm-leds"><i></i><i></i><i></i></span>
+        <span class="sm-head-label">Core stack</span>
+        <span class="sm-head-meta">
+          {total} modules<span class="sm-head-extra"> · {groups.length} layers</span> · online
+        </span>
+      </div>
+
+      <ol class="sm-layers">
+        {
+          groups.map((g, i) => {
+            const level = groups.length - i;
+            return (
+              <>
+                <li class="sm-layer" style={`--tone:${tones[i % tones.length]};--i:${i}`}>
+                  <div class="sm-box">
+                    <div class="sm-front">
+                      <div class="sm-tag">
+                        <span class="sm-level">L{level}</span>
+                        <div class="min-w-0">
+                          <h3 class="sm-name">{g.group}</h3>
+                          {g.role && <p class="sm-role">{g.role}</p>}
+                        </div>
+                        <span class="sm-count" aria-label={`${g.items.length} tools`}>
+                          {pad(g.items.length)}
+                        </span>
+                      </div>
+                      <ul class="sm-mods">
+                        {g.items.map((s, k) => (
+                          <li class="sm-mod" style={`--k:${k}`}>
+                            <span class="sm-led" aria-hidden="true" />
+                            {s}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <span class="sm-top" aria-hidden="true" />
+                    <span class="sm-side" aria-hidden="true" />
+                  </div>
+                </li>
+                {i < groups.length - 1 && (
+                  <li
+                    class="sm-bus"
+                    aria-hidden="true"
+                    style={`--from:${tones[(i + 1) % tones.length]};--to:${tones[i % tones.length]}`}
+                  >
+                    <span class="sm-wire w1" />
+                    <span class="sm-wire w2" />
+                    <span class="sm-wire w3" />
+                  </li>
+                )}
+              </>
+            );
+          })
+        }
+      </ol>
+      <div class="sm-plinth" aria-hidden="true"></div>
+    </div>
+  </div>
+  <figcaption class="mt-6 text-center text-sm text-fg-faint">
+    {total} tools I use regularly, stacked the way I build: the platform at the base, my tools on top.
+  </figcaption>
+</figure>
+
+<style>
+  .sm {
+    --depth: 2.25rem;
+    --gap: 2.75rem;
+    --rx: -9deg;
+    --ry: -7deg;
+    margin: 0;
+    /* Room for the 3D side faces so nothing spills past the page. */
+    padding: 0.5rem calc(var(--depth) * 0.6) 0 0.25rem;
+    overflow-x: clip;
+  }
+  @media (max-width: 639px) {
+    .sm {
+      --depth: 1.1rem;
+      --gap: 1.9rem;
+      --rx: -7deg;
+      --ry: -5deg;
+    }
+  }
+  .sm-scene {
+    perspective: 2600px;
+    perspective-origin: 50% 10%;
+  }
+  .sm-machine {
+    position: relative;
+    max-width: 62rem;
+    margin: 0 auto;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 700ms cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  /* Header strip on the casing */
+  .sm-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: 0.8rem;
+    border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--card) 80%, transparent);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+  }
+  .sm-head-label {
+    color: var(--fg);
+  }
+  .sm-head-meta {
+    margin-left: auto;
+    text-align: right;
+    white-space: nowrap;
+  }
+  @media (max-width: 639px) {
+    .sm-head {
+      letter-spacing: 0.1em;
+    }
+    .sm-head-extra {
+      display: none;
+    }
+  }
+  .sm-leds {
+    display: inline-flex;
+    gap: 0.3rem;
+  }
+  .sm-leds i {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 9999px;
+    background: var(--success);
+    box-shadow: 0 0 8px var(--success);
+  }
+  .sm-leds i:nth-child(2) {
+    background: var(--primary);
+    box-shadow: 0 0 8px var(--primary);
+  }
+  .sm-leds i:nth-child(3) {
+    background: var(--ion);
+    box-shadow: 0 0 8px var(--ion);
+  }
+
+  .sm-layers {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    transform-style: preserve-3d;
+  }
+  .sm-layer {
+    position: relative;
+    transform-style: preserve-3d;
+  }
+
+  /* A layer is a solid box: front face (content), top face and right side. */
+  .sm-box {
+    position: relative;
+    transform-style: preserve-3d;
+  }
+  .sm-front {
+    position: relative;
+    z-index: 1;
+    border-radius: 0.9rem;
+    border: 1px solid color-mix(in srgb, var(--tone) 40%, var(--border));
+    background: linear-gradient(180deg, color-mix(in srgb, var(--tone) 9%, transparent), transparent 55%), var(--card);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--tone) 35%, transparent),
+      0 24px 50px -30px color-mix(in srgb, var(--tone) 55%, transparent);
+    padding: 1rem;
+  }
+  @media (min-width: 640px) {
+    .sm-front {
+      padding: 1.25rem 1.4rem 1.35rem;
+    }
+  }
+  .sm-top,
+  .sm-side {
+    position: absolute;
+    pointer-events: none;
+  }
+  /* Top face: hinged on the front's top edge, folded back into the scene. */
+  .sm-top {
+    left: 0;
+    right: 0;
+    top: 0;
+    height: var(--depth);
+    transform-origin: top;
+    transform: rotateX(-90deg);
+    border-radius: 0.6rem;
+    background:
+      repeating-linear-gradient(90deg, color-mix(in srgb, var(--tone) 30%, transparent) 0 1px, transparent 1px 2.2rem),
+      color-mix(in srgb, var(--tone) 22%, var(--card));
+    border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent);
+  }
+  /* Right side: hinged on the front's right edge. */
+  .sm-side {
+    top: 0;
+    bottom: 0;
+    left: 100%;
+    width: var(--depth);
+    transform-origin: left;
+    transform: rotateY(90deg);
+    border-radius: 0.6rem;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--tone) 18%, var(--bg)),
+      color-mix(in srgb, var(--card) 40%, var(--bg))
+    );
+    border: 1px solid color-mix(in srgb, var(--tone) 25%, transparent);
+  }
+
+  .sm-tag {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .sm-level {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 0.7rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--bg);
+    background: var(--tone);
+    box-shadow: 0 0 18px -2px color-mix(in srgb, var(--tone) 70%, transparent);
+  }
+  .sm-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--fg);
+  }
+  .sm-role {
+    margin-top: 0.15rem;
+    font-size: 0.78rem;
+    line-height: 1.35;
+    color: var(--fg-faint);
+  }
+  .sm-count {
+    margin-left: auto;
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: color-mix(in srgb, var(--tone) 45%, transparent);
+  }
+
+  /* Named modules: one per skill. */
+  .sm-mods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0.95rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 640px) {
+    .sm-mods {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+      gap: 0.55rem;
+    }
+  }
+  .sm-mod {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 0.42rem 0.7rem;
+    border-radius: 0.6rem;
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--surface), color-mix(in srgb, var(--bg) 60%, var(--surface)));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--fg-muted);
+    transition:
+      border-color 200ms ease,
+      color 200ms ease,
+      transform 200ms ease;
+  }
+  .sm-mod:hover {
+    border-color: var(--tone);
+    color: var(--fg);
+    transform: translateY(-2px);
+  }
+  .sm-led {
+    flex: none;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 9999px;
+    background: var(--tone);
+    box-shadow: 0 0 8px var(--tone);
+  }
+
+  /* Data buses between layers: three conduits with pulses flowing upward. */
+  .sm-bus {
+    position: relative;
+    height: var(--gap);
+    transform-style: preserve-3d;
+    transition: height 900ms cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+  .sm-wire {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    border-radius: 9999px;
+    background: linear-gradient(0deg, var(--from), var(--to));
+    opacity: 0.55;
+    overflow: hidden;
+  }
+  .sm-wire::after {
+    content: '';
+    position: absolute;
+    left: -2px;
+    width: 7px;
+    height: 0.9rem;
+    border-radius: 9999px;
+    background: #fff;
+    box-shadow:
+      0 0 10px var(--to),
+      0 0 4px #fff;
+    animation: sm-pulse 1.8s linear infinite;
+  }
+  .w1 {
+    left: 14%;
+  }
+  .w2 {
+    left: 50%;
+  }
+  .w3 {
+    left: 86%;
+  }
+  .w2::after {
+    animation-delay: -0.6s;
+  }
+  .w3::after {
+    animation-delay: -1.2s;
+  }
+  @keyframes sm-pulse {
+    from {
+      top: 100%;
+    }
+    to {
+      top: -1rem;
+    }
+  }
+
+  .sm-plinth {
+    height: 1.4rem;
+    margin: 0.4rem 4% 0;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+    pointer-events: none;
+  }
+
+  /* Assembled → exploded when it scrolls into view (only when JS runs). */
+  :global(.js) .sm:not(.is-in) .sm-bus {
+    height: 0.4rem;
+  }
+  :global(.js) .sm:not(.is-in) .sm-wire {
+    opacity: 0;
+  }
+  .sm-mod {
+    transition-delay: calc(var(--k) * 30ms);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sm-machine,
+    .sm-bus {
+      transition: none;
+    }
+    .sm-wire::after {
+      animation: none;
+      display: none;
+    }
+    :global(.js) .sm:not(.is-in) .sm-bus {
+      height: var(--gap);
+    }
+    :global(.js) .sm:not(.is-in) .sm-wire {
+      opacity: 0.55;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sm]').forEach((sm) => {
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          sm.classList.add('is-in');
+          io.disconnect();
+        }
+      },
+      { threshold: 0.2 },
+    );
+    io.observe(sm);
+
+    // Gentle tilt toward the pointer (mouse/trackpad only).
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(pointer: fine)').matches) return;
+    const machine = sm.querySelector<HTMLElement>('[data-sm-machine]');
+    if (!machine) return;
+    let raf = 0;
+    sm.addEventListener('pointermove', (e) => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const r = sm.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        sm.style.setProperty('--ry', `${(-7 + x * 8).toFixed(2)}deg`);
+        sm.style.setProperty('--rx', `${(-9 - y * 6).toFixed(2)}deg`);
+      });
+    });
+    sm.addEventListener('pointerleave', () => {
+      sm.style.removeProperty('--ry');
+      sm.style.removeProperty('--rx');
+    });
+  });
+</script>

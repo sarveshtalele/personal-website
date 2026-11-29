@@ -106,14 +106,20 @@ education:
     detail: '83.85%'
 
 skills:
-  - group: Languages & Frameworks
-    items: [Python, TypeScript, FastAPI, LangChain, LangGraph, LlamaIndex, Pandas, Scikit-learn]
-  - group: AI & Agents
-    items: [Agentic AI, Generative AI, MCP, Graph-RAG, Prompt Engineering, Claude, OpenAI, Gemini, Ollama]
-  - group: Cloud & Platform
-    items: [Azure, Microsoft Foundry, LiteLLM Proxy, MS SQL Server, Git & GitHub, CI/CD]
+  # Drawn as a machine on the homepage, About and Dashboard: the first group is the top layer, the last is the base.
+  # `role` is the short line under each layer's name.
   - group: Developer Tools
+    role: Interface · the tools I build with
     items: [Claude Code, GitHub Copilot, Copilot Studio, Codex, Antigravity, Spec-kit (SDD)]
+  - group: AI & Agents
+    role: Intelligence core · models, agents and retrieval
+    items: [Agentic AI, Generative AI, MCP, Graph-RAG, Prompt Engineering, Claude, OpenAI, Gemini, Ollama]
+  - group: Languages & Frameworks
+    role: Runtime · the code that runs it
+    items: [Python, TypeScript, FastAPI, LangChain, LangGraph, LlamaIndex, Pandas, Scikit-learn]
+  - group: Cloud & Platform
+    role: Foundation · where it runs
+    items: [Azure, Microsoft Foundry, LiteLLM Proxy, MS SQL Server, Git & GitHub, CI/CD]
 ---
 
 I started out as a mechanical engineer, teaching 8-axis KUKA robots to weld and cut steel. Robots do exactly what you

@@ -30,7 +30,7 @@ page is generated from Markdown in `content/`, so you never need to touch code t
 | Your title, headline, bio or socials change | `content/profile/sarvesh.md`                                                                                                       | Navbar, hero, footer, About, SEO metadata, JSON-LD, Contact                                           |
 | The small label above the headline          | `profile/sarvesh.md` → `heroLabel:`                                                                                                | Landing hero (currently "AI Engineer")                                                                |
 | Skill badges floating around your photo     | `profile/sarvesh.md` → `heroChips:` (up to 3)                                                                                      | Landing hero                                                                                          |
-| You learn a new tool                        | `profile/sarvesh.md` → `skills:`                                                                                                   | Toolbox cards on Home, About, and Dashboard                                                           |
+| You learn a new tool                        | `profile/sarvesh.md` → `skills:`                                                                                                   | Core-stack machine on Home, About, Dashboard                                                          |
 | The quote on the landing page               | `profile/sarvesh.md` → `quotes:` (first entry is used)                                                                             | Hero (under the headline)                                                                             |
 | A new achievement or award                  | `profile/sarvesh.md` → `achievements:` (and update the `8×` tile in `metrics.md` if it is a TCS award)                             | About "Achievements", dashboard                                                                       |
 | New profile photo                           | Replace `public/images/sarvesh-talele.jpg` (same name, square works best)                                                          | Navbar, hero, About, newsletter author line                                                           |
@@ -176,7 +176,7 @@ buttons. Newsletter readers can switch to a **light paper** reading mode.
 - **Newsletter** (`src/components/newsletter/`): the hero is a night hillside with a small explorer and four 3D step
   cards along a glowing trail (from curious to certified), under your photo and the newsletter name. A sun/moon switch
   on newsletter pages lets readers pick light paper; dark is the default.
-- **Credential cards**, **toolbox bento**, **⌘K quick menu**, card
+- **Credential cards**, **core-stack machine** (`StackMachine.astro`: each `skills:` group is a layer, first on top; `role:` is the line under its name), **⌘K quick menu**, card
   spotlight + tilt, heading wipe-ins, count-ups and a back-to-top progress ring work as before.
 
 | Token                 | Dark (whole site)                        | Light paper (newsletter only)                     |
