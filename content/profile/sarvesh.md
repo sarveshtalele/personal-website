@@ -18,7 +18,7 @@ newsletter:
   tagline: Plain-English notes on Claude, AI agents, and building AI people can trust.
   about: I write when I've learned something worth saving you the trouble of learning the hard way. Every article lives here first, and I share each one on LinkedIn.
 headline: Simple problems. Complex methods. Simple explanations.
-tagline: I'm an AI engineer at Tata Consultancy Services. I build AI agents and the plumbing around them, so big companies can actually rely on them.
+tagline: AI Engineer at Tata Consultancy Services. I design and deploy production-grade agentic AI systems, from multi-agent orchestration and retrieval-augmented generation to secure LLM infrastructure for enterprise workloads.
 summary: Sarvesh Talele, AI engineer at TCS and Claude Certified Architect. I build AI agents and MCP systems for enterprise teams, and write Sarvesh's AI Newsletter.
 location: Thane, India
 employer: Tata Consultancy Services
@@ -71,9 +71,9 @@ about:
     - Experienced in designing production-grade multi-agent systems, RAG applications, enterprise AI platforms, and automation solutions using Claude Code, Azure AI, Microsoft Foundry, LangChain, LangGraph, and FastAPI.
   highlights:
     - Delivered AI initiatives contributing to the TCS CEO's office for 25% TCV growth and a 40% reduction in executive agentic workflows using Copilot Studio.
-    - Built enterprise AI services and secure AI access that teams across the business rely on every day.
-    - Reduced manual effort through intelligent automation and multi-agent workflows.
-    - Developed award-winning Graph-RAG research recognised among the Top 15 internal research papers.
+    - Architected a secure LLM gateway on Azure that gives enterprise teams centrally managed access to large language models in daily production use.
+    - Re-engineered manual, high-effort business processes as multi-agent workflows on Microsoft Foundry and the Model Context Protocol (MCP).
+    - Designed a Graph-RAG retrieval architecture combining graph-based and hybrid retrieval, recognised among the Top 15 internal research papers in a division of 10,000+ engineers.
     - Deployed a Software Design Document (SDD) framework using Spec-kit to reverse-engineer monolithic legacy codebases, cutting the application modernisation discovery phase by 50%.
   recognition:
     - text: Claude Certified Architect, Foundations and Professional (Anthropic)
@@ -122,16 +122,17 @@ skills:
     items: [Azure, Microsoft Foundry, LiteLLM Proxy, MS SQL Server, Git & GitHub, CI/CD]
 ---
 
-I started out as a mechanical engineer, teaching 8-axis KUKA robots to weld and cut steel. Robots do exactly what you
-tell them, nothing more. That lesson stuck with me: **if something has to be precise, you have to design it that way.**
+My background is in mechanical engineering, where I programmed 8-axis KUKA industrial robots for welding and cutting.
+Industrial robotics demands deterministic behaviour: a system does exactly what it is specified to do, and nothing
+more. That discipline still shapes how I engineer AI systems: **precision has to be designed in, not hoped for.**
 
-These days I'm an AI engineer at Tata Consultancy Services. I work with the leadership team to turn slow, manual
-processes into AI agents. I've built multi-agent workflows on Microsoft Foundry and MCP, a Graph-RAG retrieval
-system that made it into the top 15 internal research papers in a division of 10,000+ engineers, and a secure LLM
-gateway on Azure that enterprise teams rely on every day.
+Today I am an AI Engineer at Tata Consultancy Services, working with the leadership team to re-engineer manual,
+high-effort business processes as agentic workflows. My work spans multi-agent orchestration on Microsoft Foundry and
+the Model Context Protocol (MCP), a Graph-RAG retrieval system recognised among the Top 15 internal research papers in
+a division of 10,000+ engineers, and a secure LLM gateway on Azure that enterprise teams use in daily production.
 
-I hold both Anthropic certifications, **Claude Certified Architect: Foundations and Professional**. I like sharing
-what I learn, so my [exam guide](https://github.com/sarveshtalele/claude-architect-exam-guide) is open source.
+I hold both Anthropic certifications, **Claude Certified Architect: Foundations and Professional**, and publish my
+preparation material as an open-source [exam guide](https://github.com/sarveshtalele/claude-architect-exam-guide).
 
-Outside work I read a lot of philosophy, write about where AI meets everyday life, and travel whenever I can. The
-idea I keep coming back to: **understand the person first, then let reliable code handle the details.**
+Beyond engineering, I study philosophy and write about where AI meets everyday decision-making. The principle behind my
+work: **model the user's intent first, then let deterministic, well-tested systems handle the execution.**

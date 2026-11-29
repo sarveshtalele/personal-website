@@ -121,7 +121,7 @@ Each item: `title`, `url` (https), `source` (e.g. `Anthropic`, `Medium`, `arXiv`
 ### `content/profile/sarvesh.md` → `about:`, the About page
 
 `intro` (paragraphs), `highlights` (bullets) and `recognition` (text + proof link). Your longer story is the body of the
-same file and appears below as "How I got here".
+same file and appears below as "Background".
 
 ### `content/media/appearances.md`, podcasts and talks
 
