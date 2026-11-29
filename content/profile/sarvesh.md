@@ -58,8 +58,6 @@ credentials:
     note: Most users in an online programming lesson in 24 hours · April 2021
     # featured: shown as the large card at the top of the homepage credentials.
     featured: true
-    detail: I was one of 112,314 people who took the same online programming lesson within 24 hours, setting the Guinness World Records title for the most users taking an online programming lesson.
-    facts: ['112,314 participants', '24 hours', '24–25 April 2021']
     badge: /images/achievements/guinness-seal.webp
     image: /images/achievements/guinness-world-record-certificate.webp
     imageAlt: Guinness World Records certificate of participation for Sarvesh K Talele, record of 112,314 users taking an online programming lesson in 24 hours, 24–25 April 2021
