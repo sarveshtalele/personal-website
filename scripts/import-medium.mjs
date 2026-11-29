@@ -25,6 +25,7 @@ import { request } from 'playwright-core';
 import TurndownService from 'turndown';
 import YAML from 'yaml';
 import sharp from 'sharp';
+import { tidyMarkdown, IMAGE } from './lib/tidy-markdown.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const OUT = join(ROOT, 'content', 'newsletter');
@@ -216,20 +217,23 @@ async function downloadImages(md, dir) {
   let n = 0;
   for (const url of urls) {
     // Medium serves resized images; ask for a sensible width.
-    const src = url.replace(/\/v2\/resize:[^/]+\//, '/v2/resize:fit:1400/');
+    const src = url.replace(/\/v2\/resize:[^/]+\//, '/v2/resize:fit:1600/');
     try {
       const res = await http.get(src, { timeout: 30000 });
       if (!res.ok()) throw new Error(`HTTP ${res.status()}`);
       const type = (res.headers()['content-type'] ?? '').split(';')[0];
       const body = await res.body();
-      // Keep the repo light: everything but GIFs becomes a WebP at most 1400 px wide.
+      // Keep the repo light: everything but GIFs becomes a WebP at most IMAGE.width wide.
       const gif = type === 'image/gif' || extname(new URL(url).pathname) === '.gif';
       const name = `${String(++n).padStart(2, '0')}${gif ? '.gif' : '.webp'}`;
       writeFileSync(
         join(dir, 'images', name),
         gif
           ? body
-          : await sharp(body).resize({ width: 1400, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer(),
+          : await sharp(body)
+              .resize({ width: IMAGE.width, withoutEnlargement: true })
+              .webp({ quality: IMAGE.quality })
+              .toBuffer(),
       );
       md = md.split(url).join(`./images/${name}`);
     } catch (e) {
@@ -257,6 +261,7 @@ async function writeArticle({ title, url, date, categories = [], html, markdown,
     .replace(/^#\s+.*\n+/, '') // a leading H1 title from saved Markdown
     .replace(/\n{3,}/g, '\n\n')
     .trim();
+  md = tidyMarkdown(md);
   mkdirSync(dir, { recursive: true });
   md = await downloadImages(md, dir);
   const plain = md

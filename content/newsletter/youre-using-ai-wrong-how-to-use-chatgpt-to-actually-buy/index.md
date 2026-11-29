@@ -79,11 +79,11 @@ According to the Department of Energy, you need approximately 20 BTU per square 
 
 Let us say you are a Mumbai family with a 900 square foot apartment. Your living room is 400 square feet, your bedroom is 300 square feet, and your kitchen and dining area is 200 square feet. You spend most of your time in the living room and bedroom during the heat.
 
-**For the living room:**
+### For the living room
 
 400 sq ft × 20 BTU per sq ft = 8,000 BTU needed
 
-**For the bedroom:**
+### For the bedroom
 
 300 sq ft × 20 BTU per sq ft = 6,000 BTU needed
 
@@ -107,7 +107,7 @@ You are a software engineer in Bangalore working from home. From April to June, 
 
 That is 14 hours per day during peak summer months.
 
-**Let us calculate your annual cost:**
+### Let us calculate your annual cost
 
 ### Bedroom AC (1.5 tons):
 
@@ -133,7 +133,7 @@ That is 14 hours per day during peak summer months.
 
 Now, if you add July and August (less intense but still hot), you might run for an additional 2 months at reduced hours. Add another 6,000 to 8,000 rupees for those months.
 
-**Annual cooling cost for two 1.5–2 ton units: approximately 17,000 to 20,000 rupees.**
+### Annual cooling cost for two 1.5–2 ton units: approximately 17,000 to 20,000 rupees.
 
 Does this fit your household budget? If you are middle class in India earning 4–5 lakhs per year, this is about 4–5 percent of your annual income for comfort during four months. If this feels manageable, you have your answer. If it does not, you now know you need to either buy a smaller unit, look for higher SEER-rated models (which cost more upfront but save 20–30 percent on running costs), or limit your AC usage to nighttime only.
 
@@ -157,7 +157,7 @@ Once you buy, most Indian households fall into the same trap. They run their AC 
 
 Set your AC to 22 degrees Celsius instead of 18. According to research on AC efficiency, each degree you raise reduces electricity consumption by 6–8 percent.
 
-**Example:**
+### Example
 
 If you lower the temperature from 22°C to 18°C (4 degrees lower), you increase electricity consumption by 4 × 7 percent = 28 percent.
 

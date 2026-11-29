@@ -183,7 +183,7 @@ content/newsletter/
 | Question         | Answer                                                                                                                                  |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | What formats?    | `.png`, `.jpg`, `.jpeg`, `.webp`, `.gif` (`.svg` for diagrams).                                                                         |
-| How big?         | Under 1 MB each (the check goes red above that). Too big? Run `pnpm optimize:images` (WebP, 1400 px) or upload a smaller copy.          |
+| How big?         | Under 1 MB each (the check goes red above that). Too big? Run `pnpm optimize:images` (WebP, 1200 px) or upload a smaller copy.          |
 | File names?      | Lowercase, no spaces: `hooks-flow.png`, not `Hooks Flow (1).PNG`. The name in the text must match the file exactly, including capitals. |
 | Captions?        | Put a line of text in _italics_ right under the image: `*Hooks run before and after every tool call.*`                                  |
 | A cover image?   | Not needed: one is generated (section 2). For your own, add `cover: ./images/my-cover.png` and `coverAlt:` to the frontmatter.          |
@@ -192,7 +192,7 @@ content/newsletter/
 ### Import your Medium articles automatically
 
 `scripts/import-medium.mjs` turns Medium posts into newsletter articles: Markdown, images downloaded into `images/`
-(as WebP), the original publish date, tags from the Medium topics, and a `medium:` link that adds an "Originally
+(as WebP, 1200 px), the original publish date, tags from the Medium topics, and a `medium:` link that adds an "Originally
 published on Medium" line at the end. Run it on your computer (see section 11), check the new folders, then open a
 pull request as usual:
 

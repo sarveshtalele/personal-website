@@ -19,7 +19,7 @@ This exam relies heavily on realistic scenarios, testing your judgment on archit
 
 ## Domain 1: The Morning Routine (Agentic Architecture & Orchestration)
 
-**Exam Weight: 27% of scored content**
+### Exam Weight: 27% of scored content
 
 ![Image Created by Author](./images/02.webp)
 
@@ -37,7 +37,7 @@ In the exam, you’ll need to understand the hub-and-spoke architecture, where a
 
 ## Domain 2: Tool Design & MCP Integration
 
-**Exam Weight: 18% of scored content**
+### Exam Weight: 18% of scored content
 
 ![Image Created by Author](./images/03.webp)
 
@@ -52,7 +52,7 @@ You need groceries, hardware supplies, and a prescription. You have different �
 
 ## Domain 3: Claude Code Configuration
 
-**Exam Weight: 20% of scored content**
+### Exam Weight: 20% of scored content
 
 ![Image created by AI](./images/04.webp)
 
@@ -66,7 +66,7 @@ Every household has rules: Shoes off at the door, trash out on Tuesdays. In the 
 
 ## Domain 4: Prompt Engineering & Structured Output
 
-**Exam Weight: 20% of scored content**
+### Exam Weight: 20% of scored content
 
 Have you ever sent someone to the store for “fruit” and they came back with a single bruised banana? Your prompt lacked explicit criteria.
 
@@ -76,7 +76,7 @@ Have you ever sent someone to the store for “fruit” and they came back with 
 
 ## Domain 5: Context Management & Reliability
 
-**Exam Weight: 15% of scored content**
+### Exam Weight: 15% of scored content
 
 By Friday, you’ve completely forgotten what happened Monday morning. This is the **“lost in the middle”** effect — you remember the start and end of the week, but the middle is a blur.
 

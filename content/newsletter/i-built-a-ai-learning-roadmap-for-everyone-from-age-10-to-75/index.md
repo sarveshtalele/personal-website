@@ -21,7 +21,7 @@ She never does.
 
 The system that sent her those results was never designed for her.
 
-## **The assumption hiding inside every AI course**
+## The assumption hiding inside every AI course
 
 Almost every AI course, bootcamp, and learning platform starts from the same invisible premise: that the person showing up already knows what kind of learner they are. That they know whether they want to code or not code. That they understand what “deploying to production” means. That they have a computer science background sitting somewhere in the back of their mind, waiting to be activated.
 
@@ -37,7 +37,7 @@ _Image Created by Author_
 
 [Sarvesh Talele - AI Engineer | Claude Certified Architect](https://sarveshtalele.org/roadmap)
 
-## **What the psychologists call it**
+## What the psychologists call it
 
 There is a concept in cognitive psychology called “the curse of knowledge.” It was documented by researchers Elizabeth Newton, Lee Ross, and Craig Fox at Stanford in the early 1990s. The idea is simple: once you know something deeply, it becomes almost impossible to remember what it felt like not to know it.
 
@@ -45,7 +45,7 @@ The people who build AI courses know Python the way a fish knows water. They gen
 
 Priya does not need to be told she should learn Python. She needs someone to ask her what she actually wants to do with AI, and then build a path backward from that answer.
 
-## **So I built something different.**
+## So I built something different.
 
 It started as a framework, a 3D learning matrix that maps three things at once: the depth of technical knowledge someone wants, the stage of life they are in, and the professional context in which they will use what they learn.
 
@@ -57,7 +57,7 @@ From those answers, it generates one of four personalized 12-week roadmaps, comp
 
 No login. No paywall. Works offline. It takes about ninety seconds to set up.
 
-## **The four paths, and why each one exists**
+## The four paths, and why each one exists
 
 The first path is for people like Priya. It is called the No-Code AI path, and it is built for teachers, managers, healthcare workers, retirees, and anyone whose power with AI comes from clear thinking and good judgment, not syntax. Week one covers prompt engineering fundamentals using Claude and ChatGPT. By week five, the learner is automating repetitive workflows with Zapier. By week twelve, they have a complete personal AI toolkit that saves them real hours every week. No code. No terminal. No apologies.
 
@@ -67,7 +67,7 @@ The third path is for software engineers who want to build production-grade AI s
 
 The fourth path is for the people who want to understand why any of this works at all. The mathematics behind neural networks, the calculus of backpropagation, the statistics that make transformers possible. This research path ends with fine-tuning a language model on a custom dataset and publishing the results. It is the hardest path, and also the most honest one about what mastery in this field actually requires.
 
-## **Why age matters more than most people admit**
+## Why age matters more than most people admit
 
 A 10-year-old learning about AI and a 68-year-old retiree learning about AI are not solving the same problem. But almost every learning platform treats them identically.
 
@@ -81,7 +81,7 @@ The developmental psychologist Jean Piaget spent decades mapping how human cogni
 
 A learning system that ignores this quietly serves one specific type of person and asks everyone else to adapt.
 
-## **The part nobody wants to say out loud**
+## The part nobody wants to say out loud
 
 There is an uncomfortable reason most AI education is gatekept by complexity.
 
@@ -93,7 +93,7 @@ According to McKinsey’s 2024 State of AI report, the organizations seeing the 
 
 Fluency sits well below mastery on the skill ladder. And fluency is exactly what most current education systems are failing to build.
 
-## **A note on what this roadmap will not do for you**
+## A note on what this roadmap will not do for you
 
 It will not make learning feel easy. The no-code path still requires 5 to 7 hours a week for twelve weeks. The research path asks for 15 to 20. Learning anything real takes real time.
 
@@ -105,7 +105,7 @@ What it will do is give you a path that was designed for who you actually are, n
 
 Not the whole staircase. Just the next step.
 
-## **The doorway is already open.**
+## The doorway is already open.
 
 Go to sarveshtalele.org/roadmap. Answer three questions. Get your roadmap.
 
@@ -117,7 +117,7 @@ And if you know someone who has been quietly meaning to start learning about AI 
 
 ## Sources and further reading
 
-**Research and reports**
+### Research and reports
 
 World Economic Forum. (2025). _The Future of Jobs Report 2025._ Survey of 1,000 companies across 22 industries and 55 economies. [https://www.weforum.org/publications/the-future-of-jobs-report-2025](https://www.weforum.org/publications/the-future-of-jobs-report-2025)
 
@@ -125,7 +125,7 @@ McKinsey and Company. (2026, January). _A US productivity unlock: Investing in f
 
 McKinsey Global Survey. (2025). _The state of AI in 2025: Agents, innovation, and transformation._ [https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai)
 
-**Psychology and cognitive science**
+### Psychology and cognitive science
 
 Newton, E. L. (1990). _Overconfidence in the communication of intent: Heard and unheard melodies._ Doctoral dissertation, Stanford University. (Original source of the Tappers and Listeners experiment establishing the curse of knowledge in communication.)
 
@@ -135,7 +135,7 @@ Piaget, J. (1952). _The origins of intelligence in children._ International Univ
 
 Aurelius, M. (c. 170 CE). _Meditations._ (Translated by Gregory Hays, Modern Library, 2002. The quote “Confine yourself to the present” appears in Book VIII.)
 
-**The roadmap**
+### The roadmap
 
 Talele, S. (2025). _Dynamic AI Learning Roadmap: From Age 5 to 75._ [https://sarveshtalele.org/roadmap](https://sarveshtalele.org/roadmap) Free, interactive tool. No login required. Generates a personalized 12-week AI learning plan from three questions about age, profession, and goal.
 

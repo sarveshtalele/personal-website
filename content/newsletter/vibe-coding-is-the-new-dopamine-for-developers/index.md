@@ -64,7 +64,7 @@ Deployment platforms remove most infrastructure friction.
 
 The development loop becomes extremely short.
 
-**Idea → Prompt → Generate → Deploy → Share**
+### Idea → Prompt → Generate → Deploy → Share
 
 Each step produces visible progress almost immediately.
 
@@ -251,15 +251,15 @@ Understanding how systems fail often teaches more than seeing them succeed.
 
 Since vibe coding relies heavily on reward loops, simple habits can prevent compulsive building.
 
-**Time Boxing**
+### Time Boxing
 
 Give yourself a fixed window for building. When the timer ends, stop and review what you learned.
 
-**Delayed Sharing**
+### Delayed Sharing
 
 Wait a day before posting the project publicly. This delay breaks the immediate validation loop.
 
-**The Learning Rule**
+### The Learning Rule
 
 Every shared project must include one specific technical insight gained during the build.
 
@@ -308,11 +308,11 @@ That moment is where real engineering learning actually begins.
 
 If you want to see more of the experiments I am running around AI engineering and developer tools:
 
-**Portfolio**
+### Portfolio
 
 [Sarvesh Talele Portfolio website](https://sarveshtalele.org)
 
-**GitHub**
+### GitHub
 
 [sarveshtalele - Overview](https://github.com/sarveshtalele)
 

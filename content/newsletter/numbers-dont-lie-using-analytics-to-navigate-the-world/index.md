@@ -139,7 +139,7 @@ Based on the graph above _(refer: Figure 3)_, here’s a more in-depth look at w
 
 **What It Means:** Data shows that longer investment periods (3 and 5 years) often deliver higher and more stable returns.
 
-**Observed Trend:**
+### Observed Trend
 
 - **3-year returns**: Peaks up to 35%-40% for top AMCs like HDFC and Quant Mutual Fund, showing high growth potential.
 - **5-year returns**: Moderate but steady performance of 5%-15%, smoothing out market volatility over time.
@@ -208,7 +208,7 @@ Imagine a mutual fund that delivers monthly returns as follows: 2%, 3%, -1%, 4%,
 - (4–2.6) = 1.4
 - (5–2.6) = 2.4
 
-**Step 3: Square the Deviations:**
+### Step 3: Square the Deviations
 
 - (-0.6)² = 0.36
 - (0.4)² = 0.16
@@ -269,7 +269,7 @@ Imagine your mutual fund as a restaurant. The **expense ratio** is like the serv
 
 A higher expense ratio eats into your returns!
 
-**Example:**
+### Example
 
 - Fund earns 10% annually.
 - Expense ratio: 2%.

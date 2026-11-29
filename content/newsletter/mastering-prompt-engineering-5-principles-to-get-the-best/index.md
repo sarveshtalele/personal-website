@@ -29,13 +29,13 @@ No jargon , just simple rules and real examples you can copy today.
 
 ## 🎯 Give Direction: Be Clear, Be Specific
 
-**❌ Bad Prompt:**
+### ❌ Bad Prompt
 
 > _“Summarize this article.”_
 
 You’ll get a summary. But… will it suit your tone? Your audience? Your purpose?
 
-**✅ Better Prompt:**
+### ✅ Better Prompt
 
 > _“Summarize this article in the style of a New York Times tech reporter. Keep it formal but engaging. Focus on what developers should learn.”_
 
@@ -49,7 +49,7 @@ Now the model knows:
 
 You can shape AI responses by setting the **persona**, **tone**, and **audience**.
 
-**Examples:**
+### Examples
 
 🎭 _Persona:_ “Act like a venture capitalist evaluating startups.”
 
@@ -65,13 +65,13 @@ More context = better output.
 
 LLMs are flexible , but that can backfire.
 
-**❌ Bad Prompt:**
+### ❌ Bad Prompt
 
 > _“List 5 customer pain points.”_
 
 You might get bullets, paragraphs, or a messy blend.
 
-**✅ Better Prompt:**
+### ✅ Better Prompt
 
 > _“List 5 customer pain points in a table with columns: Problem \| Impact \| Suggested Fix.”_
 
@@ -95,13 +95,13 @@ And now, you get:
 
 Models learn best by pattern, show them what “good” looks like.
 
-**❌ Prompt without examples:**
+### ❌ Prompt without examples
 
 > _“Rewrite negative reviews politely.”_
 
 You’ll get inconsistent rewrites.
 
-**✅ Prompt with examples:**
+### ✅ Prompt with examples
 
 > _“Rewrite these reviews to be kind and professional:_
 >
@@ -117,7 +117,7 @@ Now rewrite: ‘Your pricing is a joke.’”
 
 📌 **Beginner Tip:** Think of this like giving the AI a cheat sheet or a few solved questions.
 
-**Use examples for:**
+### Use examples for
 
 1. Email rewrites
 
@@ -151,7 +151,7 @@ You’ll get:
 
 3\. Saves you back-and-forth
 
-**Also great for:**
+### Also great for
 
 1. Code reviews → “Rate this function’s readability and performance.”
 
@@ -165,11 +165,11 @@ You’ll get:
 
 Asking the model to do everything in one go? You’ll get vague or rushed responses.
 
-**❌ Bad Prompt:**
+### ❌ Bad Prompt
 
 > _“Design a mental health app.”_
 
-**✅ Better Prompt:**
+### ✅ Better Prompt
 
 > “You’re designing a wellness app.
 >
@@ -191,9 +191,9 @@ Now you’ll get:
 
 ## 📘 Beginner Glossary (Quick Terms)
 
-**Term**
+### Term
 
-**Meaning**
+### Meaning
 
 ![](./images/03.webp)
 
@@ -203,23 +203,23 @@ Now you’ll get:
 
 ## 🎁 Bonus: Prompt Starter Kit (Copy-Paste Ready)
 
-**1\. Summarize Text**
+### 1\. Summarize Text
 
 _“Summarize the following in the tone of a Harvard Business Review article, focused on actionable insights.”_
 
-**2\. Rewrite feedback politely**
+### 2\. Rewrite feedback politely
 
 _“Turn this negative review into a constructive reply: ‘The app crashes constantly.’”_
 
-**3\. Structure data in a table**
+### 3\. Structure data in a table
 
 _“List 5 startup risks in a Markdown table with columns: Risk \| Impact \| Mitigation.”_
 
-**4\. Rate copy for persuasiveness**
+### 4\. Rate copy for persuasiveness
 
 _“Rate this sales email on tone, clarity, and persuasion (1–5), and suggest improvements.”_
 
-**5\. Break down a task**
+### 5\. Break down a task
 
 “You’re building a travel app. Step 1: List 3 traveler pain points. Step 2: Suggest 1 feature per pain point…”
 

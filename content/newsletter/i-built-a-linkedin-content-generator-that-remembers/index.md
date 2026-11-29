@@ -1,7 +1,7 @@
 ---
 title: I Built a LinkedIn Content Generator That Remembers — It Changed My Content Strategy Forever
 seoTitle: 'A LinkedIn Content Generator That Remembers'
-description: 'For the last two years, the AI industry has been obsessed with a single question:'
+description: Most AI tools forget everything between conversations. How I built a Claude-powered LinkedIn content system that remembers my audience, style, and past posts, and what it taught me.
 pubDate: 2026-06-01
 tags: [Claude, Agents, LinkedIn]
 medium: https://levelup.gitconnected.com/i-built-a-linkedin-content-generator-that-remembers-it-changed-my-content-strategy-forever-1383b62274a8
@@ -13,7 +13,7 @@ _Image Created by Author using AI_
 
 For the last two years, the AI industry has been obsessed with a single question:
 
-### **Which model is better?**
+### Which model is better?
 
 Every few months, a new release arrives, and the cycle begins again. Engineers compare benchmark scores, creators debate output quality, founders evaluate costs, and entire communities rush to determine whether the newest model has finally surpassed the previous generation. GPT-4 challenged established assumptions. Claude introduced larger context windows and stronger reasoning. Gemini entered the race. Open-source models rapidly narrowed the gap. The leaderboard kept changing, and everyone seemed convinced that intelligence was the primary battleground.
 
