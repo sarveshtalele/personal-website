@@ -13,12 +13,48 @@
 title: Notes
 intro: My reading list. Articles, papers and talks I keep coming back to, each with a line on why it's worth your time.
 items:
+  - title: Effective harnesses for long-running agents
+    url: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+    source: Anthropic Engineering
+    added: 2026-11-29
+    note: How to keep an agent productive across many context windows. The clearest write-up on harness engineering I've read.
+    topics: [Agents, Harness Engineering]
+  - title: Demystifying evals for AI agents
+    url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+    source: Anthropic Engineering
+    added: 2026-11-29
+    note: A practical way to test agents that take many turns, which is the part most teams skip.
+    topics: [Agents, Evals]
+  - title: Effective context engineering for AI agents
+    url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+    source: Anthropic Engineering
+    added: 2026-11-29
+    note: Why what you put in the context window matters more than how you word the prompt.
+    topics: [Agents, Claude]
+  - title: Writing effective tools for AI agents
+    url: https://www.anthropic.com/research/writing-tools-for-agents
+    source: Anthropic Engineering
+    added: 2026-11-29
+    note: Fewer, well-described tools beat many small ones. Matches everything I learned building MCP servers.
+    topics: [MCP, Agents]
+  - title: How we built our multi-agent research system
+    url: https://www.anthropic.com/research/multi-agent-research-system
+    source: Anthropic Engineering
+    added: 2026-11-29
+    note: A lead agent plus focused subagents, with honest notes on what broke. The same shape I use at work.
+    topics: [Agents, Multi-agent]
+  - title: Building effective AI agents
+    url: https://www.anthropic.com/research/building-effective-agents
+    source: Anthropic Engineering
+    added: 2026-11-29
+    note: The best starting point. When you need an agent, when a simple workflow is enough, and the patterns in between.
+    topics: [Agents, Claude]
   - title: I Built a Financial AI That Refuses to Guess
     url: https://medium.com/datadriveninvestor/i-built-a-financial-ai-that-refuses-to-guess-dd4d26e0f578
     source: Medium
     author: Sarvesh Talele
     added: 2026-06-12
-    note: Why I gave an LLM 76 deterministic calculators instead of letting it do maths.
+    note: Why I gave an LLM deterministic calculators instead of letting it do maths.
     topics: [MCP, Agents, Fintech]
   - title: A Modular Zero-Shot Pipeline for Accident Detection in Traffic Video
     url: https://arxiv.org/abs/2604.09685
