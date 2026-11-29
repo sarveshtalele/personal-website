@@ -16,14 +16,10 @@ content/
 ├── projects/              Optional long case studies                            → /projects/<name>
 ├── experience/            One file per job                                      → /experience, homepage
 ├── certifications/        One file per certificate (badge + verify link)         → /certifications
-├── publications/          Papers                                                → /publications
-└── claude/
-    ├── questions/         The 360 practice questions, one file per domain       → mock exam, review page, PDFs
-    ├── exams/             Exam guide pages                                      → /claude/<exam>
-    └── README.md          The question format
+└── publications/          Papers                                                → /publications
 ```
 
-**Publishing a newsletter article?** Follow [`HOW-TO-PUBLISH.md`](../HOW-TO-PUBLISH.md).
+**Publishing a newsletter article?** Follow the step-by-step guide in the [README](../README.md).
 
 Every change arrives as a pull request; merging it is what publishes (see `HOW-TO-PUBLISH.md`).
 
@@ -31,5 +27,4 @@ Rules the build enforces, so mistakes can't go live:
 
 - Links must start with `https://`, `mailto:`, or `/`.
 - Every image an article references must exist.
-- Every Claude question needs four options, one correct answer, and an explanation for each wrong option.
-- The PDFs are rebuilt from the question files on every deploy and checked line by line against them.
+- Every article gets a 1920 × 1080 cover generated on each build (`public/covers/`).

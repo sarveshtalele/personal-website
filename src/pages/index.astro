@@ -4,7 +4,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import IntroHero from '@components/IntroHero.astro';
 import SkillsBento from '@components/SkillsBento.astro';
 import CredentialCards from '@components/CredentialCards.astro';
-import ScrollStory from '@components/ScrollStory.astro';
+import MachineJourney from '@components/MachineJourney.astro';
 import Container from '@components/Container.astro';
 import Section from '@components/Section.astro';
 import ImpactGrid from '@components/ImpactGrid.astro';
@@ -16,22 +16,19 @@ import MissionScene from '@components/MissionScene.astro';
 import MissionHUD from '@components/MissionHUD.astro';
 import PodcastCard from '@components/PodcastCard.astro';
 import FollowLinkedIn from '@components/FollowLinkedIn.astro';
-import { GraduationCap, BookOpen } from '@lucide/astro';
 import { getIssues, getProjectSettings, getAppearances } from '@lib/content';
 import { getGithubStats } from '@lib/github';
 import { minutesRead } from '@lib/newsletter';
 import { byDateDesc } from '@utils/format';
-import claudeStats from '../data/claude-stats.json';
 
 const settings = await getProjectSettings();
 const appearances = await getAppearances();
 const gh = await getGithubStats();
-const posts = (await getIssues()).slice(0, 3);
+const allArticles = await getIssues();
+const posts = allArticles.slice(0, 3);
+const articleCount = allArticles.length;
 const minutes = Object.fromEntries(await Promise.all(posts.map(async (p) => [p.id, await minutesRead(p)] as const)));
 const experience = (await getCollection('experience')).sort(byDateDesc((e) => e.data.startDate));
-const claudeCerts = (await getCollection('certifications'))
-  .filter((c) => c.data.featured && c.data.badge)
-  .sort(byDateDesc((c) => c.data.date));
 
 // The homepage is a space voyage: one world per chapter (see MissionScene).
 // `label` is the themed sector name; `title` is the plain heading.
@@ -43,7 +40,6 @@ const chapters = [
   { id: 'projects', label: 'Engineering Bay', title: 'Selected open-source work' },
   ...(posts.length ? [{ id: 'newsletter', label: 'Transmissions', title: 'Latest articles' }] : []),
   ...(appearances.length ? [{ id: 'on-air', label: 'Comms Channel', title: 'Podcasts & talks' }] : []),
-  { id: 'claude', label: 'Flight Academy', title: 'Claude certification prep' },
   { id: 'toolbox', label: 'Instrument Panel', title: 'Core stack' },
   { id: 'journey', label: 'Voyage Log', title: 'Experience' },
   { id: 'contact', label: 'Open Channel', title: "Let's work together" },
@@ -72,7 +68,7 @@ const eyebrow = (id: string) => `Sector ${n(id)} · ${ch(id).label}`;
     </Container>
 
     <div class="chapter" id="process" data-chapter="process">
-      <ScrollStory eyebrow={eyebrow('process')} title={ch('process').title} />
+      <MachineJourney eyebrow={eyebrow('process')} title={ch('process').title} />
     </div>
 
     <Container>
@@ -100,9 +96,9 @@ const eyebrow = (id: string) => `Sector ${n(id)} · ${ch(id).label}`;
             <span class="font-display text-3xl font-semibold text-fg" data-count>{gh.publicRepos}</span>
             <span class="text-xs text-fg-muted">Public repositories</span>
           </a>
-          <a href="/claude/review" class="mini-stat card card-hover p-4">
-            <span class="font-display text-3xl font-semibold text-fg" data-count>{claudeStats.total}</span>
-            <span class="text-xs text-fg-muted">Practice questions I wrote</span>
+          <a href="/newsletter/archive" class="mini-stat card card-hover p-4">
+            <span class="font-display text-3xl font-semibold text-fg" data-count>{articleCount}</span>
+            <span class="text-xs text-fg-muted">Newsletter articles</span>
           </a>
         </div>
       </Section>
@@ -176,60 +172,6 @@ const eyebrow = (id: string) => `Sector ${n(id)} · ${ch(id).label}`;
           </Section>
         )
       }
-
-      <Section
-        id="claude"
-        class="chapter"
-        data-chapter="claude"
-        eyebrow={eyebrow('claude')}
-        title={ch('claude').title}
-        description="I passed both Claude Certified Architect exams. Here's everything I used, free."
-        href="/claude"
-        linkLabel="Open Claude Prep"
-      >
-        <div class="card grid gap-8 overflow-hidden p-6 sm:p-10 lg:grid-cols-[1fr_1.2fr] lg:items-center" data-reveal>
-          <div class="flex items-center justify-center gap-4 sm:gap-8">
-            {
-              claudeCerts.map((c) => (
-                <a href={c.data.credentialUrl} target="_blank" rel="noopener noreferrer" class="group text-center">
-                  <img
-                    src={c.data.badge}
-                    alt={`${c.data.title} badge, verify on Credly`}
-                    width="150"
-                    height="150"
-                    loading="lazy"
-                    class="mx-auto h-28 w-28 object-contain drop-shadow-xl transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-2 sm:h-36 sm:w-36"
-                  />
-                  <span class="mt-2 block text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-accent">
-                    Verify ↗
-                  </span>
-                </a>
-              ))
-            }
-          </div>
-          <div>
-            <p class="text-fg-muted">
-              I wrote <strong class="text-fg">{claudeStats.total} practice questions</strong> while preparing for the Foundations
-              exam, and put them all online for free. There's a timed {claudeStats.mock}-question mock exam, and every
-              answer explains why the other options are wrong.
-            </p>
-            <div class="mt-6 flex flex-wrap gap-3">
-              <a
-                href="/claude/quiz"
-                class="btn-primary relative inline-flex items-center gap-2 overflow-hidden rounded-full px-5 py-2.5 text-sm font-medium transition-all hover:-translate-y-0.5"
-              >
-                <GraduationCap class="h-4 w-4" aria-hidden="true" /> Take the mock exam
-              </a>
-              <a
-                href="/claude/review"
-                class="inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-sm font-medium text-fg transition-all hover:-translate-y-0.5 hover:border-accent"
-              >
-                <BookOpen class="h-4 w-4" aria-hidden="true" /> Study all {claudeStats.total}
-              </a>
-            </div>
-          </div>
-        </div>
-      </Section>
 
       <Section
         id="toolbox"

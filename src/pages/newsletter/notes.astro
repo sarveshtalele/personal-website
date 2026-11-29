@@ -3,154 +3,29 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import NewsletterMasthead from '@components/newsletter/NewsletterMasthead.astro';
 import NewsletterTabs from '@components/newsletter/NewsletterTabs.astro';
 import NoteCard from '@components/newsletter/NoteCard.astro';
-import { Search, X } from '@lucide/astro';
 import { getNotes, getProfile } from '@lib/content';
-import { slugifyTag } from '@utils/format';
 
 const { data: profile } = await getProfile();
 const notes = await getNotes();
-const count = (vals: string[]) => {
-  const m = new Map<string, { label: string; slug: string; count: number }>();
-  for (const v of vals) {
-    const slug = slugifyTag(v);
-    const cur = m.get(slug) ?? { label: v, slug, count: 0 };
-    cur.count++;
-    m.set(slug, cur);
-  }
-  return [...m.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
-};
-const sources = count(notes.items.map((n) => n.source));
-const topics = count(notes.items.flatMap((n) => n.topics));
 ---
 
 <BaseLayout title={`Notes · ${profile.newsletter.name}`} description={notes.intro}>
   <NewsletterMasthead title={notes.title} intro={notes.intro} />
   <NewsletterTabs active="notes" />
 
-  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6" data-notes>
-    <label class="relative block">
-      <span class="sr-only">Search notes</span>
-      <Search
-        class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-faint"
-        aria-hidden="true"
-      />
-      <input
-        id="notes-q"
-        type="search"
-        class="field h-12 rounded-full pl-11 text-base"
-        placeholder="Search titles, authors, notes…"
-        autocomplete="off"
-        data-q
-      />
-    </label>
-
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
     {
-      sources.length > 1 && (
-        <div class="mt-5 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by source">
-          <span class="mr-1 text-xs font-semibold uppercase tracking-[0.14em] text-fg-faint">Source</span>
-          {sources.map((s) => (
-            <button type="button" class="pill" data-source={s.slug} aria-pressed="false">
-              {s.label} <span class="opacity-60">{s.count}</span>
-            </button>
+      notes.items.length === 0 ? (
+        <p class="py-16 text-center text-fg-muted">The reading list is on its way.</p>
+      ) : (
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {notes.items.map((n, i) => (
+            <div data-reveal class={`reveal-i-${(i % 3) + 1}`}>
+              <NoteCard note={n} />
+            </div>
           ))}
         </div>
       )
     }
-    {
-      topics.length > 0 && (
-        <div class="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by topic">
-          <span class="mr-1 text-xs font-semibold uppercase tracking-[0.14em] text-fg-faint">Topic</span>
-          {topics.map((t) => (
-            <button type="button" class="pill" data-topic={t.slug} aria-pressed="false">
-              {t.label} <span class="opacity-60">{t.count}</span>
-            </button>
-          ))}
-        </div>
-      )
-    }
-
-    <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4 text-sm">
-      <p class="text-fg-muted" aria-live="polite" data-count></p>
-      <button type="button" class="hidden items-center gap-1.5 font-semibold text-accent hover:underline" data-clear>
-        <X class="h-4 w-4" aria-hidden="true" /> Clear filters
-      </button>
-    </div>
-
-    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-grid>
-      {
-        notes.items.map((n) => (
-          <div class="note-item">
-            <NoteCard note={n} />
-          </div>
-        ))
-      }
-    </div>
-    <p class="hidden py-16 text-center text-fg-muted" data-empty>No notes match. Try another word or filter.</p>
   </div>
 </BaseLayout>
-
-<script>
-  const root = document.querySelector<HTMLElement>('[data-notes]');
-  if (root) {
-    const items = [...root.querySelectorAll<HTMLElement>('.note-item')];
-    const q = root.querySelector<HTMLInputElement>('[data-q]')!;
-    const srcBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-source]')];
-    const topicBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-topic]')];
-    const count = root.querySelector<HTMLElement>('[data-count]')!;
-    const clear = root.querySelector<HTMLButtonElement>('[data-clear]')!;
-    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
-    const params = new URLSearchParams(location.search);
-    const state = {
-      q: params.get('q') ?? '',
-      source: params.get('source') ?? '',
-      topic: params.get('topic') ?? '',
-    };
-    q.value = state.q;
-    const render = () => {
-      const term = state.q.trim().toLowerCase();
-      let shown = 0;
-      for (const el of items) {
-        const d = el.querySelector<HTMLElement>('[data-note]')!.dataset;
-        const ok =
-          (!term || (d.text ?? '').includes(term)) &&
-          (!state.source || d.source === state.source) &&
-          (!state.topic || (d.topics ?? '').split(',').includes(state.topic));
-        el.hidden = !ok;
-        if (ok) shown++;
-      }
-      const filtered = !!term || !!state.source || !!state.topic;
-      count.textContent = filtered ? `${shown} of ${items.length} notes` : `${items.length} notes`;
-      clear.classList.toggle('hidden', !filtered);
-      clear.classList.toggle('inline-flex', filtered);
-      empty.classList.toggle('hidden', shown > 0);
-      srcBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.source === state.source)));
-      topicBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.topic === state.topic)));
-      const out = new URLSearchParams();
-      if (term) out.set('q', term);
-      if (state.source) out.set('source', state.source);
-      if (state.topic) out.set('topic', state.topic);
-      history.replaceState(null, '', out.toString() ? `?${out}` : location.pathname);
-    };
-    q.addEventListener('input', () => ((state.q = q.value), render()));
-    srcBtns.forEach((b) =>
-      b.addEventListener(
-        'click',
-        () => ((state.source = state.source === b.dataset.source ? '' : b.dataset.source!), render()),
-      ),
-    );
-    topicBtns.forEach((b) =>
-      b.addEventListener(
-        'click',
-        () => ((state.topic = state.topic === b.dataset.topic ? '' : b.dataset.topic!), render()),
-      ),
-    );
-    clear.addEventListener('click', () => {
-      state.q = '';
-      q.value = '';
-      state.source = '';
-      state.topic = '';
-      render();
-    });
-    render();
-  }
-</script>

@@ -17,7 +17,9 @@ const notes = (await getNotes()).items.slice(0, 3);
 const minutes = Object.fromEntries(await Promise.all(articles.map(async (p) => [p.id, await minutesRead(p)] as const)));
 const topics = topicIndex(articles);
 const [featured, ...rest] = articles;
-const latest = rest.slice(0, 4);
+const side = rest.slice(0, 2);
+const list = rest.slice(2, 8);
+const notesInList = list.length === 0;
 // Shelves only for topics with enough articles to scroll through.
 const shelves = topics
   .filter((t) => t.count >= 2)
@@ -29,56 +31,69 @@ const shelves = topics
   <PathSection />
   <NewsletterTabs active="home" />
 
-  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-    {
-      !featured ? (
-        <p class="text-center text-fg-muted">The first article is on its way.</p>
-      ) : (
-        <div class="grid gap-10 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:gap-12">
-          <div data-reveal>
-            <h2 class="mb-6 text-2xl font-bold tracking-tight text-fg">Featured article</h2>
-            <ArticleCard article={featured} minutes={minutes[featured.id]} variant="featured" eager />
+  {
+    !featured ? (
+      <p class="py-20 text-center text-fg-muted">The first article is on its way.</p>
+    ) : (
+      <section class="front mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14" aria-label="Latest from the newsletter">
+        <div class="front-grid">
+          <div class="front-center" data-reveal>
+            <ArticleCard article={featured} minutes={minutes[featured.id]} variant="hero" eager />
           </div>
-          <aside data-reveal class="reveal-i-2">
-            {latest.length > 0 ? (
-              <>
-                <h2 class="text-2xl font-bold tracking-tight text-fg">Latest articles</h2>
-                <div class="mt-6 grid gap-6">
-                  {latest.map((a) => (
-                    <ArticleCard article={a} minutes={minutes[a.id]} variant="row" />
-                  ))}
+
+          <div class="front-left">
+            {side.length > 0 ? (
+              side.map((a, i) => (
+                <div data-reveal class={`reveal-i-${i + 1}`}>
+                  <ArticleCard article={a} minutes={minutes[a.id]} variant="side" />
                 </div>
-              </>
+              ))
             ) : (
-              <>
-                <h2 class="text-2xl font-bold tracking-tight text-fg">What I write about</h2>
-                <p class="mt-3 text-fg-muted">{nl.about}</p>
-                <div class="mt-5 flex flex-wrap gap-2">
-                  {topics.map((t) => (
-                    <a href={`/newsletter/archive?topic=${t.slug}`} class="pill">
-                      {t.label}
+              <div class="about-card" data-reveal>
+                <img
+                  src="/images/sarvesh-talele-320.webp"
+                  alt=""
+                  width="64"
+                  height="64"
+                  class="h-16 w-16 rounded-full object-cover"
+                />
+                <p class="mt-4 text-lg font-bold text-fg">{nl.name}</p>
+                <p class="mt-2 text-sm leading-relaxed text-fg-muted">{nl.about}</p>
+                <div class="mt-4">
+                  <FollowLinkedIn />
+                </div>
+              </div>
+            )}
+          </div>
+
+          <aside class="front-right" data-reveal>
+            <div class="flex items-baseline justify-between gap-3">
+              <h2 class="text-lg font-bold text-fg">{list.length > 0 ? 'Latest' : 'From my reading list'}</h2>
+              <a href={list.length > 0 ? '/newsletter/archive' : '/newsletter/notes'} class="view-all">
+                View all
+              </a>
+            </div>
+            <div class="mt-5 grid gap-5">
+              {list.length > 0
+                ? list.map((a) => <ArticleCard article={a} minutes={minutes[a.id]} variant="row" />)
+                : notes.map((n) => (
+                    <a href={n.url} target="_blank" rel="noopener noreferrer" class="note-row group">
+                      <span class="note-row-title">{n.title}</span>
+                      <span class="note-row-meta">
+                        {n.source}
+                        {n.author && <> · {n.author}</>}
+                      </span>
                     </a>
                   ))}
-                </div>
-                <div class="mt-6 border-t border-line pt-6">
-                  <p class="text-sm text-fg-faint">New articles land here first, then on LinkedIn.</p>
-                  <div class="mt-3">
-                    <FollowLinkedIn />
-                  </div>
-                </div>
-              </>
-            )}
-            <a href="/newsletter/archive" class="link-arrow mt-8 text-sm font-semibold">
-              Browse the archive <ArrowRight class="h-4 w-4" aria-hidden="true" />
-            </a>
+            </div>
           </aside>
         </div>
-      )
-    }
-  </div>
+      </section>
+    )
+  }
 
   {
-    notes.length > 0 && (
+    notes.length > 0 && !notesInList && (
       <section class="mx-auto max-w-6xl px-4 pb-4 pt-6 sm:px-6" aria-labelledby="reading-title">
         <div class="flex flex-wrap items-end justify-between gap-4 border-t border-line pt-12">
           <div>
@@ -146,6 +161,73 @@ const shelves = topics
 </BaseLayout>
 
 <style>
+  .front-grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+  @media (min-width: 1024px) {
+    .front-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr) minmax(0, 1fr);
+      gap: 0;
+    }
+    .front-left {
+      order: -1;
+      padding-right: 1.75rem;
+      border-right: 1px solid var(--border);
+    }
+    .front-center {
+      padding: 0 1.75rem;
+    }
+    .front-right {
+      padding-left: 1.75rem;
+      border-left: 1px solid var(--border);
+    }
+  }
+  .front-left {
+    display: grid;
+    align-content: start;
+    gap: 2rem;
+  }
+  .view-all {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+  }
+  .view-all:hover {
+    color: var(--accent);
+  }
+  .about-card {
+    border-radius: 1.25rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 1.5rem;
+  }
+  .note-row {
+    display: grid;
+    gap: 0.3rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .note-row:last-child {
+    border-bottom: 0;
+  }
+  .note-row-title {
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--fg);
+  }
+  .note-row:hover .note-row-title {
+    color: var(--accent);
+  }
+  .note-row-meta {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg-faint);
+  }
   .shelf-track {
     display: grid;
     grid-auto-flow: column;

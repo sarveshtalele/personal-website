@@ -180,6 +180,8 @@ const newsletter = defineCollection({
         /** Issue number. Leave it out and issues are numbered by date automatically. */
         issue: z.number().int().positive().optional(),
         tags: z.array(z.string()).default([]),
+        /** Shorter title for the generated cover image (optional). */
+        coverTitle: z.string().max(90).optional(),
         cover: image().optional(),
         coverAlt: z.string().default(''),
         /** Where this was also posted, e.g. the LinkedIn post or Medium article. */
@@ -265,27 +267,6 @@ const notes = defineCollection({
   }),
 });
 
-/* -------------------------------------------------------------------------- */
-/* Claude exam guides (the question banks are compiled by a script instead)    */
-/* -------------------------------------------------------------------------- */
-const claudeExams = defineCollection({
-  loader: glob({ pattern: '*.md', base: './content/claude/exams' }),
-  schema: z.object({
-    title: z.string(),
-    code: z.string(),
-    status: z.enum(['live', 'coming-soon']),
-    description: z.string(),
-    official: link,
-    repo: link,
-    glance: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
-    domains: z.array(z.object({ n: z.number(), name: z.string(), weight: z.string(), tests: z.string() })).default([]),
-    scenarios: z.array(z.string()).default([]),
-    rules: z.array(z.object({ title: z.string(), body: z.string() })).default([]),
-    distractors: z.array(z.string()).default([]),
-    resources: z.array(z.object({ name: z.string(), use: z.string(), url: link })).default([]),
-  }),
-});
-
 const publications = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './content/publications' }),
   schema: z.object({
@@ -336,7 +317,6 @@ export const collections = {
   notes,
   media,
   products,
-  claudeExams,
   publications,
   certifications,
   experience,

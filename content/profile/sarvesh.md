@@ -182,8 +182,7 @@ system that made it into the top 15 internal research papers in a division of 10
 gateway on Azure that enterprise teams rely on every day.
 
 I hold both Anthropic certifications, **Claude Certified Architect: Foundations and Professional**. I like sharing
-what I learn, so my [exam guide](https://github.com/sarveshtalele/claude-architect-exam-guide) is open source, and
-the [practice exam](/claude/quiz) on this site is free.
+what I learn, so my [exam guide](https://github.com/sarveshtalele/claude-architect-exam-guide) is open source.
 
 Outside work I read a lot of philosophy, write about where AI meets everyday life, and travel whenever I can. The
 idea I keep coming back to: **understand the person first, then let reliable code handle the details.**
