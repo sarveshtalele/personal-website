@@ -123,11 +123,7 @@ skills:
     items: [Azure, Microsoft Foundry, LiteLLM Proxy, MS SQL Server, Git & GitHub, CI/CD]
 ---
 
-My background is in mechanical engineering, where I programmed 8-axis KUKA industrial robots for welding and cutting.
-Industrial robotics demands deterministic behaviour: a system does exactly what it is specified to do, and nothing
-more. That discipline still shapes how I engineer AI systems: **precision has to be designed in, not hoped for.**
-
-Today I am an AI Engineer at Tata Consultancy Services, working with the leadership team to re-engineer manual,
+I am an AI Engineer at Tata Consultancy Services, working with the leadership team to re-engineer manual,
 high-effort business processes as agentic workflows. My work spans multi-agent orchestration on Microsoft Foundry and
 the Model Context Protocol (MCP), a Graph-RAG retrieval system recognised among the Top 15 internal research papers in
 a division of 10,000+ engineers, and a secure LLM gateway on Azure that enterprise teams use in daily production.
