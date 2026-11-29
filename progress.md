@@ -171,3 +171,5 @@ Format: `[YYYY-MM-DD HH:MM UTC] TYPE — note` where TYPE is PLAN, DECISION, ACT
 [2026-11-29 06:02 UTC] DONE — Formatting pass on imported articles (65 bold-line sub-headings → ### headings, no bold inside headings, LinkedIn article description rewritten) via scripts/lib/tidy-markdown.mjs, also used by the importer. Images capped at 1200 px / q78 (22 resized; newsletter images 4.2 MB). CI + deploy cache node_modules/.astro/assets. Build + SEO gate green (58 pages), audit clean.
 
 [2026-11-29 11:57 UTC] DONE — About copy rewritten in a professional, technical register at the owner's request (tagline without "plumbing", sharper highlights, Background story); no new facts or metrics. "How I got here" heading → "Background".
+
+[2026-11-29 12:06 UTC] DONE — Homepage credentials: Guinness World Record shown as a large featured card (certificate image + lightbox, record detail, fact chips) via new `featured`/`detail`/`facts` fields on credentials. Checked 1440/375, lightbox opens, no overflow; build + SEO gate green.

@@ -29,7 +29,7 @@ files at build time. The owner should only ever need to edit Markdown.
    (`SoundToggle.astro` + `src/scripts/sound.ts`, **off by default, only starts from a tap**), newsletter path hero
    (anime-style sunset, curved shapes only: golden hour in paper mode, dusk in dark) with 3D step cards
    (`src/components/newsletter/PathSection.astro`), newsletter front page in three columns (side
-   stories · centre story · Latest list), credential cards, core-stack machine (`StackMachine.astro`: CSS 3D layers from `skills:`, first group on top, named
+   stories · centre story · Latest list), credential cards (`featured: true` in `credentials:` → large full-width card with the certificate image), core-stack machine (`StackMachine.astro`: CSS 3D layers from `skills:`, first group on top, named
    modules, data buses, explodes on scroll),
    ⌘K quick menu, card spotlight + tilt, magnetic buttons, back-to-top progress ring, heading wipe-ins. The word
    "Andromeda" is not used anywhere. Film-inspired moods only: never copy ships, characters, logos or music from films.
