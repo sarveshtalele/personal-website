@@ -27,3 +27,6 @@ pnpm-debug.log*
 
 # generated newsletter covers (scripts/build-covers.mjs)
 public/covers/
+
+# copied at build time (scripts/copy-vendor.mjs)
+public/vendor/

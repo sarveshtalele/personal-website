@@ -103,6 +103,20 @@ Pages: `/`, `/dashboard`, `/projects`, `/newsletter`, `/newsletter/archive`, `/n
 `/newsletter/[slug]`, `/newsletter/topics/[topic]`, `/about`, `/experience`, `/certifications`, `/publications`,
 `/contact`, `/search`, `/privacy`, `/404`.
 
+## Performance (target: content on screen in ~0.3 s on a mid phone, clicks in ≤0.1 s)
+
+- **Never hide above-the-fold content waiting for JS or a delay.** Scroll reveals are pure CSS (`[data-reveal]` uses
+  `animation-timeline: view()` in `global.css`); elements already on screen render in their final state. No word-by-word
+  or delayed entrance on the page's main heading/LCP element.
+- **Instant navigation:** speculation rules in `BaseHead.astro` (prerender on hover/tap, homepage prefetch-only) plus a
+  hover/touch fetch fallback for Safari/Firefox in `BaseLayout.astro`. Mark a link `data-no-prerender` to opt out.
+- **No render-blocking requests:** CSS is inlined (`build.inlineStylesheets: 'always'`). Don't add global CSS imports for
+  rare features: KaTeX loads only on articles with math (`/vendor/katex`, copied by `scripts/copy-vendor.mjs`).
+- **Repeat visits:** `public/sw.js` (cache-first for `/_astro/*`, network-first for pages). Bump `VERSION` there if a
+  caching change ever needs a clean slate.
+- Heavy extras load after `load` + idle and are skipped on data-saver/slow connections (Three.js scene). Small images
+  use `sarvesh-talele-96/192.webp`; keep `width`/`height` on every `<img>`.
+
 ## SEO and AI discoverability
 
 `/llms.txt` and `/llms-full.txt` are generated (`src/lib/llms.ts`); don't add static copies to `public/`. JSON-LD lives in

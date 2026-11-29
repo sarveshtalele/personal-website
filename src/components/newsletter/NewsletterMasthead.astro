@@ -17,7 +17,14 @@ const { data: profile } = await getProfile();
     <div class="nl-mast-planet" aria-hidden="true"></div>
     <div class="nl-mast-inner">
       <a href="/newsletter" class="nl-mast-brand">
-        <img src="/images/sarvesh-talele-320.webp" alt="" width="44" height="44" class="nl-mast-photo" />
+        <img
+          src="/images/sarvesh-talele-96.webp"
+          srcset="/images/sarvesh-talele-96.webp 1x, /images/sarvesh-talele-192.webp 2x"
+          alt=""
+          width="44"
+          height="44"
+          class="nl-mast-photo"
+        />
         <span>{profile.newsletter.name}</span>
       </a>
       <h1 class="nl-mast-title">{title}</h1>

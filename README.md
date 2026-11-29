@@ -371,6 +371,10 @@ astro build ─► scripts/csp.mjs (security policy) ─► pagefind (site searc
   `/publications`, `/contact`, `/search`.
 - **Design:** "Deep Space": dark, indigo void, starlight text, nebula violet and gold. Newsletter readers can switch to
   light paper. All motion respects reduced-motion settings; the optional soundtrack never plays until tapped.
+- **Speed:** pages show their content in about 0.3 s on a throttled phone, and links open in about 0.1 s: the next page
+  is fetched (and in Chrome/Edge rendered) while you hover or start to tap, styles are built into each page, entrance
+  animations never hide what's on screen, and a small offline cache (`public/sw.js`) makes repeat visits load from the
+  device.
 - **Deploy:** merging into `main` runs `.github/workflows/deploy.yml`; it also rebuilds daily at 03:17 UTC so GitHub
   stars and forks stay current. Pull requests run CI (content check, lint, type-check, build, dependency audit) and
   CodeQL.

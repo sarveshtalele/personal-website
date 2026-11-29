@@ -37,14 +37,18 @@
 
 <script>
   const canvas = document.querySelector<HTMLCanvasElement>('[data-mission-canvas]');
-  if (canvas) {
+  // Skip the 3D voyage on data-saver or slow connections: the CSS sky stays,
+  // and nothing heavy is downloaded.
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  const lean = !!conn && (conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType ?? ''));
+  if (canvas && !lean) {
     const boot = async () => {
       const { startMissionScene } = await import('../scripts/mission-scene');
       const ids = [...document.querySelectorAll<HTMLElement>('[data-chapter]')].map((el) => el.dataset.chapter!);
       if (startMissionScene(canvas, ids)) canvas.classList.add('is-ready');
     };
     const later = (cb: () => void) =>
-      'requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 1500 }) : setTimeout(cb, 300);
+      'requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 2500 }) : setTimeout(cb, 600);
     if (document.readyState === 'complete') later(boot);
     else addEventListener('load', () => later(boot), { once: true });
   }

@@ -26,6 +26,8 @@ const { Content, headings, remarkPluginFrontmatter } = await render(issue);
 const d = issue.data;
 const minutes = Number(remarkPluginFrontmatter.minutesRead ?? 1);
 const url = new URL(Astro.url.pathname, Astro.site).toString();
+// Math styles load only for articles that contain math ($…$ or $$…$$).
+const usesMath = /\$\$[\s\S]+?\$\$|(^|[^\\$])\$[^$\n]+\$/.test(issue.body ?? '');
 const moreMinutes = Object.fromEntries(await Promise.all(more.map(async (p) => [p.id, await minutesRead(p)] as const)));
 ---
 
@@ -38,10 +40,12 @@ const moreMinutes = Object.fromEntries(await Promise.all(more.map(async (p) => [
   updatedDate={d.updatedDate}
   tags={d.tags}
 >
+  {usesMath && <link slot="head" rel="stylesheet" href="/vendor/katex/katex.min.css" />}
   <div class="mx-auto w-full max-w-6xl px-4 pt-8 sm:px-6 sm:pt-12">
     <a href="/newsletter" class="pub-link">
       <img
-        src="/images/sarvesh-talele-320.webp"
+        src="/images/sarvesh-talele-96.webp"
+        srcset="/images/sarvesh-talele-96.webp 1x, /images/sarvesh-talele-192.webp 2x"
         alt=""
         width="28"
         height="28"
@@ -69,7 +73,8 @@ const moreMinutes = Object.fromEntries(await Promise.all(more.map(async (p) => [
       <div class="mt-7 flex flex-wrap items-center justify-between gap-4 border-y border-line py-4">
         <div class="flex items-center gap-3">
           <img
-            src="/images/sarvesh-talele-320.webp"
+            src="/images/sarvesh-talele-96.webp"
+            srcset="/images/sarvesh-talele-96.webp 1x, /images/sarvesh-talele-192.webp 2x"
             alt=""
             width="44"
             height="44"
@@ -115,7 +120,8 @@ const moreMinutes = Object.fromEntries(await Promise.all(more.map(async (p) => [
 
           <aside class="end-card" aria-label="About this newsletter">
             <img
-              src="/images/sarvesh-talele-320.webp"
+              src="/images/sarvesh-talele-96.webp"
+              srcset="/images/sarvesh-talele-96.webp 1x, /images/sarvesh-talele-192.webp 2x"
               alt=""
               width="64"
               height="64"
@@ -205,14 +211,5 @@ const moreMinutes = Object.fromEntries(await Promise.all(more.map(async (p) => [
     border-radius: 1.5rem;
     background: var(--surface);
     border: 1px solid var(--border);
-  }
-  .art-head > * {
-    animation: head-in 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-  @keyframes head-in {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-    }
   }
 </style>
