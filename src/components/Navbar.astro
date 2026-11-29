@@ -23,9 +23,9 @@ const isActive = (href: string) => currentPath === href || (href !== '/' && curr
         height="36"
         class="avatar h-9 w-9 shrink-0 rounded-full object-cover"
       />
-      <span class="hidden flex-col leading-none sm:flex">
+      <span class="flex flex-col leading-none">
         <span class="text-[0.95rem] font-semibold tracking-tight text-fg">{profile.name}</span>
-        <span class="mt-0.5 text-xs text-fg-faint">AI Engineer</span>
+        <span class="mt-0.5 text-xs text-fg-faint">{profile.heroLabel}</span>
       </span>
     </a>
 

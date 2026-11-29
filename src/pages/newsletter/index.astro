@@ -7,6 +7,7 @@ import NoteCard from '@components/newsletter/NoteCard.astro';
 import FollowLinkedIn from '@components/FollowLinkedIn.astro';
 import { ArrowLeft, ArrowRight } from '@lucide/astro';
 import { getIssues, getProfile, getNotes } from '@lib/content';
+import { SITE } from '@lib/site';
 import { minutesRead, topicIndex } from '@lib/newsletter';
 import { slugifyTag } from '@utils/format';
 
@@ -27,7 +28,30 @@ const shelves = topics
   .map((t) => ({ ...t, items: articles.filter((a) => a.data.tags.some((x) => slugifyTag(x) === t.slug)) }));
 ---
 
-<BaseLayout title={nl.name} description={nl.tagline}>
+<BaseLayout
+  title={nl.name}
+  description={nl.tagline}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    '@id': `${SITE.url}/newsletter#blog`,
+    name: nl.name,
+    description: nl.tagline,
+    url: `${SITE.url}/newsletter`,
+    inLanguage: 'en',
+    author: { '@id': `${SITE.url}/#person` },
+    publisher: { '@id': `${SITE.url}/#person` },
+    blogPost: articles.map((a) => ({
+      '@type': 'BlogPosting',
+      headline: a.data.title,
+      description: a.data.description,
+      url: `${SITE.url}/newsletter/${a.id}`,
+      datePublished: a.data.pubDate.toISOString(),
+      image: `${SITE.url}/covers/${a.id}.png`,
+      author: { '@id': `${SITE.url}/#person` },
+    })),
+  }}
+>
   <PathSection />
   <NewsletterTabs active="home" />
 

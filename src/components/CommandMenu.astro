@@ -4,7 +4,18 @@
  * Items are rendered at build time; the script only filters and navigates.
  */
 import { Search, FileText, FolderGit2, Compass, ArrowUpRight } from '@lucide/astro';
-import { NAV_LINKS, FOOTER_LINKS } from '@lib/site';
+import { NAV_LINKS, FOOTER_COLUMNS, FOOTER_LEGAL } from '@lib/site';
+
+type PageLink = { label: string; href: string };
+// Every page once, in nav order then footer order.
+const pageLinks: PageLink[] = [
+  ...new Map<string, PageLink>(
+    ([...NAV_LINKS, ...FOOTER_COLUMNS.flatMap((c) => [...c.links]), ...FOOTER_LEGAL] as PageLink[]).map((l) => [
+      l.href,
+      l,
+    ]),
+  ).values(),
+];
 import { getIssues } from '@lib/content';
 import { getGithubStats } from '@lib/github';
 
@@ -14,7 +25,7 @@ const groups = [
   {
     label: 'Pages',
     icon: Compass,
-    items: [...NAV_LINKS, ...FOOTER_LINKS].map((l) => ({ label: l.label, href: l.href, external: false })),
+    items: pageLinks.map((l) => ({ label: l.label, href: l.href, external: false })),
   },
   {
     label: 'Newsletter',

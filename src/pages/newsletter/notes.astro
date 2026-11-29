@@ -4,12 +4,37 @@ import NewsletterMasthead from '@components/newsletter/NewsletterMasthead.astro'
 import NewsletterTabs from '@components/newsletter/NewsletterTabs.astro';
 import NoteCard from '@components/newsletter/NoteCard.astro';
 import { getNotes, getProfile } from '@lib/content';
+import { SITE } from '@lib/site';
 
 const { data: profile } = await getProfile();
 const notes = await getNotes();
 ---
 
-<BaseLayout title={`Notes · ${profile.newsletter.name}`} description={notes.intro}>
+<BaseLayout
+  title={`Notes · ${profile.newsletter.name}`}
+  description={notes.intro}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `${profile.name}'s reading list`,
+    description: notes.intro,
+    url: `${SITE.url}/newsletter/notes`,
+    numberOfItems: notes.items.length,
+    itemListElement: notes.items.map((n, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'CreativeWork',
+        name: n.title,
+        url: n.url,
+        description: n.note,
+        ...(n.author && { author: { '@type': 'Person', name: n.author } }),
+        publisher: { '@type': 'Organization', name: n.source },
+        keywords: n.topics.join(', '),
+      },
+    })),
+  }}
+>
   <NewsletterMasthead title={notes.title} intro={notes.intro} />
   <NewsletterTabs active="notes" />
 

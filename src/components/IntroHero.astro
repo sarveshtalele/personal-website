@@ -5,7 +5,7 @@
  * and a launch cue. No photo here (it lives in the newsletter); the 3D voyage
  * behind the page is the visual.
  */
-import { ArrowRight, BadgeCheck, Star, ShieldCheck, Cloud, Wrench, Sparkles, ChevronDown } from '@lucide/astro';
+import { ArrowRight, BadgeCheck, Star, ShieldCheck, Cloud, Wrench, Sparkles, ChevronDown, Trophy } from '@lucide/astro';
 import { getCollection } from 'astro:content';
 import Button from './Button.astro';
 import GithubIcon from './icons/GithubIcon.astro';
@@ -21,6 +21,8 @@ const certCount = (await getCollection('certifications')).filter((c) =>
   c.data.title.includes('Claude Certified Architect'),
 ).length;
 const quote = profile.quotes[0];
+// Featured recognition at the top of the homepage (from `credentials:` in profile/sarvesh.md).
+const record = profile.credentials.find((c) => /guinness/i.test(c.label));
 const words = quote ? quote.text.split(' ') : [];
 const [line1, line2, line3] = profile.headline.split(/(?<=\.)\s+/);
 function chipIcon(label: string) {
@@ -77,6 +79,15 @@ const socials = [
           <BadgeCheck class="h-4 w-4 text-primary" aria-hidden="true" /> Claude Certified ×{certCount}
         </a>
       </li>
+      {
+        record && (
+          <li>
+            <a href={record.href} class="tag tag-record">
+              <Trophy class="h-4 w-4 text-primary" aria-hidden="true" /> Guinness World Record participant
+            </a>
+          </li>
+        )
+      }
       <li>
         <a href={gh.profileUrl} target="_blank" rel="noopener noreferrer" class="tag">
           <Star class="h-4 w-4 text-primary" aria-hidden="true" />
@@ -173,6 +184,10 @@ const socials = [
     font-weight: 600;
     color: var(--fg);
     transition: border-color 200ms ease;
+  }
+  .tag-record {
+    border-color: rgb(243 199 122 / 0.45);
+    background: rgb(243 199 122 / 0.1);
   }
   a.tag:hover {
     border-color: var(--primary);

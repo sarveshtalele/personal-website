@@ -12,6 +12,16 @@ export const SITE = {
 
 export const GITHUB_USERNAME = 'sarveshtalele';
 
+/**
+ * Search-engine ownership tokens. Paste the code from Google Search Console
+ * ("HTML tag" method: the value of content="…") and Bing Webmaster Tools, then
+ * merge. Leave empty to skip. See README → "Search engines and AI assistants".
+ */
+export const SEARCH_VERIFICATION = {
+  google: '',
+  bing: '',
+} as const;
+
 /** Google Analytics 4 measurement ID. Leave empty to disable analytics (and keep the CSP tight). */
 export const GA_MEASUREMENT_ID = '';
 
@@ -34,10 +44,36 @@ export const NAV_LINKS = [
   { label: 'About', href: '/about' },
 ] as const;
 
-export const FOOTER_LINKS = [
-  { label: 'Experience', href: '/experience' },
-  { label: 'Certifications', href: '/certifications' },
-  { label: 'Publications', href: '/publications' },
-  { label: 'Contact', href: '/contact' },
-  { label: 'Privacy', href: '/privacy' },
+/** Footer columns. Order matters: they read left to right (two columns on phones). */
+export const FOOTER_COLUMNS = [
+  {
+    title: 'Site',
+    links: [
+      { label: 'Home', href: '/' },
+      { label: 'Dashboard', href: '/dashboard' },
+      { label: 'Projects', href: '/projects' },
+      { label: 'About', href: '/about' },
+      { label: 'Contact', href: '/contact' },
+    ],
+  },
+  {
+    title: 'Newsletter',
+    links: [
+      { label: 'Latest', href: '/newsletter' },
+      { label: 'Archive', href: '/newsletter/archive' },
+      { label: 'Notes', href: '/newsletter/notes' },
+      { label: 'Products', href: '/newsletter/products' },
+    ],
+  },
+  {
+    title: 'Profile',
+    links: [
+      { label: 'Experience', href: '/experience' },
+      { label: 'Certifications', href: '/certifications' },
+      { label: 'Publications', href: '/publications' },
+      { label: 'Search', href: '/search' },
+    ],
+  },
 ] as const;
+
+export const FOOTER_LEGAL = [{ label: 'Privacy', href: '/privacy' }] as const;

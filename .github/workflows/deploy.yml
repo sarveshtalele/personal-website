@@ -36,8 +36,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # Compiles Claude question banks, syncs GitHub repo data, validates
-      # content, builds Astro, injects the CSP, and builds the search index.
+      # Generates article covers, syncs GitHub repo data, validates content,
+      # builds Astro, injects the CSP, builds the search index, and runs the SEO check.
       - name: Build
         run: pnpm build
         env:
@@ -61,3 +61,31 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # Tell search engines about new and updated pages right after each deploy.
+  # IndexNow is shared by Bing (which powers ChatGPT search and Copilot), Yandex,
+  # Seznam and Naver. Google reads the sitemap (submit it once in Search Console).
+  # The key file lives at public/97c1bd9fdf300128b8fc84baea90ac05.txt.
+  notify-search-engines:
+    needs: deploy
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Wait for the new version to be served
+        run: sleep 45
+      - name: Submit every page in the sitemap to IndexNow
+        env:
+          HOST: sarveshtalele.org
+          KEY: 97c1bd9fdf300128b8fc84baea90ac05
+        run: |
+          urls=$(curl -fsSL "https://$HOST/sitemap-0.xml" | grep -o '<loc>[^<]*</loc>' | sed -e 's#<loc>##' -e 's#</loc>##')
+          list=$(printf '%s\nhttps://%s/llms.txt\nhttps://%s/llms-full.txt\n' "$urls" "$HOST" "$HOST" | grep . | jq -R . | jq -s .)
+          echo "Submitting $(echo "$list" | jq length) URLs"
+          jq -n --arg host "$HOST" --arg key "$KEY" --argjson urls "$list" \
+            '{host: $host, key: $key, keyLocation: "https://\($host)/\($key).txt", urlList: $urls}' > payload.json
+          code=$(curl -s -o response.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data @payload.json)
+          echo "IndexNow responded $code"; cat response.txt || true
+          # 200 = accepted, 202 = accepted while the key is being verified
+          [ "$code" = "200" ] || [ "$code" = "202" ]

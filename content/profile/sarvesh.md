@@ -19,7 +19,7 @@ newsletter:
   about: I write when I've learned something worth saving you the trouble of learning the hard way. Every article lives here first, and I share each one on LinkedIn.
 headline: Simple problems. Complex methods. Simple explanations.
 tagline: I'm an AI engineer at Tata Consultancy Services. I build AI agents and the plumbing around them, so big companies can actually rely on them.
-summary: Sarvesh Talele, AI engineer at TCS and Claude Certified Architect. I build AI agents for enterprise teams, write about what works, and share free Claude exam prep.
+summary: Sarvesh Talele, AI engineer at TCS and Claude Certified Architect. I build AI agents and MCP systems for enterprise teams, and write Sarvesh's AI Newsletter.
 location: Thane, India
 employer: Tata Consultancy Services
 photo: /images/sarvesh-talele.jpg
