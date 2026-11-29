@@ -178,9 +178,10 @@ buttons. Newsletter readers can switch to a **light paper** reading mode.
 - **Newsletter** (`src/components/newsletter/`): the hero is a night hillside with a small explorer and four 3D step
   cards along a glowing trail (from curious to certified), under your photo and the newsletter name. A sun/moon switch
   on newsletter pages lets readers pick light paper; dark is the default.
-- **How I build AI systems** (`ScrollStory.astro` + `ExplodedStack.astro`): each step has an exploded 3D diagram whose
-  layers pull apart as the card arrives, with a signal travelling through them.
-- **Credential cards**, **toolbox bento**, **stacking "How I build AI systems" cards**, **⌘K quick menu**, card
+- **How I build AI systems** (`MachineJourney.astro` + `ExplodedStack.astro`): you start outside a chip, scroll to dive
+  inside, pass through one chamber per step (each with its exploded 3D diagram), then climb back out to see the whole
+  machine. Steps and diagrams come from `approach:` in `profile/sarvesh.md`.
+- **Credential cards**, **toolbox bento**, **⌘K quick menu**, card
   spotlight + tilt, heading wipe-ins, count-ups and a back-to-top progress ring work as before.
 
 | Token                 | Dark (whole site)                        | Light paper (newsletter only)                     |

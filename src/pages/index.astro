@@ -4,7 +4,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import IntroHero from '@components/IntroHero.astro';
 import SkillsBento from '@components/SkillsBento.astro';
 import CredentialCards from '@components/CredentialCards.astro';
-import ScrollStory from '@components/ScrollStory.astro';
+import MachineJourney from '@components/MachineJourney.astro';
 import Container from '@components/Container.astro';
 import Section from '@components/Section.astro';
 import ImpactGrid from '@components/ImpactGrid.astro';
@@ -68,7 +68,7 @@ const eyebrow = (id: string) => `Sector ${n(id)} · ${ch(id).label}`;
     </Container>
 
     <div class="chapter" id="process" data-chapter="process">
-      <ScrollStory eyebrow={eyebrow('process')} title={ch('process').title} />
+      <MachineJourney eyebrow={eyebrow('process')} title={ch('process').title} />
     </div>
 
     <Container>

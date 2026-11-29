@@ -26,9 +26,11 @@ files at build time. The owner should only ever need to edit Markdown.
    uses the system serif stack). Owner-requested motion: homepage voyage (`MissionScene.astro` + `src/scripts/mission-scene.ts`:
    first-person Three.js flight, one world per chapter, ends in open deep space, warp streaks; `MissionHUD.astro` cockpit
    frame, readouts and chapter rail), hero without photo (`IntroHero.astro`; the photo is in the navbar), optional Web Audio soundtrack
-   (`SoundToggle.astro` + `src/scripts/sound.ts`, **off by default, only starts from a tap**), newsletter night-sky hero
-   path hero with 3D step cards (`src/components/newsletter/PathSection.astro`), exploded-view diagrams for the
-   "How I build AI systems" steps (`ExplodedStack.astro`, data in `approach[].diagram`), credential cards, skills bento, stacking-card scroll story,
+   (`SoundToggle.astro` + `src/scripts/sound.ts`, **off by default, only starts from a tap**), newsletter path hero
+   with 3D step cards (`src/components/newsletter/PathSection.astro`), newsletter front page in three columns (side
+   stories · centre story · Latest list), "How I build AI systems" as a pinned journey into a machine and back out
+   (`MachineJourney.astro`: chip → dive → one chamber per `approach[]` step with its `ExplodedStack` diagram → climb
+   out; static stacked list without JS or with reduced motion), credential cards, skills bento,
    ⌘K quick menu, card spotlight + tilt, magnetic buttons, back-to-top progress ring, heading wipe-ins. The word
    "Andromeda" is not used anywhere. Film-inspired moods only: never copy ships, characters, logos or music from films.
 6. Shared component classes (`.card`, `.chip`, `.pill`, `.field`, `.btn-primary`, `.link-arrow`, `.verify-btn`) live in

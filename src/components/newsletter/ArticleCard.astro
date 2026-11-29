@@ -4,6 +4,8 @@
  *  - card:     cover on top, then topic, title, short description, date · read time
  *  - featured: the same, larger (cover on top on phones, beside the text on wide screens)
  *  - row:      small thumbnail beside title and meta (the "Latest" list)
+ *  - hero:     newsletter front page centre story: big image, centred title and description
+ *  - side:     newsletter front page side stories: image, title, short description, no card chrome
  * Image: the article's own `cover:` if it has one, otherwise the generated cover
  * (scripts/build-covers.mjs → /covers/<slug>-card.webp).
  * Carries data-* attributes the archive filters read.
@@ -15,7 +17,7 @@ import { formatDate, slugifyTag } from '@utils/format';
 interface Props {
   article: CollectionEntry<'newsletter'>;
   minutes?: number;
-  variant?: 'card' | 'row' | 'featured';
+  variant?: 'card' | 'row' | 'featured' | 'hero' | 'side';
   eager?: boolean;
 }
 const { article, minutes = 1, variant = 'card', eager = false } = Astro.props;
@@ -33,6 +35,8 @@ const data = {
   'data-min': String(minutes),
 };
 const big = variant === 'featured';
+const hero = variant === 'hero';
+const plain = variant === 'hero' || variant === 'side';
 ---
 
 {
@@ -60,7 +64,7 @@ const big = variant === 'featured';
     </article>
   ) : (
     <div class="cq">
-      <article class:list={['acard group', big && 'acard-big']} {...data}>
+      <article class:list={['acard group', big && 'acard-big', plain && 'acard-plain', hero && 'acard-hero']} {...data}>
         <div class="acard-thumb">
           {cover ? (
             <Image
@@ -239,6 +243,52 @@ const big = variant === 'featured';
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
+  }
+
+  /* Front page: no card chrome, Substack-style */
+  .acard-plain {
+    padding: 0;
+    border: 0;
+    background: none;
+    border-radius: 0;
+  }
+  .acard-plain:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .acard-plain .acard-body {
+    padding: 0.9rem 0 0;
+    gap: 0.45rem;
+  }
+  .acard-plain .acard-thumb {
+    border-radius: 0.9rem;
+    border: 1px solid var(--border);
+  }
+  .acard-plain:not(.acard-hero) .acard-title {
+    font-size: 1.1rem;
+  }
+  .acard-plain:not(.acard-hero) .acard-desc {
+    -webkit-line-clamp: 2;
+    font-size: 0.88rem;
+  }
+  .acard-hero .acard-body {
+    align-items: center;
+    text-align: center;
+    padding-top: 1.5rem;
+  }
+  .acard-hero .acard-title {
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    line-height: 1.15;
+  }
+  .acard-hero .acard-desc {
+    font-family: Charter, 'Bitstream Charter', 'Iowan Old Style', 'Sitka Text', Cambria, Georgia, serif;
+    font-size: 1.1rem;
+    max-width: 34rem;
+    -webkit-line-clamp: 3;
+  }
+  .acard-hero :global(.meta) {
+    justify-content: center;
+    margin-top: 0.25rem;
   }
 
   /* Featured: larger, and side by side on wide screens */
