@@ -53,14 +53,15 @@ const http = await request.newContext({
 });
 
 /* ---------- Small helpers ---------- */
+// `&amp;` is decoded last so "&amp;lt;" stays the literal text "&lt;".
 const decode = (s) =>
   s
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-    .replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
-    .replace(/&#39;|&#x27;/g, "'");
+    .replace(/&#39;|&#x27;/g, "'")
+    .replace(/&amp;/g, '&');
 const tag = (xml, name) => decode(xml.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`))?.[1] ?? '').trim();
 const tagsAll = (xml, name) =>
   [...xml.matchAll(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`, 'g'))].map((m) => decode(m[1]).trim());
@@ -184,14 +185,10 @@ function turndown(sourceUrl) {
   td.addRule('pre', {
     filter: 'pre',
     replacement: (_c, node) => {
-      const code = node.innerHTML
-        .replace(/<br\s*\/?>/g, '\n')
-        .replace(/<[^>]+>/g, '')
-        .replace(/&lt;/g, '<')
-        .replace(/&gt;/g, '>')
-        .replace(/&quot;/g, '"')
-        .replace(/&#39;/g, "'")
-        .replace(/&amp;/g, '&');
+      // Read the text through the DOM (entities decoded, no tag stripping by regex).
+      const textOf = (n) =>
+        n.nodeType === 3 ? n.nodeValue : n.nodeName === 'BR' ? '\n' : [...n.childNodes].map(textOf).join('');
+      const code = textOf(node);
       return `\n\n\`\`\`\n${code.replace(/\n+$/, '')}\n\`\`\`\n\n`;
     },
   });
@@ -230,7 +227,9 @@ async function downloadImages(md, dir) {
       const name = `${String(++n).padStart(2, '0')}${gif ? '.gif' : '.webp'}`;
       writeFileSync(
         join(dir, 'images', name),
-        gif ? body : await sharp(body).resize({ width: 1400, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer(),
+        gif
+          ? body
+          : await sharp(body).resize({ width: 1400, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer(),
       );
       md = md.split(url).join(`./images/${name}`);
     } catch (e) {
