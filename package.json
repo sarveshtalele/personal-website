@@ -9,7 +9,7 @@
   },
   "packageManager": "pnpm@11.9.0",
   "scripts": {
-    "prepare:data": "node scripts/build-covers.mjs && node scripts/fetch-github.mjs",
+    "prepare:data": "node scripts/build-covers.mjs && node scripts/copy-vendor.mjs && node scripts/fetch-github.mjs",
     "dev": "node scripts/build-covers.mjs && astro dev",
     "build": "pnpm prepare:data && node scripts/validate-content.mjs && astro build && node scripts/csp.mjs && pagefind --site dist && node scripts/check-seo.mjs",
     "preview": "astro preview",

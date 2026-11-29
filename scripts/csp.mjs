@@ -35,7 +35,7 @@ for (const file of htmlFiles(DIST)) {
   }
   const csp = [
     "default-src 'self'",
-    `script-src 'self' 'wasm-unsafe-eval' ${[...hashes].join(' ')}`.trim(),
+    `script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' ${[...hashes].join(' ')}`.trim(),
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: https:",
     "font-src 'self' data:",

@@ -105,6 +105,30 @@ const pageJsonLd =
           : { about: { '@id': personId } }),
       };
 
+// Instant navigation rules (see the comment above the <script> in the markup).
+const sameSite = { href_matches: '/*' };
+const speculationRules = {
+  prerender: [
+    {
+      where: {
+        and: [
+          sameSite,
+          { not: { href_matches: '/' } },
+          { not: { href_matches: '/search*' } },
+          { not: { selector_matches: '[target=_blank], [download], [data-no-prerender]' } },
+        ],
+      },
+      eagerness: 'moderate',
+    },
+  ],
+  prefetch: [
+    {
+      where: { and: [sameSite, { not: { selector_matches: '[target=_blank], [download]' } }] },
+      eagerness: 'moderate',
+    },
+  ],
+};
+
 // Pages can add their own blocks (a Blog list, a reading list, …) via `jsonLd`.
 const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const jsonLdBlocks = [personJsonLd, ...(isHome ? [websiteJsonLd] : []), pageJsonLd, ...extra];
@@ -157,6 +181,14 @@ const jsonLdBlocks = [personJsonLd, ...(isHome ? [websiteJsonLd] : []), pageJson
 <meta name="twitter:image" content={imageURL} />
 
 {jsonLdBlocks.map((block) => <script type="application/ld+json" set:html={JSON.stringify(block)} is:inline />)}
+
+<!--
+  Instant navigation. Chrome/Edge prerender a page as soon as you hover a link
+  (or start tapping it), so the click shows it immediately. The homepage is only
+  prefetched (its 3D scene shouldn't run unseen). New tabs and the search page
+  are skipped.
+-->
+<script type="speculationrules" is:inline set:html={JSON.stringify(speculationRules)} />
 
 <!-- Theme + motion flags applied before first paint (no flash). -->
 <script is:inline>

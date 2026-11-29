@@ -52,6 +52,8 @@ const newest = [...lastmods.values()].sort((a, b) => b.valueOf() - a.valueOf())[
 // https://astro.build/config
 export default defineConfig({
   site: SITE_URL,
+  // Styles are built into each page: the first paint needs no extra request.
+  build: { inlineStylesheets: 'always' },
   trailingSlash: 'ignore',
   // The blog became the newsletter and Claude Prep was retired; keep old links working.
   redirects,
