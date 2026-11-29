@@ -161,3 +161,5 @@ Format: `[YYYY-MM-DD HH:MM UTC] TYPE — note` where TYPE is PLAN, DECISION, ACT
 [2026-11-29 02:44 UTC] DONE — Added scripts/canonical-links.mjs (post-build: 949 internal links, JSON-LD URLs, llms files and redirect stubs → folder URLs) and a check-seo rule that fails on redirecting internal links.
 
 [2026-11-29 02:52 UTC] DONE — Removed "How I build AI systems" from the site at the owner's request: homepage chapter, MachineJourney.astro, ExplodedStack.astro, the `approach:` data + schema, its asteroid world in the voyage scene; docs updated. Build + SEO gate green, audit clean.
+
+[2026-11-29 03:03 UTC] DONE — Core stack redesigned as a CSS-3D machine (StackMachine.astro) on Home, About and Dashboard: each skills group is a layer box (front/top/side faces), first group on top, every skill a named module with a status LED, data buses with pulses between layers, explodes on scroll, pointer tilt on desktop; skills reordered top→base with optional `role:` field. SkillsBento removed. Checked 375/820/1440: no overflow, no JS errors; build + SEO gate green.

@@ -4,7 +4,7 @@ import PageLayout from '@layouts/PageLayout.astro';
 import ImpactGrid from '@components/ImpactGrid.astro';
 import GithubPanel from '@components/GithubPanel.astro';
 import CredentialWall from '@components/CredentialWall.astro';
-import SkillsBento from '@components/SkillsBento.astro';
+import StackMachine from '@components/StackMachine.astro';
 import Icon from '@components/Icon.astro';
 import { ArrowUpRight, FlaskConical } from '@lucide/astro';
 import { getDashboard } from '@lib/content';
@@ -114,5 +114,5 @@ const isExternal = (href: string) => href.startsWith('http');
   </div>
 
   <h2 class="mb-6 mt-16 font-display text-3xl font-semibold text-fg sm:text-4xl" data-reveal>What I work with</h2>
-  <SkillsBento />
+  <StackMachine />
 </PageLayout>

@@ -65,7 +65,7 @@ const profile = defineCollection({
       .default({ intro: [], highlights: [], recognition: [] }),
     achievements: z.array(z.object({ text: z.string(), href: link.optional() })),
     education: z.array(z.object({ degree: z.string(), institution: z.string(), year: z.string(), detail: z.string() })),
-    skills: z.array(z.object({ group: z.string(), items: z.array(z.string()) })),
+    skills: z.array(z.object({ group: z.string(), role: z.string().optional(), items: z.array(z.string()) })),
   }),
 });
 

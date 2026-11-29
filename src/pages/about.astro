@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import PageLayout from '@layouts/PageLayout.astro';
 import Button from '@components/Button.astro';
-import SkillsBento from '@components/SkillsBento.astro';
+import StackMachine from '@components/StackMachine.astro';
 import CredentialWall from '@components/CredentialWall.astro';
 import VerifiedBadges from '@components/VerifiedBadges.astro';
 import { GraduationCap, Trophy, ArrowRight, Sparkles, BadgeCheck } from '@lucide/astro';
@@ -99,7 +99,7 @@ const p = profile.data;
   </div>
 
   <h2 class="mb-6 mt-20 font-display text-4xl font-semibold text-fg" data-reveal>Skills</h2>
-  <SkillsBento />
+  <StackMachine />
 
   <h2 class="mb-6 mt-20 font-display text-4xl font-semibold text-fg" data-reveal>Credentials</h2>
   <CredentialWall />
