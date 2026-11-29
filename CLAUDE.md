@@ -25,7 +25,7 @@ files at build time. The owner should only ever need to edit Markdown.
    (`nl-theme` in localStorage, set by the head script in `BaseHead.astro`; dark is the default). System fonts only (newsletter body
    uses the system serif stack). Owner-requested motion: homepage voyage (`MissionScene.astro` + `src/scripts/mission-scene.ts`:
    first-person Three.js flight, one world per chapter, ends in open deep space, warp streaks; `MissionHUD.astro` cockpit
-   frame, readouts and chapter rail), hero without photo (`IntroHero.astro`; the photo is in the navbar), optional Web Audio soundtrack
+   frame and chapter rail; no readouts), hero without photo (`IntroHero.astro`; the photo is in the navbar), optional Web Audio soundtrack
    (`SoundToggle.astro` + `src/scripts/sound.ts`, **off by default, only starts from a tap**), newsletter path hero
    with 3D step cards (`src/components/newsletter/PathSection.astro`), newsletter front page in three columns (side
    stories · centre story · Latest list), "How I build AI systems" as a pinned journey into a machine and back out
@@ -61,6 +61,7 @@ pnpm check:content     # validate newsletter images and dates, pinned repo names
 pnpm check && pnpm lint
 pnpm new:article "Title" --tags "MCP, Agents" # newsletter article scaffold
 pnpm covers            # regenerate newsletter covers (public/covers/, git-ignored)
+pnpm check:seo         # after a build: SEO gate (also runs at the end of pnpm build)
 pnpm github:sync       # refresh src/data/github.json (GITHUB_TOKEN optional)
 ```
 
@@ -94,13 +95,21 @@ Article pages show no cover; cards use the article's `cover:` or the generated `
 content/**.md(x) ──► content.config.ts (zod schemas) ──► src/lib/content.ts ──► pages/components
 content/newsletter/* ──► scripts/build-covers.mjs ──► public/covers/<slug>.png (1920×1080) + <slug>-card.webp (git-ignored)
 GitHub API ──► scripts/fetch-github.mjs ──► src/data/github.json (committed snapshot) ──► src/lib/github.ts
-astro build ──► scripts/csp.mjs (CSP meta) ──► pagefind (search index) ──► dist/ ──► GitHub Pages
+astro build ──► scripts/csp.mjs (CSP meta) ──► pagefind (search index) ──► scripts/check-seo.mjs ──► dist/ ──► GitHub Pages ──► IndexNow
 ```
 
 Pages: `/`, `/dashboard`, `/projects`, `/newsletter`, `/newsletter/archive`, `/newsletter/notes`, `/newsletter/products`,
 `/newsletter/about`,
 `/newsletter/[slug]`, `/newsletter/topics/[topic]`, `/about`, `/experience`, `/certifications`, `/publications`,
 `/contact`, `/search`, `/privacy`, `/404`.
+
+## SEO and AI discoverability
+
+`/llms.txt` and `/llms-full.txt` are generated (`src/lib/llms.ts`); don't add static copies to `public/`. JSON-LD lives in
+`BaseHead.astro` (Person, WebSite, WebPage/ProfilePage/BlogPosting) plus page extras via the `jsonLd` prop (Blog on
+`/newsletter`, ItemList on `/newsletter/notes`). The sitemap filter/lastmod is in `astro.config.mjs`. `scripts/check-seo.mjs`
+must stay green; every page needs one `<h1>`. Search-engine verification tokens go in `SEARCH_VERIFICATION`
+(`src/lib/site.ts`). The IndexNow key file is `public/97c1bd9fdf300128b8fc84baea90ac05.txt`; keep it.
 
 ## Deploy
 

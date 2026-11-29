@@ -32,10 +32,11 @@ file, open a pull request, merge it, and the site updates itself about two minut
 7. [Update products, podcasts and your profile](#6-update-products-podcasts-and-your-profile)
 8. [Approving changes (pull requests)](#7-approving-changes-pull-requests)
 9. [One-time setup: protect `main`](#8-one-time-setup-protect-main)
-10. [When something goes wrong](#9-when-something-goes-wrong)
-11. [Working on your computer (optional)](#10-working-on-your-computer-optional)
-12. [Where everything lives](#where-everything-lives)
-13. [How the site works](#how-the-site-works)
+10. [Search engines and AI assistants](#9-search-engines-and-ai-assistants)
+11. [When something goes wrong](#10-when-something-goes-wrong)
+12. [Working on your computer (optional)](#11-working-on-your-computer-optional)
+13. [Where everything lives](#where-everything-lives)
+14. [How the site works](#how-the-site-works)
 
 ---
 
@@ -279,7 +280,36 @@ This makes "nothing goes live until I merge it" a hard rule instead of a habit.
 
 ---
 
-## 9. When something goes wrong
+## 9. Search engines and AI assistants
+
+### What happens automatically (nothing to do)
+
+Every time you merge an article or a note, the build and deploy take care of discovery:
+
+| Step                | What it does                                                                                                                                                                                                                                                                                                 |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Page tags**       | Every page gets a title, description, canonical link, share image (the generated 1920 × 1080 cover for articles), Open Graph and Twitter tags, and `index, follow` for robots.                                                                                                                               |
+| **Structured data** | `Person` (you, linked to GitHub, LinkedIn, ORCID and Scholar), `WebSite` with site search, `ProfilePage` for About, `Blog` for the newsletter, `BlogPosting` for each article, and an `ItemList` of your reading list. This is what Google and AI answer engines use to describe you and cite your articles. |
+| **Sitemap**         | `/sitemap-index.xml` lists every real page, with each article's publish or updated date. Redirects are left out.                                                                                                                                                                                             |
+| **AI summaries**    | `/llms.txt` (a map of the site, your profile, every article and every note) and `/llms-full.txt` (the same plus the full text of every article), rebuilt from your Markdown on every deploy.                                                                                                                 |
+| **robots.txt**      | Explicitly welcomes search engines and AI crawlers (Googlebot, Bingbot, OAI-SearchBot/GPTBot, ClaudeBot, PerplexityBot, Google-Extended, Applebot and others).                                                                                                                                               |
+| **SEO check**       | The build fails if any page is missing its title, description, canonical link, share image, `<h1>` or structured data, or if an article is missing from the sitemap, `llms.txt`, `llms-full.txt` or has no cover. You'll see it on the pull request before anything goes live.                               |
+| **IndexNow**        | Right after each deploy, every page is submitted to IndexNow, which Bing (behind ChatGPT search and Microsoft Copilot), Yandex, Seznam and Naver share. New articles get crawled in hours instead of weeks.                                                                                                  |
+
+### One-time setup (10 minutes, recommended)
+
+Google doesn't accept IndexNow, so tell it about the site once:
+
+1. **Google Search Console:** go to [search.google.com/search-console](https://search.google.com/search-console) → **Add property** → **URL prefix** → `https://sarveshtalele.org` → choose **HTML tag** → copy only the code inside `content="…"`.
+2. Paste it into `src/lib/site.ts` → `SEARCH_VERIFICATION.google`, open a pull request and merge it. Then click **Verify** in Search Console.
+3. In Search Console → **Sitemaps**, submit `sitemap-index.xml`.
+4. **Bing Webmaster Tools:** go to [bing.com/webmasters](https://www.bing.com/webmasters) → **Import from Google Search Console** (fastest), or add the site and paste its code into `SEARCH_VERIFICATION.bing` the same way.
+
+After that, new articles are picked up automatically. Search Console's **URL inspection → Request indexing** speeds up an important article on Google.
+
+---
+
+## 10. When something goes wrong
 
 | What you see                        | What to do                                                                                                                                                                                                           |
 | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -290,7 +320,7 @@ This makes "nothing goes live until I merge it" a hard rule instead of a habit.
 
 ---
 
-## 10. Working on your computer (optional)
+## 11. Working on your computer (optional)
 
 ```bash
 nvm use                     # Node 24 (minimum 22.23.4, see .nvmrc)
@@ -299,6 +329,7 @@ pnpm new:article "Claude Code Hooks, Explained" --tags "Claude, Agents"   # crea
 pnpm dev                    # preview at http://localhost:4321 (drafts are visible here)
 pnpm covers                 # regenerate the covers in public/covers/
 pnpm check:content          # checks images and frontmatter
+pnpm check:seo              # after a build: checks titles, descriptions, sitemap, llms.txt
 pnpm build                  # full production build
 ```
 
@@ -332,7 +363,7 @@ progress.md                  ← timestamped log of every change
 content/**.md(x) ─► zod schemas (src/content.config.ts) ─► src/lib/content.ts ─► pages & components
 content/newsletter/* ─► scripts/build-covers.mjs ─► public/covers/<name>.png (1920×1080) + <name>-card.webp
 GitHub API ─► scripts/fetch-github.mjs ─► src/data/github.json (committed fallback snapshot)
-astro build ─► scripts/csp.mjs (security policy) ─► pagefind (site search) ─► GitHub Pages
+astro build ─► scripts/csp.mjs (security policy) ─► pagefind (site search) ─► scripts/check-seo.mjs ─► GitHub Pages ─► IndexNow
 ```
 
 - **Pages:** `/` (a first-person space voyage with one world per section), `/dashboard`, `/projects`, `/newsletter`
