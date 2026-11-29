@@ -159,3 +159,5 @@ Format: `[YYYY-MM-DD HH:MM UTC] TYPE — note` where TYPE is PLAN, DECISION, ACT
 
 [2026-11-29 02:44 UTC] ISSUE — SEO: live site is crawlable (robots, sitemap, meta, JSON-LD all fine; Google already lists /contact/), but every internal link pointed at /page while GitHub Pages serves /page/ (301 hop, link ≠ canonical/sitemap URL). Site also never submitted to Search Console/Bing (owner action).
 [2026-11-29 02:44 UTC] DONE — Added scripts/canonical-links.mjs (post-build: 949 internal links, JSON-LD URLs, llms files and redirect stubs → folder URLs) and a check-seo rule that fails on redirecting internal links.
+
+[2026-11-29 02:52 UTC] DONE — Removed "How I build AI systems" from the site at the owner's request: homepage chapter, MachineJourney.astro, ExplodedStack.astro, the `approach:` data + schema, its asteroid world in the voyage scene; docs updated. Build + SEO gate green, audit clean.

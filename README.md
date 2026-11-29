@@ -237,7 +237,6 @@ Commit to a new branch, open the pull request, merge.
 | Topmate products (Products tab)                         | `content/products/products.md`: `title`, `type`, `price` (`Free`, `$6`, or `See price on Topmate`), `summary`, `includes`, `href`. `profile:` is also the "Get unstuck" step. |
 | Podcasts and talks                                      | `content/media/appearances.md`: add the YouTube **video ID** (the part after `v=`), title, show, date, summary. The thumbnail is automatic.                                   |
 | Name, headline, quote, socials, skills, About page text | `content/profile/sarvesh.md` (`about:` is the About page intro, highlights and certifications)                                                                                |
-| "How I build AI systems" steps and diagrams             | `content/profile/sarvesh.md` → `approach:` (each step's `diagram:` lists its layers bottom → top)                                                                             |
 | Newsletter name, tagline, about text                    | `content/profile/sarvesh.md` → `newsletter:`                                                                                                                                  |
 | Dashboard numbers                                       | `content/dashboard/metrics.md` (every number needs a `proof:` link)                                                                                                           |
 | Jobs, certifications, papers                            | `content/experience/`, `content/certifications/`, `content/publications/`                                                                                                     |
@@ -345,7 +344,7 @@ content/                     ← everything you edit (map: content/README.md)
   notes/notes.md               reading list
   products/products.md         Topmate products
   media/appearances.md         podcasts and talks
-  profile/sarvesh.md           you: name, headline, about, skills, approach diagrams, newsletter name
+  profile/sarvesh.md           you: name, headline, about, skills, newsletter name
   dashboard/metrics.md         dashboard numbers (with proof links)
   project-settings/            pinned / hidden GitHub repos
   experience/ certifications/ publications/ projects/

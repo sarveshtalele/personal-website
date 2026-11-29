@@ -31,7 +31,6 @@ page is generated from Markdown in `content/`, so you never need to touch code t
 | The small label above the headline          | `profile/sarvesh.md` → `heroLabel:`                                                                                                | Landing hero (currently "AI Engineer")                                                                |
 | Skill badges floating around your photo     | `profile/sarvesh.md` → `heroChips:` (up to 3)                                                                                      | Landing hero                                                                                          |
 | You learn a new tool                        | `profile/sarvesh.md` → `skills:`                                                                                                   | Toolbox cards on Home, About, and Dashboard                                                           |
-| The "How I work" steps                      | `profile/sarvesh.md` → `approach:`                                                                                                 | Scroll story under the hero                                                                           |
 | The quote on the landing page               | `profile/sarvesh.md` → `quotes:` (first entry is used)                                                                             | Hero (under the headline)                                                                             |
 | A new achievement or award                  | `profile/sarvesh.md` → `achievements:` (and update the `8×` tile in `metrics.md` if it is a TCS award)                             | About "Achievements", dashboard                                                                       |
 | New profile photo                           | Replace `public/images/sarvesh-talele.jpg` (same name, square works best)                                                          | Navbar, hero, About, newsletter author line                                                           |
@@ -122,8 +121,7 @@ Each item: `title`, `url` (https), `source` (e.g. `Anthropic`, `Medium`, `arXiv`
 ### `content/profile/sarvesh.md` → `about:`, the About page
 
 `intro` (paragraphs), `highlights` (bullets) and `recognition` (text + proof link). Your longer story is the body of the
-same file and appears below as "How I got here". Each `approach:` step can carry a `diagram:` (layers bottom → top,
-`flow`, `badge`) for the exploded 3D diagrams in "How I build AI systems".
+same file and appears below as "How I got here".
 
 ### `content/media/appearances.md`, podcasts and talks
 
@@ -178,9 +176,6 @@ buttons. Newsletter readers can switch to a **light paper** reading mode.
 - **Newsletter** (`src/components/newsletter/`): the hero is a night hillside with a small explorer and four 3D step
   cards along a glowing trail (from curious to certified), under your photo and the newsletter name. A sun/moon switch
   on newsletter pages lets readers pick light paper; dark is the default.
-- **How I build AI systems** (`MachineJourney.astro` + `ExplodedStack.astro`): you start outside a chip, scroll to dive
-  inside, pass through one chamber per step (each with its exploded 3D diagram); the journey ends on the last
-  chamber. Steps and diagrams come from `approach:` in `profile/sarvesh.md`.
 - **Credential cards**, **toolbox bento**, **⌘K quick menu**, card
   spotlight + tilt, heading wipe-ins, count-ups and a back-to-top progress ring work as before.
 

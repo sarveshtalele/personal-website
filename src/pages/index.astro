@@ -4,7 +4,6 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import IntroHero from '@components/IntroHero.astro';
 import SkillsBento from '@components/SkillsBento.astro';
 import CredentialCards from '@components/CredentialCards.astro';
-import MachineJourney from '@components/MachineJourney.astro';
 import Container from '@components/Container.astro';
 import Section from '@components/Section.astro';
 import ImpactGrid from '@components/ImpactGrid.astro';
@@ -35,7 +34,6 @@ const experience = (await getCollection('experience')).sort(byDateDesc((e) => e.
 const chapters = [
   { id: 'launch', label: 'Launch', title: 'Introduction' },
   { id: 'proof', label: 'Flight Clearance', title: 'Verified credentials' },
-  { id: 'process', label: 'Flight Protocol', title: 'How I build AI systems' },
   { id: 'impact', label: 'Mission Telemetry', title: 'Measured impact' },
   { id: 'projects', label: 'Engineering Bay', title: 'Selected open-source work' },
   ...(posts.length ? [{ id: 'newsletter', label: 'Transmissions', title: 'Latest articles' }] : []),
@@ -66,10 +64,6 @@ const eyebrow = (id: string) => `Sector ${n(id)} · ${ch(id).label}`;
         <CredentialCards />
       </Section>
     </Container>
-
-    <div class="chapter" id="process" data-chapter="process">
-      <MachineJourney eyebrow={eyebrow('process')} title={ch('process').title} />
-    </div>
 
     <Container>
       <Section
