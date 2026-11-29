@@ -183,19 +183,38 @@ content/newsletter/
 | Question         | Answer                                                                                                                                  |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | What formats?    | `.png`, `.jpg`, `.jpeg`, `.webp`, `.gif` (`.svg` for diagrams).                                                                         |
-| How big?         | Anything is fine; the site resizes and compresses them. Screenshots look best at 1200–2000 px wide. Keep each file under about 5 MB.    |
+| How big?         | Under 1 MB each (the check goes red above that). Too big? Run `pnpm optimize:images` (WebP, 1400 px) or upload a smaller copy.          |
 | File names?      | Lowercase, no spaces: `hooks-flow.png`, not `Hooks Flow (1).PNG`. The name in the text must match the file exactly, including capitals. |
 | Captions?        | Put a line of text in _italics_ right under the image: `*Hooks run before and after every tool call.*`                                  |
 | A cover image?   | Not needed: one is generated (section 2). For your own, add `cover: ./images/my-cover.png` and `coverAlt:` to the frontmatter.          |
 | Forgot an image? | The check goes red with `image not found → ./images/name.png`. Upload it to the same branch and the check reruns.                       |
 
-### Bringing an article from elsewhere (Medium, LinkedIn, Notion, Google Docs)
+### Import your Medium articles automatically
+
+`scripts/import-medium.mjs` turns Medium posts into newsletter articles: Markdown, images downloaded into `images/`
+(as WebP), the original publish date, tags from the Medium topics, and a `medium:` link that adds an "Originally
+published on Medium" line at the end. Run it on your computer (see section 11), check the new folders, then open a
+pull request as usual:
+
+```bash
+pnpm import:medium            # your latest Medium posts (Medium's feed holds the newest 10); skips ones already here
+pnpm import:medium --force    # re-import them, overwriting the folders
+```
+
+Older posts (beyond the newest 10): save the article page as HTML or Markdown and run
+`pnpm import:medium --file post.html --url <medium link> --date 2025-06-01 --tags "AI, Career"`.
+After importing, tidy the `tags:` so they match your topics, and add `seoTitle:` when a title is longer than about
+60 characters (the build warns you). Tag an article `Claude` and it also appears on the Claude tab.
+
+### Bringing an article from elsewhere (LinkedIn, Notion, Google Docs)
 
 1. Export or copy it as Markdown (Notion: _Export → Markdown_; Google Docs: _File → Download → Markdown_).
 2. Create the folder and `index.md` as above, paste the text under the frontmatter, and delete any `# Title` line at
    the top (the page already shows the title).
 3. Download its images, upload them to `images/`, and change each image link to `./images/<file-name>`.
-4. If it was first published on Medium, add `canonical: https://medium.com/...` so Google credits the original.
+4. If it was first published on Medium, add `medium: https://medium.com/...` (adds an "Originally published on
+   Medium" line). Your site stays the main copy for Google; add `canonical: <medium link>` only if you want Google to
+   prefer the Medium version instead.
 
 ---
 

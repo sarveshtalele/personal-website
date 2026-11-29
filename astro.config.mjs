@@ -16,13 +16,13 @@ const SITE_URL = 'https://sarveshtalele.org';
 // Old URLs that now redirect. They stay working but are kept out of the sitemap.
 const redirects = {
   '/blog': '/newsletter',
-  '/blog/i-built-a-financial-ai-that-refuses-to-guess': '/newsletter',
+  '/blog/i-built-a-financial-ai-that-refuses-to-guess': '/newsletter/i-built-a-financial-ai-that-refuses-to-guess',
   '/references': '/newsletter/notes',
-  '/claude': '/newsletter',
-  '/claude/quiz': '/newsletter',
-  '/claude/review': '/newsletter',
-  '/claude/foundations': '/newsletter',
-  '/claude/professional': '/newsletter',
+  '/claude': '/newsletter/claude',
+  '/claude/quiz': '/newsletter/claude',
+  '/claude/review': '/newsletter/claude',
+  '/claude/foundations': '/newsletter/claude',
+  '/claude/professional': '/newsletter/claude',
 };
 
 /** Last-updated date for every newsletter article, read from its frontmatter (for <lastmod>). */

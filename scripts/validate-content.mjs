@@ -41,6 +41,9 @@ for (const [name, file, dir] of issueFiles) {
   for (const m of text.matchAll(/\]\((\.\/[^)\s]+)\)|^cover:\s*["']?(\.\/[^"'\s]+)/gm)) {
     const rel = m[1] ?? m[2];
     if (!existsSync(join(dir, rel))) problems.push(`newsletter/${name}: image not found → ${rel}`);
+    // Keep the repository small as articles pile up.
+    else if (statSync(join(dir, rel)).size > 1024 * 1024)
+      problems.push(`newsletter/${name}: ${rel} is over 1 MB → run pnpm optimize:images`);
   }
 }
 

@@ -48,7 +48,12 @@ export async function buildLlms(full: boolean) {
   );
 
   out.push(`## ${p.newsletter.name}`, '', p.newsletter.about, '');
-  out.push(`- [Newsletter home](${abs('/newsletter')})`, `- [Archive](${abs('/newsletter/archive')})`, '');
+  out.push(
+    `- [Newsletter home](${abs('/newsletter')})`,
+    `- [Archive](${abs('/newsletter/archive')})`,
+    `- [Claude articles](${abs('/newsletter/claude')})`,
+    '',
+  );
   for (const a of articles) {
     out.push(`- [${a.data.title}](${abs(`/newsletter/${a.id}`)}) (${day(a.data.pubDate)}): ${a.data.description}`);
   }

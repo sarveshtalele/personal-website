@@ -3,10 +3,9 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import NewsletterTabs from '@components/newsletter/NewsletterTabs.astro';
 import PathSection from '@components/newsletter/PathSection.astro';
 import ArticleCard from '@components/newsletter/ArticleCard.astro';
-import NoteCard from '@components/newsletter/NoteCard.astro';
 import FollowLinkedIn from '@components/FollowLinkedIn.astro';
 import { ArrowLeft, ArrowRight } from '@lucide/astro';
-import { getIssues, getProfile, getNotes } from '@lib/content';
+import { getIssues, getProfile } from '@lib/content';
 import { SITE } from '@lib/site';
 import { minutesRead, topicIndex } from '@lib/newsletter';
 import { slugifyTag } from '@utils/format';
@@ -14,13 +13,11 @@ import { slugifyTag } from '@utils/format';
 const { data: profile } = await getProfile();
 const nl = profile.newsletter;
 const articles = await getIssues();
-const notes = (await getNotes()).items.slice(0, 3);
 const minutes = Object.fromEntries(await Promise.all(articles.map(async (p) => [p.id, await minutesRead(p)] as const)));
 const topics = topicIndex(articles);
 const [featured, ...rest] = articles;
 const side = rest.slice(0, 2);
 const list = rest.slice(2, 8);
-const notesInList = list.length === 0;
 // Shelves only for topics with enough articles to scroll through.
 const shelves = topics
   .filter((t) => t.count >= 2)
@@ -91,50 +88,21 @@ const shelves = topics
             )}
           </div>
 
-          <aside class="front-right" data-reveal>
-            <div class="flex items-baseline justify-between gap-3">
-              <h2 class="text-lg font-bold text-fg">{list.length > 0 ? 'Latest' : 'From my reading list'}</h2>
-              <a href={list.length > 0 ? '/newsletter/archive' : '/newsletter/notes'} class="view-all">
-                View all
-              </a>
-            </div>
-            <div class="mt-5 grid gap-5">
-              {list.length > 0
-                ? list.map((a) => <ArticleCard article={a} minutes={minutes[a.id]} variant="row" />)
-                : notes.map((n) => (
-                    <a href={n.url} target="_blank" rel="noopener noreferrer" class="note-row group">
-                      <span class="note-row-title">{n.title}</span>
-                      <span class="note-row-meta">
-                        {n.source}
-                        {n.author && <> · {n.author}</>}
-                      </span>
-                    </a>
-                  ))}
-            </div>
-          </aside>
-        </div>
-      </section>
-    )
-  }
-
-  {
-    notes.length > 0 && !notesInList && (
-      <section class="mx-auto max-w-6xl px-4 pb-4 pt-6 sm:px-6" aria-labelledby="reading-title">
-        <div class="flex flex-wrap items-end justify-between gap-4 border-t border-line pt-12">
-          <div>
-            <p class="eyebrow">Notes</p>
-            <h2 id="reading-title" class="mt-2 text-2xl font-bold tracking-tight text-fg sm:text-3xl">
-              From my reading list
-            </h2>
-          </div>
-          <a href="/newsletter/notes" class="link-arrow text-sm font-semibold">
-            All notes <ArrowRight class="h-4 w-4" aria-hidden="true" />
-          </a>
-        </div>
-        <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {notes.map((n) => (
-            <NoteCard note={n} />
-          ))}
+          {list.length > 0 && (
+            <aside class="front-right" data-reveal>
+              <div class="flex items-baseline justify-between gap-3">
+                <h2 class="text-lg font-bold text-fg">Latest</h2>
+                <a href="/newsletter/archive" class="view-all">
+                  View all
+                </a>
+              </div>
+              <div class="mt-5 grid gap-5">
+                {list.map((a) => (
+                  <ArticleCard article={a} minutes={minutes[a.id]} variant="row" />
+                ))}
+              </div>
+            </aside>
+          )}
         </div>
       </section>
     )
@@ -228,30 +196,6 @@ const shelves = topics
     border: 1px solid var(--border);
     background: var(--surface);
     padding: 1.5rem;
-  }
-  .note-row {
-    display: grid;
-    gap: 0.3rem;
-    padding-bottom: 1.1rem;
-    border-bottom: 1px solid var(--border);
-  }
-  .note-row:last-child {
-    border-bottom: 0;
-  }
-  .note-row-title {
-    font-weight: 600;
-    line-height: 1.35;
-    color: var(--fg);
-  }
-  .note-row:hover .note-row-title {
-    color: var(--accent);
-  }
-  .note-row-meta {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--fg-faint);
   }
   .shelf-track {
     display: grid;

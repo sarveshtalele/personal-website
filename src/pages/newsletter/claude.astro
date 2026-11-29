@@ -1,0 +1,73 @@
+---
+/**
+ * Claude tab: every newsletter article tagged Claude or Anthropic, newest first,
+ * with the latest one featured. Tag an article `Claude` and it appears here.
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import NewsletterMasthead from '@components/newsletter/NewsletterMasthead.astro';
+import NewsletterTabs from '@components/newsletter/NewsletterTabs.astro';
+import ArticleCard from '@components/newsletter/ArticleCard.astro';
+import { getIssues, getProfile } from '@lib/content';
+import { minutesRead } from '@lib/newsletter';
+import { SITE } from '@lib/site';
+
+const { data: profile } = await getProfile();
+const articles = (await getIssues()).filter((a) => a.data.tags.some((t) => /^(claude|anthropic)$/i.test(t)));
+const minutes = Object.fromEntries(await Promise.all(articles.map(async (p) => [p.id, await minutesRead(p)] as const)));
+const [featured, ...rest] = articles;
+const intro =
+  'Everything I write about Claude: certification, Claude Code, agent skills, and building with Anthropic models. I am a 2× Claude Certified Architect.';
+---
+
+<BaseLayout
+  title={`Claude articles · ${profile.newsletter.name}`}
+  description={intro}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `Claude articles by ${profile.name}`,
+    description: intro,
+    url: `${SITE.url}/newsletter/claude/`,
+    about: { '@type': 'Thing', name: 'Claude (AI model by Anthropic)' },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: articles.length,
+      itemListElement: articles.map((a, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: `${SITE.url}/newsletter/${a.id}/`,
+        name: a.data.title,
+      })),
+    },
+  }}
+>
+  <NewsletterMasthead title="Claude" intro={intro} />
+  <NewsletterTabs active="claude" />
+
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    {
+      !featured ? (
+        <p class="py-16 text-center text-fg-muted">The first Claude article is on its way.</p>
+      ) : (
+        <>
+          <ArticleCard article={featured} minutes={minutes[featured.id]} variant="featured" eager />
+          {rest.length > 0 && (
+            <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {rest.map((a, i) => (
+                <div data-reveal class={`reveal-i-${(i % 3) + 1}`}>
+                  <ArticleCard article={a} minutes={minutes[a.id]} />
+                </div>
+              ))}
+            </div>
+          )}
+          <p class="mt-10 text-center text-sm text-fg-faint">
+            {articles.length} article{articles.length === 1 ? '' : 's'} · newest first ·{' '}
+            <a href="/newsletter/archive" class="text-accent hover:underline">
+              all articles
+            </a>
+          </p>
+        </>
+      )
+    }
+  </div>
+</BaseLayout>
