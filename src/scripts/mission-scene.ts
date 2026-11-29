@@ -21,14 +21,11 @@ import {
   Fog,
   DoubleSide,
   Group,
-  IcosahedronGeometry,
-  InstancedMesh,
   LineBasicMaterial,
   LineSegments,
   Mesh,
   MeshBasicMaterial,
   MeshStandardMaterial,
-  Object3D,
   PerspectiveCamera,
   PointLight,
   Points,
@@ -188,53 +185,6 @@ function station(): World {
   g.add(spin, hub, halo('#a48bff', 40, 0.25));
   g.rotation.set(0.5, -0.6, 0);
   return { group: g, z: 0, update: (dt) => (spin.rotation.z += dt * 0.15) };
-}
-
-function asteroids(q: Quality): World {
-  const g = new Group();
-  const geo = new IcosahedronGeometry(1, 1);
-  const p = geo.attributes.position as BufferAttribute;
-  const rand = seeded(5);
-  for (let i = 0; i < p.count; i++)
-    p.setXYZ(
-      i,
-      p.getX(i) * (0.75 + rand() * 0.5),
-      p.getY(i) * (0.75 + rand() * 0.5),
-      p.getZ(i) * (0.75 + rand() * 0.5),
-    );
-  geo.computeVertexNormals();
-  const n = q.low ? 70 : 150;
-  const mesh = new InstancedMesh(
-    geo,
-    new MeshStandardMaterial({ color: '#5d5a74', roughness: 0.95, flatShading: true }),
-    n,
-  );
-  const dummy = new Object3D();
-  const rocks = Array.from({ length: n }, () => {
-    const a = rand() * Math.PI * 2;
-    const r = 16 + rand() * 40;
-    return {
-      pos: new Vector3(Math.cos(a) * r, Math.sin(a) * r * 0.55, (rand() - 0.5) * 120),
-      rot: new Vector3(rand() * 6, rand() * 6, rand() * 6),
-      spin: new Vector3((rand() - 0.5) * 0.6, (rand() - 0.5) * 0.6, 0),
-      s: 0.4 + Math.pow(rand(), 3) * 3.2,
-    };
-  });
-  g.add(mesh);
-  const update = (dt: number) => {
-    rocks.forEach((k, i) => {
-      k.rot.x += k.spin.x * dt;
-      k.rot.y += k.spin.y * dt;
-      dummy.position.copy(k.pos);
-      dummy.rotation.set(k.rot.x, k.rot.y, k.rot.z);
-      dummy.scale.setScalar(k.s);
-      dummy.updateMatrix();
-      mesh.setMatrixAt(i, dummy.matrix);
-    });
-    mesh.instanceMatrix.needsUpdate = true;
-  };
-  update(0);
-  return { group: g, z: 0, update };
 }
 
 function ringedGiant(q: Quality): World {
@@ -463,7 +413,6 @@ function blackHole(): World {
 const BUILDERS: Record<string, (q: Quality) => World> = {
   launch: earth,
   proof: station,
-  process: asteroids,
   impact: ringedGiant,
   projects: shipyard,
   newsletter: nebulaRelay,
@@ -597,7 +546,7 @@ export function startMissionScene(canvas: HTMLCanvasElement, chapterIds: string[
     const side = i % 2 === 0 ? 1 : -1;
     const z = -i * SPACING - 40;
     if (id !== 'launch') {
-      const off = id === 'process' ? 0 : id === 'journey' ? 14 : mobile ? 24 : 34;
+      const off = id === 'journey' ? 14 : mobile ? 24 : 34;
       w.group.position.set(side * off, (i % 3) * 4 - 4, z);
     }
     w.z = id === 'launch' ? -85 : z;

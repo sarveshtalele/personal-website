@@ -33,24 +33,6 @@ const profile = defineCollection({
     newsletter: z
       .object({ name: z.string(), tagline: z.string(), about: z.string() })
       .default({ name: 'Newsletter', tagline: '', about: '' }),
-    approach: z
-      .array(
-        z.object({
-          title: z.string(),
-          text: z.string(),
-          diagram: z
-            .object({
-              flow: z.enum(['up', 'down-up', 'fan']).default('up'),
-              layers: z
-                .array(z.object({ title: z.string(), items: z.array(z.string()), mark: z.string().optional() }))
-                .min(2)
-                .max(4),
-              badge: z.object({ text: z.string(), tone: z.enum(['gold', 'red', 'green']) }).optional(),
-            })
-            .optional(),
-        }),
-      )
-      .default([]),
     quotes: z.array(z.object({ text: z.string(), author: z.string(), source: z.string().optional() })).min(1),
     socials: z.object({
       github: link,
