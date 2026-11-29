@@ -13,7 +13,7 @@ _Image Created by AI_
 
 Developing a library management system from scratch can sound daunting, but breaking it down into a **RESTful API** with Flask makes it fun and manageable. In this blog post, we’ll build a Library Management API step-by-step with a casually techie vibe — explaining concepts like REST, HTTP methods, Flask, SQLAlchemy, JWT (JSON Web Tokens), and password hashing with bcrypt (via Passlib). We’ll also walk through the actual code (from the GitHub repo) 📁, explaining each part in plain English, with examples of how to use the API. By the end, you’ll know how all the pieces fit together to create a secure (🔐) and scalable library management backend.
 
-**Table of Contents:**
+### Table of Contents
 
 - Introduction & Key Concepts
 - Project Overview: Library Management API Features
@@ -95,7 +95,7 @@ if __name__ == "__main__":
     app.run(debug=True)
 ```
 
-**What does this do?**
+### What does this do?
 
 - It imports `create_app` from our `library_api` package (which is the main application package containing all our code).
 - It calls `create_app()` to get a Flask application instance. This follows the **application factory pattern** – a function that sets up and returns a Flask `app` object.
@@ -379,7 +379,7 @@ Here’s an example of how a login request and response would look:
 }
 ```
 
-**Response (200 OK):**
+### Response (200 OK)
 
 ```
 {
@@ -567,7 +567,7 @@ def create_book():
     return jsonify({"msg": f"Book '{title}' created"}), 201
 ```
 
-**Explanation:**
+### Explanation
 
 - Endpoint: `POST /books` (since blueprint prefix is `/books` and route is empty string). Protected by `@jwt_required()`, meaning **a valid JWT must be provided** or Flask-JWT-Extended will automatically block the request with a 401 error.
 - After that, we manually call `is_admin()`. Let’s quickly check `is_admin` in `utils.py`:

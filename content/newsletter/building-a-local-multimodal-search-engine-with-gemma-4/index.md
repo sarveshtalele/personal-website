@@ -34,7 +34,7 @@ You need three things on the machine before running Python:
 3.  [\`ffmpeg\`](https://ffmpeg.org/), every video/audio extraction step shells out to it
 4.  [Ollama](https://ollama.com) ≥ 0.30, the local runtime that serves Gemma 4
 
-**On macOS:**
+### On macOS
 
 ```
 # Tooling
@@ -51,7 +51,7 @@ ollama pull gemma4:e4b
 ollama pull nomic-embed-text
 ```
 
-**On Windows:**
+### On Windows
 
 ```
 1. Install UV

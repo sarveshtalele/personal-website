@@ -36,6 +36,15 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # Reuse the images Astro already optimised on earlier runs, so builds stay fast as
+      # articles (and their images) pile up. The key changes whenever any image changes.
+      - name: Cache optimised images
+        uses: actions/cache@v4
+        with:
+          path: node_modules/.astro/assets
+          key: astro-images-${{ hashFiles('content/**/images/**', 'src/assets/**', 'public/images/**') }}
+          restore-keys: astro-images-
+
       # Generates article covers, syncs GitHub repo data, validates content,
       # builds Astro, injects the CSP, builds the search index, and runs the SEO check.
       - name: Build

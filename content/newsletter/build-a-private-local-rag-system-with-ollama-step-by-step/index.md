@@ -36,23 +36,23 @@ This is especially useful for PDFs: contracts, research papers, manuals, or fina
 
 ## Core Concepts (Beginner-Friendly)
 
-**LLM (Large Language Model)**
+### LLM (Large Language Model)
 
 Generates text. Examples: phi-3 (fast, smaller), llama3 (larger, stronger reasoning).
 
-**Embeddings**
+### Embeddings
 
 Numeric vectors that represent the meaning of text. Used for semantic search.
 
-**Vector Database**
+### Vector Database
 
 Stores embeddings and retrieves the most relevant chunks (e.g., ChromaDB).
 
-**RAG (Retrieval-Augmented Generation)**
+### RAG (Retrieval-Augmented Generation)
 
 Instead of guessing, the model answers using retrieved document context. This reduces hallucinations.
 
-**Why RAG Matters**
+### Why RAG Matters
 
 LLMs alone can hallucinate. RAG grounds answers in your actual documents.
 
@@ -72,7 +72,7 @@ Ollama (Local LLM)
 Answer + Sources
 ```
 
-**Tools**
+### Tools
 
 - UI: Streamlit
 - API: FastAPI
@@ -91,7 +91,7 @@ ollama pull phi3
 ollama pull nomic-embed-text
 ```
 
-**Model choice rationale**
+### Model choice rationale
 
 - phi-3: fast and lightweight (great for laptops).
 - llama3: higher quality, more RAM/CPU.
@@ -110,7 +110,7 @@ source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-**Reproducibility**
+### Reproducibility
 
 - Pin model versions in ollama pull <model>:<tag>
 - Lock Python deps with requirements.txt or pip-tools
@@ -149,7 +149,7 @@ Open the Streamlit UI and start querying your documents.
 5. Similarity search → top-k chunks
 6. LLM answers using retrieved context
 
-**Chunking matters**
+### Chunking matters
 
 - Too large → retrieval misses specifics
 - Too small → loss of context
@@ -164,7 +164,7 @@ Add basic controls to reduce hallucinations:
 - If no relevant context is found → respond: _“I don’t know based on your documents.”_
 - Prompt guardrail: _“Only answer using the provided context.”_
 
-**Failure mode to handle**
+### Failure mode to handle
 
 When retrieval confidence is low, refuse to answer instead of guessing.
 
@@ -189,7 +189,7 @@ This loop is how RAG systems improve in practice.
 - Smaller models → faster, less accurate
 - Larger models → slower, more accurate
 
-**Benchmarks to track**
+### Benchmarks to track
 
 - Index time
 - Query latency
@@ -205,7 +205,7 @@ Local-first reduces cloud exposure, but it is **not absolute security**:
 - Logs can store queries
 - Crash dumps may include prompts
 
-**Recommendations**
+### Recommendations
 
 - Encrypt sensitive files at rest
 - Avoid logging raw queries
@@ -231,15 +231,15 @@ Local-first reduces cloud exposure, but it is **not absolute security**:
 
 ## FAQ (Featured Snippet-Friendly)
 
-**Is local RAG better than cloud RAG?**
+### Is local RAG better than cloud RAG?
 
 For privacy and cost control, yes. For scale and managed infra, cloud may be easier.
 
-**Can this replace ChatGPT?**
+### Can this replace ChatGPT?
 
 For private document Q&A, yes. For general reasoning and broad knowledge, we have to perform Fine-tuining on model to improve accuracy.
 
-**Does this work offline?**
+### Does this work offline?
 
 Yes, after models are downloaded.
 
@@ -258,11 +258,11 @@ Local RAG gives you control over data, cost, and privacy. This stack — Ollama,
 
 If you want to skip boilerplate and start building immediately, the complete working project used in this guide is available on GitHub:
 
-**🔗 GitHub Repository:**
+### 🔗 GitHub Repository
 
 [GitHub - sarveshtalele/personal-finance-using-RAG-level-1](https://github.com/sarveshtalele/personal-finance-using-RAG-level-1)
 
-**What you’ll get:**
+### What you’ll get
 
 - End-to-end Local RAG implementation
 - PDF ingestion pipeline
@@ -270,7 +270,7 @@ If you want to skip boilerplate and start building immediately, the complete wor
 - FastAPI backend + Streamlit UI
 - Ollama integration (LLM + embeddings)
 
-**Recommended next steps**
+### Recommended next steps
 
 - Star the repo if it helps you
 - Fork it to customize your own private RAG system

@@ -25,7 +25,7 @@ A skill is a markdown file with a name, a description, and a set of instructions
 
 The reason this matters more than it sounds is something psychologists call the expertise transfer problem. As Herbert Simon’s research on expert cognition showed, deep knowledge does not transfer automatically from person to person. It has to be structured, contextualised, and made retrievable on demand. A skill does exactly that. It encodes expertise into a reusable format so the AI can apply it consistently, every time, without you re-explaining the context from scratch.
 
-**Download _examprep-guide_ skill from below link (only for reference):**
+### Download _examprep-guide_ skill from below link (only for reference)
 
 [GitHub - sarveshtalele/claude-architect-exam-guide: The CCA-F prep guide built for non-technical learners and engineers alike. Curated resources, Claude skills, and a learning path that goes beyond the exam.](https://github.com/sarveshtalele/claude-architect-exam-guide)
 

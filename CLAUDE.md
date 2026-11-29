@@ -61,6 +61,7 @@ pnpm check:content     # validate newsletter images and dates, pinned repo names
 pnpm check && pnpm lint
 pnpm new:article "Title" --tags "MCP, Agents" # newsletter article scaffold
 pnpm import:medium     # import Medium posts (RSS via playwright-core) → content/newsletter/<slug>/ (images as WebP)
+pnpm optimize:images   # newsletter images → WebP ≤1200 px q78 (check:content fails on any image > 1 MB)
 pnpm covers            # regenerate newsletter covers (public/covers/, git-ignored)
 pnpm check:seo         # after a build: SEO gate (also runs at the end of pnpm build)
 pnpm github:sync       # refresh src/data/github.json (GITHUB_TOKEN optional)
@@ -131,3 +132,7 @@ must stay green (it also fails on internal links that would hit a redirect; `scr
 
 Merging a pull request into `main` → `.github/workflows/deploy.yml` builds and deploys. It also runs daily (03:17 UTC) so GitHub stars and
 forks stay current. PRs run `ci.yml` (content validation, lint, type-check, build, audit) and CodeQL.
+Both workflows cache Astro's optimised images (`node_modules/.astro/assets`) so build time stays flat as articles grow.
+Image storage: newsletter images stay in git, optimised (`scripts/lib/tidy-markdown.mjs` → `IMAGE`); revisit an
+external store (e.g. Cloudflare R2) only if the repository passes ~500 MB. Git LFS is ruled out (daily deploys would
+exhaust its bandwidth).
