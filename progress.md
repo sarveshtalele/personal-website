@@ -177,3 +177,5 @@ Format: `[YYYY-MM-DD HH:MM UTC] TYPE — note` where TYPE is PLAN, DECISION, ACT
 [2026-11-29 14:25 UTC] DONE — Removed the Guinness featured card description ("I was one of…") and the fact chips at the owner's request (detail/facts removed from the profile entry).
 
 [2026-11-29 14:30 UTC] DONE — About page: featured Guinness credential card added at the top of Credentials (CredentialCards featuredOnly).
+
+[2026-11-29 15:06 UTC] DONE — Removed the Guinness entry from About → Achievements (now the featured Credentials card); Guinness links point to /about#credentials (new anchor on the Credentials heading).

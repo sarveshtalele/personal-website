@@ -61,7 +61,7 @@ credentials:
     badge: /images/achievements/guinness-seal.webp
     image: /images/achievements/guinness-world-record-certificate.webp
     imageAlt: Guinness World Records certificate of participation for Sarvesh K Talele, record of 112,314 users taking an online programming lesson in 24 hours, 24–25 April 2021
-    href: /about#achievements
+    href: /about#credentials
   - label: 8 awards at TCS
     note: Tata Consultancy Services
     href: /experience
@@ -87,14 +87,13 @@ about:
     - text: 8× Award Recipient (Tata Consultancy Services)
       href: /experience
     - text: Guinness World Record Participant (2021)
-      href: /about#achievements
+      href: /about#credentials
 
 achievements:
   - text: 8× awards from Tata Consultancy Services, including an On the Spot Award
   - text: Graph-RAG research ranked in the top 15 internal papers across a 10,000+ engineer division
   - text: Co-authored a zero-shot accident detection pipeline (ACCIDENT @ CVPR 2026), indexed in NASA ADS
     href: https://arxiv.org/abs/2604.09685
-  - text: Guinness World Record participant, most users to take an online programming lesson in 24 hours (2021)
   - text: International Astronomical Search Collaboration, asteroid hunting participant
 
 education:
