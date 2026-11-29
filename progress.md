@@ -175,3 +175,5 @@ Format: `[YYYY-MM-DD HH:MM UTC] TYPE — note` where TYPE is PLAN, DECISION, ACT
 [2026-11-29 12:06 UTC] DONE — Homepage credentials: Guinness World Record shown as a large featured card (certificate image + lightbox, record detail, fact chips) via new `featured`/`detail`/`facts` fields on credentials. Checked 1440/375, lightbox opens, no overflow; build + SEO gate green.
 
 [2026-11-29 14:25 UTC] DONE — Removed the Guinness featured card description ("I was one of…") and the fact chips at the owner's request (detail/facts removed from the profile entry).
+
+[2026-11-29 14:30 UTC] DONE — About page: featured Guinness credential card added at the top of Credentials (CredentialCards featuredOnly).

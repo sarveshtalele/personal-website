@@ -4,6 +4,7 @@ import PageLayout from '@layouts/PageLayout.astro';
 import Button from '@components/Button.astro';
 import StackMachine from '@components/StackMachine.astro';
 import CredentialWall from '@components/CredentialWall.astro';
+import CredentialCards from '@components/CredentialCards.astro';
 import VerifiedBadges from '@components/VerifiedBadges.astro';
 import { GraduationCap, Trophy, ArrowRight, Sparkles, BadgeCheck } from '@lucide/astro';
 import { getProfile } from '@lib/content';
@@ -102,6 +103,9 @@ const p = profile.data;
   <StackMachine />
 
   <h2 class="mb-6 mt-20 font-display text-4xl font-semibold text-fg" data-reveal>Credentials</h2>
+  <div class="mb-4">
+    <CredentialCards featuredOnly />
+  </div>
   <CredentialWall />
 
   <div class="mt-20 grid gap-6 lg:grid-cols-2">
