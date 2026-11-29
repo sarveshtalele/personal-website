@@ -60,6 +60,7 @@ pnpm build             # full production build: data → validate → astro → 
 pnpm check:content     # validate newsletter images and dates, pinned repo names
 pnpm check && pnpm lint
 pnpm new:article "Title" --tags "MCP, Agents" # newsletter article scaffold
+pnpm import:medium     # import Medium posts (RSS via playwright-core) → content/newsletter/<slug>/ (images as WebP)
 pnpm covers            # regenerate newsletter covers (public/covers/, git-ignored)
 pnpm check:seo         # after a build: SEO gate (also runs at the end of pnpm build)
 pnpm github:sync       # refresh src/data/github.json (GITHUB_TOKEN optional)
@@ -74,7 +75,7 @@ Node 24 (see `.nvmrc`; minimum 22.23.4), pnpm 11.
 | Name, headline, hero label, quote, socials, skills, education, achievements, About story | `content/profile/sarvesh.md`                                                        |
 | Dashboard impact tiles and highlights                                                    | `content/dashboard/metrics.md`                                                      |
 | Pinned / hidden repos, category filters, repo description overrides                      | `content/project-settings/projects.md`                                              |
-| Newsletter articles                                                                      | `content/newsletter/<slug>/index.md` + `images/` (owner guide: `HOW-TO-PUBLISH.md`) |
+| Newsletter articles (tag `Claude` → also on `/newsletter/claude`)                        | `content/newsletter/<slug>/index.md` + `images/` (owner guide: `HOW-TO-PUBLISH.md`) |
 | Newsletter products (Topmate)                                                            | `content/products/products.md`                                                      |
 | About page intro, highlights, recognition                                                | `content/profile/sarvesh.md` → `about:`                                             |
 | Notes (reading list on `/newsletter/notes`)                                              | `content/notes/notes.md`                                                            |
@@ -86,7 +87,7 @@ Node 24 (see `.nvmrc`; minimum 22.23.4), pnpm 11.
 | Nav links, analytics ID, Giscus                                                          | `src/lib/site.ts`                                                                   |
 
 Owner-facing guides: `README.md` (the full step-by-step guide), `HOW-TO-PUBLISH.md`, `content/README.md`,
-`docs/UPDATING.md`. Claude Prep (mock exam, question bank, PDFs) was removed; `/claude/*` redirects to `/newsletter`.
+`docs/UPDATING.md`. Claude Prep (mock exam, question bank, PDFs) was removed; `/claude/*` redirects to `/newsletter/claude` (the Claude articles tab). The newsletter home shows articles only (no reading-list notes).
 Article pages show no cover; cards use the article's `cover:` or the generated `/covers/<slug>-card.webp`. Keep it in sync when content files or fields change.
 
 ## Architecture
@@ -98,7 +99,7 @@ GitHub API ──► scripts/fetch-github.mjs ──► src/data/github.json (co
 astro build ──► scripts/canonical-links.mjs (folder URLs) ──► scripts/csp.mjs (CSP meta) ──► pagefind (search index) ──► scripts/check-seo.mjs ──► dist/ ──► GitHub Pages ──► IndexNow
 ```
 
-Pages: `/`, `/dashboard`, `/projects`, `/newsletter`, `/newsletter/archive`, `/newsletter/notes`, `/newsletter/products`,
+Pages: `/`, `/dashboard`, `/projects`, `/newsletter`, `/newsletter/archive`, `/newsletter/claude`, `/newsletter/notes`, `/newsletter/products`,
 `/newsletter/about`,
 `/newsletter/[slug]`, `/newsletter/topics/[topic]`, `/about`, `/experience`, `/certifications`, `/publications`,
 `/contact`, `/search`, `/privacy`, `/404`.

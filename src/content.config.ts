@@ -169,6 +169,8 @@ const newsletter = defineCollection({
         /** Where this was also posted, e.g. the LinkedIn post or Medium article. */
         linkedin: link.optional(),
         canonical: link.optional(),
+        /** The original Medium article, when the post was imported from Medium. */
+        medium: link.optional(),
         draft: z.boolean().default(false),
       })
       .refine((d) => d.pubDate || d.date, { message: 'add `pubDate:` (or `date:`) to the frontmatter' })

@@ -1,12 +1,13 @@
 ---
-/** Home · Archive · Products · About tabs, shared by every newsletter page. */
+/** Home · Archive · Claude · Notes · Products · About tabs, shared by every newsletter page. */
 interface Props {
-  active: 'home' | 'archive' | 'notes' | 'products' | 'about';
+  active: 'home' | 'archive' | 'claude' | 'notes' | 'products' | 'about';
 }
 const { active } = Astro.props;
 const tabs = [
   { id: 'home', label: 'Home', href: '/newsletter' },
   { id: 'archive', label: 'Archive', href: '/newsletter/archive' },
+  { id: 'claude', label: 'Claude', href: '/newsletter/claude' },
   { id: 'notes', label: 'Notes', href: '/newsletter/notes' },
   { id: 'products', label: 'Products', href: '/newsletter/products' },
   { id: 'about', label: 'About', href: '/newsletter/about' },
@@ -49,6 +50,17 @@ const tabs = [
     color: var(--fg-faint);
     white-space: nowrap;
     transition: color 200ms ease;
+  }
+  @media (max-width: 639px) {
+    .nl-tabs ul {
+      justify-content: space-between;
+      gap: 0;
+      padding-inline: 0.5rem;
+    }
+    .nl-tab {
+      padding: 0.9rem 0.42rem;
+      font-size: 0.8rem;
+    }
   }
   .nl-tab:hover {
     color: var(--fg);

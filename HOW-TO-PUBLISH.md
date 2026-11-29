@@ -9,6 +9,8 @@ The full, step-by-step guide is in the [README](README.md#1-publish-a-new-newsle
 
 A 1920 × 1080 cover is generated for you (download it from `sarveshtalele.org/covers/<article-name>.png` for
 LinkedIn). Images go in the article's `images/` folder. Reading-list notes go in `content/notes/notes.md`.
+Already on Medium? `pnpm import:medium` brings your latest Medium posts in
+([README](README.md#import-your-medium-articles-automatically)).
 
 Nothing goes live until you merge. To make that a hard rule, follow
 [One-time setup: protect `main`](README.md#8-one-time-setup-protect-main).

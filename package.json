@@ -20,6 +20,8 @@
     "github:sync": "node scripts/fetch-github.mjs",
     "format": "prettier --write .",
     "lint": "eslint .",
+    "optimize:images": "node scripts/optimize-images.mjs",
+    "import:medium": "node scripts/import-medium.mjs",
     "new:article": "node scripts/new-article.mjs"
   },
   "dependencies": {
@@ -44,8 +46,10 @@
     "@types/three": "^0.187.0",
     "eslint": "^10.13.0",
     "eslint-plugin-astro": "^2.1.1",
+    "playwright-core": "^1.65.1",
     "prettier": "^3.9.10",
     "prettier-plugin-astro": "^0.14.1",
+    "turndown": "^7.2.5",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.72.0",
     "yaml": "^2.9.1"

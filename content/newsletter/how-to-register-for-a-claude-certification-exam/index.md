@@ -1,7 +1,7 @@
 ---
 title: "How to Register for a Claude Certification Exam: A Beginner's Guide for Partners"
-seoTitle: "Claude Certification: How to Register (2026 Guide)"
-description: "A beginner-friendly, step-by-step guide for Anthropic partners: eligibility, registration, scheduling, fees, prep courses, and exam-day rules."
+seoTitle: 'Claude Certification: How to Register (2026 Guide)'
+description: 'A beginner-friendly, step-by-step guide for Anthropic partners: eligibility, registration, scheduling, fees, prep courses, and exam-day rules.'
 pubDate: 2026-11-27
 tags: [Claude, Certification, Anthropic, Career]
 ---
@@ -18,7 +18,7 @@ By the end of this guide, you will know which exam suits you, how to register, h
 
 **Claude** is an AI assistant made by a company called **Anthropic**. You type a request in everyday language, and Claude responds. It can read documents, draft and edit text, help you reason through problems, write code, and work with other tools you connect to it.
 
-A **Claude certification** is a proctored exam that shows you can do real work with Claude. *Proctored* means that someone supervises you while you take it. If you pass, you receive a digital badge that you can share on LinkedIn.
+A **Claude certification** is a proctored exam that shows you can do real work with Claude. _Proctored_ means that someone supervises you while you take it. If you pass, you receive a digital badge that you can share on LinkedIn.
 
 ### A quick glossary
 
@@ -59,9 +59,9 @@ There are five certifications across three roles. Prices below are list prices i
 
 The Professional exams do not require the Foundations certification, although it is recommended.
 
-![Three role cards on the certifications page: Associate, Developer, and Architect, each outlined in red](./images/03-choose-your-role.png)
+![Three role cards on the certifications page: Associate, Developer, and Architect, each outlined in red](./images/03-choose-your-role.webp)
 
-*(1) Associate, (2) Developer, and (3) Architect.*
+_(1) Associate, (2) Developer, and (3) Architect._
 
 ### Partner discounts
 
@@ -81,25 +81,25 @@ Since **November 12, 2026**, you register through Partner Academy, move to Pears
 
 Sign in to [Anthropic Partner Academy](https://anthropic-partners.skilljar.com/) with your company email. Then open the [certifications page](https://anthropic-partners.skilljar.com/page/partner-certifications).
 
-![Certifications home page with the exam update banner, the Browse certifications button, and the Go to my Pearson account button highlighted](./images/01-certifications-home.png)
+![Certifications home page with the exam update banner, the Browse certifications button, and the Go to my Pearson account button highlighted](./images/01-certifications-home.webp)
 
-*(1) Read the exam update notice. (2) New candidates select **Browse certifications**. (3) If you have already registered, use **Go to my Pearson account**.*
+_(1) Read the exam update notice. (2) New candidates select **Browse certifications**. (3) If you have already registered, use **Go to my Pearson account**._
 
 ### Step 2: Use the menu as your map
 
 Select **Certifications and badges** at the top of any page.
 
-![Open Certifications and badges menu showing the five exams, prep course links, and help links](./images/02-certifications-menu.png)
+![Open Certifications and badges menu showing the five exams, prep course links, and help links](./images/02-certifications-menu.webp)
 
-*(1) Open the menu. (2) Choose your exam. (3) Open its prep course. (4) Read the help pages before you register.*
+_(1) Open the menu. (2) Choose your exam. (3) Open its prep course. (4) Read the help pages before you register._
 
 ### Step 3: Where to click Register
 
 Scroll to **All certifications**. Check the price, download the correct exam guide, and then select **Register** beside your exam.
 
-![All certifications table with the Price, Exam guide, and Register columns highlighted](./images/04-all-certifications.png)
+![All certifications table with the Price, Exam guide, and Register columns highlighted](./images/04-all-certifications.webp)
 
-*(1) Price. (2) Exam guides, arranged by test date. (3) The **Register** buttons.*
+_(1) Price. (2) Exam guides, arranged by test date. (3) The **Register** buttons._
 
 You register once for either language. You choose English or Japanese when you schedule.
 
@@ -107,9 +107,9 @@ You register once for either language. You choose English or Japanese when you s
 
 The [Certification FAQ](https://anthropic-partners.skilljar.com/page/faq-certifications) has a short PDF guide to the new sign-in and checkout process. Keep it open while you register.
 
-![Certification FAQ page with the Pearson single sign-on notice and PDF guide button highlighted](./images/05-faq-sso-notice.png)
+![Certification FAQ page with the Pearson single sign-on notice and PDF guide button highlighted](./images/05-faq-sso-notice.webp)
 
-*(1) The single sign-on notice and its **View the guide (PDF)** button.*
+_(1) The single sign-on notice and its **View the guide (PDF)** button._
 
 ### Step 5: Check your name very carefully
 
@@ -119,9 +119,9 @@ After you select **Register**, you are asked to confirm your first and last name
 
 Enter your name in Latin letters, including any accents. Add a middle name only if your ID shows one. If you have a single legal name, put a period (.) in the last-name field. Browser autofill can add unwanted text, so review every field.
 
-![The official registration steps in the FAQ, with the Register step, the name check, and the checkout step highlighted](./images/06-register-steps.png)
+![The official registration steps in the FAQ, with the Register step, the name check, and the checkout step highlighted](./images/06-register-steps.webp)
 
-*(1) Do not register twice. (2) Check your name. (3) Your discount is applied at checkout.*
+_(1) Do not register twice. (2) Check your name. (3) Your discount is applied at checkout._
 
 ### Step 6: Schedule and pay at Pearson VUE
 
@@ -146,9 +146,9 @@ Do **not** register again. Open your exam in Partner Academy and select **Go to 
 
 Each certification has its own preparation material on the [exam prep courses page](https://anthropic-partners.skilljar.com/page/claude-certification-exam-prep-courses).
 
-![Exam prep courses page with the Associate Foundations prep course highlighted](./images/07-exam-prep-courses.png)
+![Exam prep courses page with the Associate Foundations prep course highlighted](./images/07-exam-prep-courses.webp)
 
-*(1) Open the prep course that matches your exam.*
+_(1) Open the prep course that matches your exam._
 
 ### Associate – Foundations: 8 modules, about 6.5 hours
 
@@ -201,7 +201,7 @@ The material follows the exam's eight topic areas: agent architecture, productio
 4. Stakeholder Engagement, Lifecycle & GTM (178 min)
 5. Team Enablement & Operational Productivity (45 min)
 
-*GTM means "go-to-market."*
+_GTM means "go-to-market."_
 
 ## What each exam covers
 

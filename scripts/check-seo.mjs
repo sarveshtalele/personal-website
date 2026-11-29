@@ -87,7 +87,7 @@ for (const file of htmlFiles(dist)) {
 
   // Newsletter articles: must be listed for AI assistants and have a cover.
   const m = path.match(/^\/newsletter\/([^/]+)\/$/);
-  if (m && !['archive', 'notes', 'products', 'about', 'topics'].includes(m[1])) {
+  if (m && !['archive', 'claude', 'notes', 'products', 'about', 'topics'].includes(m[1])) {
     const url = `https://sarveshtalele.org/newsletter/${m[1]}`;
     if (!/"@type":"BlogPosting"/.test(html)) errors.push(`${where}: no BlogPosting structured data`);
     if (!llms.includes(url)) errors.push(`${where}: not listed in llms.txt`);
