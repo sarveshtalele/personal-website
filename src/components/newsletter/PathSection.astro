@@ -64,184 +64,6 @@ const flowers = Array.from({ length: 70 }, () => ({
 
 <section class="nl-path" aria-labelledby="nl-path-title">
   <div class="nl-path-frame">
-    <svg class="nl-path-scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="ps-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" style="stop-color:var(--ps-sky1)"></stop>
-          <stop offset="0.55" style="stop-color:var(--ps-sky2)"></stop>
-          <stop offset="0.85" style="stop-color:var(--ps-sky3)"></stop>
-        </linearGradient>
-        <radialGradient id="ps-planet" cx="0.38" cy="0.35" r="0.7">
-          <stop offset="0" style="stop-color:var(--ps-planet1)"></stop>
-          <stop offset="1" style="stop-color:var(--ps-planet2)"></stop>
-        </radialGradient>
-        <linearGradient id="ps-cloud" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="620">
-          <stop offset="0" style="stop-color:var(--ps-cloud1)"></stop>
-          <stop offset="1" style="stop-color:var(--ps-cloud2)"></stop>
-        </linearGradient>
-        <linearGradient id="ps-far" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" style="stop-color:var(--ps-far1)"></stop>
-          <stop offset="1" style="stop-color:var(--ps-far2)"></stop>
-        </linearGradient>
-        <linearGradient id="ps-water" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" style="stop-color:var(--ps-water1)"></stop>
-          <stop offset="1" style="stop-color:var(--ps-water2)"></stop>
-        </linearGradient>
-        <linearGradient id="ps-near" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" style="stop-color:var(--ps-near1)"></stop>
-          <stop offset="1" style="stop-color:var(--ps-near2)"></stop>
-        </linearGradient>
-        <filter id="ps-fluff" x="-20%" y="-20%" width="140%" height="140%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="9"></feTurbulence>
-          <feDisplacementMap in="SourceGraphic" scale="30"></feDisplacementMap>
-          <feGaussianBlur stdDeviation="1"></feGaussianBlur>
-        </filter>
-        <filter id="ps-paint">
-          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"></feTurbulence>
-          <feDisplacementMap in="SourceGraphic" scale="3"></feDisplacementMap>
-        </filter>
-        <filter id="ps-grain">
-          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"></feTurbulence>
-          <feColorMatrix type="saturate" values="0"></feColorMatrix>
-        </filter>
-      </defs>
-
-      <rect width="1600" height="900" fill="url(#ps-sky)"></rect>
-      <g class="ps-stars" fill="#fff">
-        <circle cx="200" cy="90" r="1.4"></circle><circle cx="420" cy="150" r="1"></circle><circle
-          cx="640"
-          cy="70"
-          r="1.6"></circle>
-        <circle cx="900" cy="120" r="1.1"></circle><circle cx="1120" cy="60" r="1.5"></circle><circle
-          cx="1500"
-          cy="250"
-          r="1.2"></circle>
-        <circle cx="760" cy="210" r="0.9"></circle><circle cx="80" cy="220" r="1.1"></circle><circle
-          cx="1300"
-          cy="180"
-          r="0.9"></circle>
-      </g>
-
-      <!-- Ringed planet where the sun would be -->
-      <g class="ps-planet" transform="translate(1380 150)">
-        <circle r="78" style="fill:var(--ps-halo)" opacity="0.35"></circle>
-        <circle r="54" fill="url(#ps-planet)"></circle>
-        <path d="M-50 -8 Q 0 -22 50 -6" style="stroke:var(--ps-planet2)" stroke-width="5" fill="none" opacity="0.25"
-        ></path>
-        <ellipse
-          rx="98"
-          ry="20"
-          transform="rotate(-16)"
-          fill="none"
-          style="stroke:var(--ps-ring)"
-          stroke-width="5"
-          opacity="0.9"></ellipse>
-      </g>
-
-      <g class="ps-cloud ps-c1" filter="url(#ps-fluff)">
-        <circle cx="0" cy="210" r="90" fill="url(#ps-cloud)"></circle><circle
-          cx="110"
-          cy="250"
-          r="70"
-          fill="url(#ps-cloud)"></circle>
-        <circle cx="40" cy="300" r="80" fill="url(#ps-cloud)"></circle>
-      </g>
-      <g class="ps-cloud ps-c2" filter="url(#ps-fluff)">
-        <circle cx="900" cy="200" r="70" fill="url(#ps-cloud)"></circle><circle
-          cx="990"
-          cy="230"
-          r="58"
-          fill="url(#ps-cloud)"></circle>
-        <circle cx="840" cy="245" r="50" fill="url(#ps-cloud)"></circle><circle
-          cx="1060"
-          cy="260"
-          r="40"
-          fill="url(#ps-cloud)"></circle>
-      </g>
-      <g class="ps-cloud ps-c3" filter="url(#ps-fluff)">
-        <circle cx="1540" cy="430" r="100" fill="url(#ps-cloud)"></circle><circle
-          cx="1420"
-          cy="470"
-          r="70"
-          fill="url(#ps-cloud)"></circle>
-        <circle cx="1330" cy="500" r="48" fill="url(#ps-cloud)"></circle>
-      </g>
-      <g class="ps-cloud ps-c4" filter="url(#ps-fluff)" opacity="0.85">
-        <circle cx="250" cy="560" r="60" fill="url(#ps-cloud)"></circle><circle
-          cx="340"
-          cy="580"
-          r="48"
-          fill="url(#ps-cloud)"></circle>
-        <circle cx="160" cy="585" r="44" fill="url(#ps-cloud)"></circle>
-      </g>
-
-      <!-- Distant mountains, a lake, and an observatory on the far shore -->
-      <g filter="url(#ps-paint)">
-        <path
-          d="M600 640 L760 540 L860 600 L980 500 L1120 590 L1260 520 L1420 610 L1600 560 V700 H600Z"
-          fill="url(#ps-far)"></path>
-        <path d="M640 660 C 900 640 1200 650 1600 640 V730 H640Z" fill="url(#ps-water)"></path>
-        <path d="M980 650 C 1080 630 1200 628 1320 650 L1330 700 L980 700Z" style="fill:var(--ps-shore)"></path>
-      </g>
-      <g transform="translate(1170 628)">
-        <rect x="-30" y="-6" width="60" height="16" rx="2" style="fill:var(--ps-build)"></rect>
-        <path d="M-24 -6 A 24 24 0 0 1 24 -6Z" style="fill:var(--ps-dome)"></path>
-        <rect x="-3" y="-30" width="6" height="16" style="fill:var(--ps-build)" transform="rotate(30)"></rect>
-        <rect x="40" y="0" width="34" height="10" rx="2" style="fill:var(--ps-build)"></rect>
-        <path d="M43 0 A 14 14 0 0 1 71 0Z" style="fill:var(--ps-dome)"></path>
-        <circle cx="0" cy="4" r="2.2" style="fill:var(--ps-window)"></circle><circle
-          cx="57"
-          cy="5"
-          r="1.8"
-          style="fill:var(--ps-window)"></circle>
-      </g>
-
-      <!-- Cypress trees -->
-      <g style="fill:var(--ps-tree)">
-        <ellipse cx="70" cy="640" rx="30" ry="140"></ellipse><ellipse cx="140" cy="690" rx="22" ry="100"></ellipse>
-        <ellipse cx="1520" cy="660" rx="30" ry="150"></ellipse><ellipse cx="1450" cy="720" rx="20" ry="90"></ellipse>
-      </g>
-
-      <!-- Foreground hill -->
-      <path
-        d="M0 760 C 220 700 420 690 620 730 C 820 770 1000 800 1200 790 C 1380 782 1500 770 1600 760 V900 H0Z"
-        fill="url(#ps-near)"></path>
-      <ellipse cx="380" cy="830" rx="70" ry="34" style="fill:var(--ps-rock)"></ellipse>
-      <ellipse cx="410" cy="818" rx="40" ry="18" style="fill:var(--ps-rock-hi)" opacity="0.5"></ellipse>
-      <ellipse cx="1100" cy="850" rx="54" ry="24" style="fill:var(--ps-rock)"></ellipse>
-      {
-        flowers.map((f) => (
-          <circle cx={f.x.toFixed(1)} cy={f.y.toFixed(1)} r={f.r.toFixed(1)} fill={f.c} opacity="0.85" />
-        ))
-      }
-
-      <!-- The explorer: a small astronaut with a backpack -->
-      <g class="ps-explorer" transform="translate(520 690)">
-        <ellipse cx="0" cy="66" rx="34" ry="7" fill="#000" opacity="0.18"></ellipse>
-        <rect x="-30" y="-6" width="22" height="40" rx="9" style="fill:var(--ps-pack)"></rect>
-        <rect x="-20" y="0" width="40" height="46" rx="16" style="fill:var(--ps-suit)"></rect>
-        <rect x="-15" y="40" width="12" height="24" rx="5" style="fill:var(--ps-suit-shade)"></rect>
-        <rect x="3" y="40" width="12" height="24" rx="5" style="fill:var(--ps-suit-shade)"></rect>
-        <rect x="-17" y="60" width="16" height="8" rx="4" style="fill:var(--ps-boot)"></rect>
-        <rect x="1" y="60" width="16" height="8" rx="4" style="fill:var(--ps-boot)"></rect>
-        <rect x="-6" y="12" width="12" height="8" rx="2" style="fill:var(--ps-badge)"></rect>
-        <circle cx="0" cy="-22" r="25" style="fill:var(--ps-helmet)"></circle>
-        <path d="M-15 -26 Q 0 -40 17 -26 Q 18 -10 0 -8 Q -17 -10 -15 -26Z" style="fill:var(--ps-visor)"></path>
-        <path
-          d="M-8 -28 Q -2 -34 6 -32"
-          stroke="#fff"
-          stroke-width="2.5"
-          stroke-linecap="round"
-          fill="none"
-          opacity="0.8"></path>
-        <rect x="18" y="8" width="10" height="26" rx="5" style="fill:var(--ps-suit)" transform="rotate(-24 23 8)"
-        ></rect>
-      </g>
-
-      <rect width="1600" height="900" filter="url(#ps-grain)" opacity="0.06"></rect>
-    </svg>
-    <div class="nl-path-fade" aria-hidden="true"></div>
-
     <div class="nl-path-inner">
       <div class="nl-path-copy">
         <a href="/newsletter/about" class="nl-byline">
@@ -275,37 +97,232 @@ const flowers = Array.from({ length: 70 }, () => ({
         <p class="nl-path-eyebrow mt-8">Your path · from curious to certified</p>
       </div>
 
-      <svg class="nl-trail" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <path class="trail-dots" d="M33 79 C 38 80 42 77 47 75 S 52 58 56 53 S 64 40 69 35 S 78 22 82 17" pathLength="1"
-        ></path>
-        <path class="trail-glow" d="M33 79 C 38 80 42 77 47 75 S 52 58 56 53 S 64 40 69 35 S 78 22 82 17" pathLength="1"
-        ></path>
-      </svg>
+      <div class="nl-stage">
+        <svg class="nl-path-scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="ps-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" style="stop-color:var(--ps-sky1)"></stop>
+              <stop offset="0.55" style="stop-color:var(--ps-sky2)"></stop>
+              <stop offset="0.85" style="stop-color:var(--ps-sky3)"></stop>
+            </linearGradient>
+            <radialGradient id="ps-planet" cx="0.38" cy="0.35" r="0.7">
+              <stop offset="0" style="stop-color:var(--ps-planet1)"></stop>
+              <stop offset="1" style="stop-color:var(--ps-planet2)"></stop>
+            </radialGradient>
+            <linearGradient id="ps-cloud" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="620">
+              <stop offset="0" style="stop-color:var(--ps-cloud1)"></stop>
+              <stop offset="1" style="stop-color:var(--ps-cloud2)"></stop>
+            </linearGradient>
+            <linearGradient id="ps-far" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" style="stop-color:var(--ps-far1)"></stop>
+              <stop offset="1" style="stop-color:var(--ps-far2)"></stop>
+            </linearGradient>
+            <linearGradient id="ps-water" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" style="stop-color:var(--ps-water1)"></stop>
+              <stop offset="1" style="stop-color:var(--ps-water2)"></stop>
+            </linearGradient>
+            <linearGradient id="ps-near" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" style="stop-color:var(--ps-near1)"></stop>
+              <stop offset="1" style="stop-color:var(--ps-near2)"></stop>
+            </linearGradient>
+            <filter id="ps-fluff" x="-20%" y="-20%" width="140%" height="140%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="9"></feTurbulence>
+              <feDisplacementMap in="SourceGraphic" scale="30"></feDisplacementMap>
+              <feGaussianBlur stdDeviation="1"></feGaussianBlur>
+            </filter>
+            <filter id="ps-paint">
+              <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"></feTurbulence>
+              <feDisplacementMap in="SourceGraphic" scale="3"></feDisplacementMap>
+            </filter>
+            <filter id="ps-grain">
+              <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"></feTurbulence>
+              <feColorMatrix type="saturate" values="0"></feColorMatrix>
+            </filter>
+          </defs>
 
-      <ol class="nl-steps">
-        {
-          steps.map((s, i) => (
-            <li class={`nl-step nl-step-${i + 1}`}>
-              <a
-                href={s.href}
-                {...(s.ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                class="nl-step-card"
-                data-tilt
-              >
-                <span class="nl-step-plate" aria-hidden="true" />
-                <span class="nl-step-icon">
-                  <s.Icon class="h-4 w-4" aria-hidden="true" />
-                </span>
-                <span class="nl-step-body min-w-0">
-                  <span class="nl-step-n">Step {s.n}</span>
-                  <span class="nl-step-title">{s.title}</span>
-                  <span class="nl-step-note">{s.note}</span>
-                </span>
-              </a>
-            </li>
-          ))
-        }
-      </ol>
+          <rect width="1600" height="900" fill="url(#ps-sky)"></rect>
+          <g class="ps-stars" fill="#fff">
+            <circle cx="200" cy="90" r="1.4"></circle><circle cx="420" cy="150" r="1"></circle><circle
+              cx="640"
+              cy="70"
+              r="1.6"></circle>
+            <circle cx="900" cy="120" r="1.1"></circle><circle cx="1120" cy="60" r="1.5"></circle><circle
+              cx="1500"
+              cy="250"
+              r="1.2"></circle>
+            <circle cx="760" cy="210" r="0.9"></circle><circle cx="80" cy="220" r="1.1"></circle><circle
+              cx="1300"
+              cy="180"
+              r="0.9"></circle>
+          </g>
+
+          <!-- Ringed planet where the sun would be -->
+          <g class="ps-planet" transform="translate(1380 150)">
+            <circle r="78" style="fill:var(--ps-halo)" opacity="0.35"></circle>
+            <circle r="54" fill="url(#ps-planet)"></circle>
+            <path d="M-50 -8 Q 0 -22 50 -6" style="stroke:var(--ps-planet2)" stroke-width="5" fill="none" opacity="0.25"
+            ></path>
+            <ellipse
+              rx="98"
+              ry="20"
+              transform="rotate(-16)"
+              fill="none"
+              style="stroke:var(--ps-ring)"
+              stroke-width="5"
+              opacity="0.9"></ellipse>
+          </g>
+
+          <g class="ps-cloud ps-c1" filter="url(#ps-fluff)">
+            <circle cx="0" cy="210" r="90" fill="url(#ps-cloud)"></circle><circle
+              cx="110"
+              cy="250"
+              r="70"
+              fill="url(#ps-cloud)"></circle>
+            <circle cx="40" cy="300" r="80" fill="url(#ps-cloud)"></circle>
+          </g>
+          <g class="ps-cloud ps-c2" filter="url(#ps-fluff)">
+            <circle cx="900" cy="200" r="70" fill="url(#ps-cloud)"></circle><circle
+              cx="990"
+              cy="230"
+              r="58"
+              fill="url(#ps-cloud)"></circle>
+            <circle cx="840" cy="245" r="50" fill="url(#ps-cloud)"></circle><circle
+              cx="1060"
+              cy="260"
+              r="40"
+              fill="url(#ps-cloud)"></circle>
+          </g>
+          <g class="ps-cloud ps-c3" filter="url(#ps-fluff)">
+            <circle cx="1540" cy="430" r="100" fill="url(#ps-cloud)"></circle><circle
+              cx="1420"
+              cy="470"
+              r="70"
+              fill="url(#ps-cloud)"></circle>
+            <circle cx="1330" cy="500" r="48" fill="url(#ps-cloud)"></circle>
+          </g>
+          <g class="ps-cloud ps-c4" filter="url(#ps-fluff)" opacity="0.85">
+            <circle cx="250" cy="560" r="60" fill="url(#ps-cloud)"></circle><circle
+              cx="340"
+              cy="580"
+              r="48"
+              fill="url(#ps-cloud)"></circle>
+            <circle cx="160" cy="585" r="44" fill="url(#ps-cloud)"></circle>
+          </g>
+
+          <!-- Distant mountains, a lake, and an observatory on the far shore -->
+          <g filter="url(#ps-paint)">
+            <path
+              d="M600 640 L760 540 L860 600 L980 500 L1120 590 L1260 520 L1420 610 L1600 560 V700 H600Z"
+              fill="url(#ps-far)"></path>
+            <path d="M640 660 C 900 640 1200 650 1600 640 V730 H640Z" fill="url(#ps-water)"></path>
+            <path d="M980 650 C 1080 630 1200 628 1320 650 L1330 700 L980 700Z" style="fill:var(--ps-shore)"></path>
+          </g>
+          <g transform="translate(1170 628)">
+            <rect x="-30" y="-6" width="60" height="16" rx="2" style="fill:var(--ps-build)"></rect>
+            <path d="M-24 -6 A 24 24 0 0 1 24 -6Z" style="fill:var(--ps-dome)"></path>
+            <rect x="-3" y="-30" width="6" height="16" style="fill:var(--ps-build)" transform="rotate(30)"></rect>
+            <rect x="40" y="0" width="34" height="10" rx="2" style="fill:var(--ps-build)"></rect>
+            <path d="M43 0 A 14 14 0 0 1 71 0Z" style="fill:var(--ps-dome)"></path>
+            <circle cx="0" cy="4" r="2.2" style="fill:var(--ps-window)"></circle><circle
+              cx="57"
+              cy="5"
+              r="1.8"
+              style="fill:var(--ps-window)"></circle>
+          </g>
+
+          <!-- Cypress trees -->
+          <g style="fill:var(--ps-tree)">
+            <ellipse cx="70" cy="640" rx="30" ry="140"></ellipse><ellipse cx="140" cy="690" rx="22" ry="100"></ellipse>
+            <ellipse cx="1520" cy="660" rx="30" ry="150"></ellipse><ellipse cx="1450" cy="720" rx="20" ry="90"
+            ></ellipse>
+          </g>
+
+          <!-- Foreground hill -->
+          <path
+            d="M0 760 C 220 700 420 690 620 730 C 820 770 1000 800 1200 790 C 1380 782 1500 770 1600 760 V900 H0Z"
+            fill="url(#ps-near)"></path>
+          <ellipse cx="380" cy="830" rx="70" ry="34" style="fill:var(--ps-rock)"></ellipse>
+          <ellipse cx="410" cy="818" rx="40" ry="18" style="fill:var(--ps-rock-hi)" opacity="0.5"></ellipse>
+          <ellipse cx="1100" cy="850" rx="54" ry="24" style="fill:var(--ps-rock)"></ellipse>
+          {
+            flowers.map((f) => (
+              <circle cx={f.x.toFixed(1)} cy={f.y.toFixed(1)} r={f.r.toFixed(1)} fill={f.c} opacity="0.85" />
+            ))
+          }
+
+          <!-- The explorer: a small astronaut with a backpack -->
+          <g class="ps-explorer" transform="translate(520 690)">
+            <ellipse cx="0" cy="66" rx="34" ry="7" fill="#000" opacity="0.18"></ellipse>
+            <rect x="-30" y="-6" width="22" height="40" rx="9" style="fill:var(--ps-pack)"></rect>
+            <rect x="-20" y="0" width="40" height="46" rx="16" style="fill:var(--ps-suit)"></rect>
+            <rect x="-15" y="40" width="12" height="24" rx="5" style="fill:var(--ps-suit-shade)"></rect>
+            <rect x="3" y="40" width="12" height="24" rx="5" style="fill:var(--ps-suit-shade)"></rect>
+            <rect x="-17" y="60" width="16" height="8" rx="4" style="fill:var(--ps-boot)"></rect>
+            <rect x="1" y="60" width="16" height="8" rx="4" style="fill:var(--ps-boot)"></rect>
+            <rect x="-6" y="12" width="12" height="8" rx="2" style="fill:var(--ps-badge)"></rect>
+            <circle cx="0" cy="-22" r="25" style="fill:var(--ps-helmet)"></circle>
+            <path d="M-15 -26 Q 0 -40 17 -26 Q 18 -10 0 -8 Q -17 -10 -15 -26Z" style="fill:var(--ps-visor)"></path>
+            <path
+              d="M-8 -28 Q -2 -34 6 -32"
+              stroke="#fff"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              fill="none"
+              opacity="0.8"></path>
+            <rect x="18" y="8" width="10" height="26" rx="5" style="fill:var(--ps-suit)" transform="rotate(-24 23 8)"
+            ></rect>
+          </g>
+
+          <rect width="1600" height="900" filter="url(#ps-grain)" opacity="0.06"></rect>
+        </svg>
+        <div class="nl-path-fade" aria-hidden="true"></div>
+        <span class="nl-m-planet" aria-hidden="true"></span>
+        <svg class="nl-trail nl-trail-m" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            class="trail-dots"
+            d="M15 84 C 30 86 52 86 62 82 S 44 66 38 63 S 56 47 62 44 S 46 28 38 24"
+            pathLength="1"></path>
+          <path
+            class="trail-glow"
+            d="M15 84 C 30 86 52 86 62 82 S 44 66 38 63 S 56 47 62 44 S 46 28 38 24"
+            pathLength="1"></path>
+        </svg>
+        <svg class="nl-trail nl-trail-d" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            class="trail-dots"
+            d="M33 79 C 38 80 42 77 47 75 S 52 58 56 53 S 64 40 69 35 S 78 22 82 17"
+            pathLength="1"></path>
+          <path
+            class="trail-glow"
+            d="M33 79 C 38 80 42 77 47 75 S 52 58 56 53 S 64 40 69 35 S 78 22 82 17"
+            pathLength="1"></path>
+        </svg>
+
+        <ol class="nl-steps">
+          {
+            steps.map((s, i) => (
+              <li class={`nl-step nl-step-${i + 1}`}>
+                <a
+                  href={s.href}
+                  {...(s.ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  class="nl-step-card"
+                  data-tilt
+                >
+                  <span class="nl-step-plate" aria-hidden="true" />
+                  <span class="nl-step-icon">
+                    <s.Icon class="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <span class="nl-step-body min-w-0">
+                    <span class="nl-step-n">Step {s.n}</span>
+                    <span class="nl-step-title">{s.title}</span>
+                    <span class="nl-step-note">{s.note}</span>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
     </div>
   </div>
 </section>
@@ -396,12 +413,14 @@ const flowers = Array.from({ length: 70 }, () => ({
     max-width: 92rem;
     margin: 0 auto;
     border-radius: 1.75rem;
-    min-height: 40rem;
+    /* Matches the top of the scene's sky so there is no seam above the stage on phones. */
+    background: var(--ps-sky1);
     box-shadow: 0 30px 80px -40px rgb(20 40 90 / 0.45);
   }
   .nl-path-scene {
     position: absolute;
     inset: 0;
+    z-index: -1;
     width: 100%;
     height: 100%;
     pointer-events: none;
@@ -409,20 +428,16 @@ const flowers = Array.from({ length: 70 }, () => ({
   .nl-path-fade {
     position: absolute;
     inset: 0;
+    z-index: -1;
     pointer-events: none;
     background: linear-gradient(90deg, color-mix(in srgb, var(--ps-sky1) 35%, transparent), transparent 45%);
   }
   .nl-path-inner {
     position: relative;
     z-index: 1;
-    min-height: 40rem;
-    padding: 2.5rem 1.5rem 2rem;
+    padding: 2.25rem 1.25rem 0;
   }
   @media (min-width: 1024px) {
-    .nl-path-inner {
-      min-height: 44rem;
-      padding: 4.5rem 4rem;
-    }
     .nl-path-frame {
       min-height: 44rem;
     }
@@ -540,23 +555,99 @@ const flowers = Array.from({ length: 70 }, () => ({
     transform: scale(1.08);
   }
 
-  /* Steps: a vertical trail on phones, floating cards on a winding path on desktop. */
+  /* The stage holds the scene, the trail and the cards.
+     Phones: a tall frame under the copy, cards zig-zag up from the explorer.
+     Desktop: it fills the whole hero and the cards climb to the right. */
+  .nl-stage {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    min-height: 27rem;
+    margin: 1.5rem -1.25rem 0;
+  }
   .nl-trail {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .nl-trail-d {
     display: none;
   }
+  .nl-trail path {
+    fill: none;
+    stroke: var(--ps-trail);
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .trail-dots {
+    stroke-width: 3;
+    stroke-dasharray: 0.012 0.012;
+    opacity: 0.55;
+  }
+  .trail-glow {
+    stroke-width: 2.5;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    filter: drop-shadow(0 0 6px var(--ps-trail));
+    transition: stroke-dashoffset 2.4s cubic-bezier(0.4, 0, 0.2, 1) 0.4s;
+  }
+  .nl-path.is-in .trail-glow {
+    stroke-dashoffset: 0;
+  }
+  /* The planet sits off-frame on narrow screens, so phones get a small one. */
+  .nl-m-planet {
+    position: absolute;
+    right: 7%;
+    top: 3%;
+    width: 3.4rem;
+    height: 3.4rem;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 30%, var(--ps-planet1), var(--ps-planet2));
+    box-shadow: 0 0 30px 6px color-mix(in srgb, var(--ps-halo) 45%, transparent);
+    pointer-events: none;
+  }
+  .nl-m-planet::after {
+    content: '';
+    position: absolute;
+    left: -45%;
+    top: 38%;
+    width: 190%;
+    height: 26%;
+    border: 3px solid var(--ps-ring);
+    border-radius: 50%;
+    transform: rotate(-16deg);
+  }
   .nl-steps {
-    position: relative;
-    margin-top: 2.25rem;
-    display: grid;
-    gap: 0.75rem;
-    padding-left: 1.25rem;
-    border-left: 2px dashed var(--ps-trail);
-    max-width: 24rem;
+    margin: 0;
+    padding: 0;
   }
   /* Perspective on each item (not the list): perspective on the list would
-     become the containing block for the absolutely placed desktop cards. */
+     become the containing block for the absolutely placed cards. */
   .nl-step {
+    position: absolute;
+    width: 62%;
     perspective: 900px;
+    animation: bob 6s ease-in-out infinite;
+  }
+  .nl-step-1 {
+    left: 33%;
+    top: 74%;
+  }
+  .nl-step-2 {
+    left: 5%;
+    top: 54%;
+    animation-delay: -1.5s;
+  }
+  .nl-step-3 {
+    left: 33%;
+    top: 34%;
+    animation-delay: -3s;
+  }
+  .nl-step-4 {
+    left: 5%;
+    top: 14%;
+    animation-delay: -4.5s;
   }
   .nl-step-card {
     position: relative;
@@ -564,9 +655,9 @@ const flowers = Array.from({ length: 70 }, () => ({
     transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
     display: flex;
     align-items: center;
-    gap: 0.85rem;
-    padding: 0.85rem 1rem;
-    border-radius: 1rem;
+    gap: 0.6rem;
+    padding: 0.6rem 0.7rem;
+    border-radius: 0.85rem;
     background: var(--ps-card);
     border: 1px solid var(--ps-card-border);
     color: var(--ps-ink);
@@ -584,8 +675,8 @@ const flowers = Array.from({ length: 70 }, () => ({
   /* A glowing plate behind each card gives it physical depth. */
   .nl-step-plate {
     position: absolute;
-    inset: 6px -6px -8px 6px;
-    border-radius: 1rem;
+    inset: 5px -5px -6px 5px;
+    border-radius: 0.85rem;
     background: linear-gradient(135deg, color-mix(in srgb, var(--ps-ring) 55%, transparent), rgb(123 92 255 / 0.45));
     transform: translateZ(-26px);
     filter: blur(0.5px);
@@ -600,8 +691,8 @@ const flowers = Array.from({ length: 70 }, () => ({
     box-shadow: 0 8px 18px -6px rgb(0 0 0 / 0.45);
     display: inline-flex;
     flex: none;
-    height: 2.2rem;
-    width: 2.2rem;
+    height: 1.9rem;
+    width: 1.9rem;
     align-items: center;
     justify-content: center;
     border-radius: 9999px;
@@ -616,7 +707,7 @@ const flowers = Array.from({ length: 70 }, () => ({
   }
   .nl-step-n {
     display: block;
-    font-size: 0.68rem;
+    font-size: 0.6rem;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -624,58 +715,97 @@ const flowers = Array.from({ length: 70 }, () => ({
   }
   .nl-step-title {
     display: block;
-    font-size: 0.98rem;
+    font-size: 0.85rem;
     font-weight: 700;
-    line-height: 1.25;
+    line-height: 1.2;
   }
   .nl-step-note {
     display: block;
-    margin-top: 0.15rem;
-    font-size: 0.8rem;
+    margin-top: 0.1rem;
+    font-size: 0.7rem;
+    line-height: 1.3;
     color: var(--ps-ink-soft);
   }
-  @media (min-width: 1024px) {
-    .nl-trail {
-      display: block;
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
+  @media (min-width: 480px) {
+    .nl-stage {
+      aspect-ratio: 4 / 4.2;
     }
-    .nl-trail path {
-      fill: none;
-      stroke: var(--ps-trail);
-      stroke-linecap: round;
-      vector-effect: non-scaling-stroke;
+    .nl-step-title {
+      font-size: 0.95rem;
     }
-    .trail-dots {
-      stroke-width: 3;
-      stroke-dasharray: 0.012 0.012;
-      opacity: 0.55;
+    .nl-step-note {
+      font-size: 0.78rem;
     }
-    .trail-glow {
-      stroke-width: 2.5;
-      stroke-dasharray: 1;
-      stroke-dashoffset: 1;
-      filter: drop-shadow(0 0 6px var(--ps-trail));
-      transition: stroke-dashoffset 2.4s cubic-bezier(0.4, 0, 0.2, 1) 0.4s;
+  }
+  @media (min-width: 640px) {
+    .nl-m-planet {
+      display: none;
     }
-    .nl-path.is-in .trail-glow {
-      stroke-dashoffset: 0;
-    }
-    .nl-steps {
-      position: static;
-      margin: 0;
-      padding: 0;
-      border: 0;
-      max-width: none;
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .nl-stage {
+      aspect-ratio: 16 / 12;
+      margin-inline: -1.25rem;
     }
     .nl-step {
+      width: 46%;
+    }
+    .nl-step-1 {
+      left: 40%;
+    }
+    .nl-step-3 {
+      left: 40%;
+    }
+    .nl-step-2,
+    .nl-step-4 {
+      left: 12%;
+    }
+  }
+  @media (min-width: 1024px) {
+    .nl-path-inner {
+      min-height: 44rem;
+      padding: 4.5rem 4rem;
+      position: static;
+    }
+    .nl-path-copy {
+      position: relative;
+      z-index: 1;
+    }
+    .nl-stage {
       position: absolute;
+      inset: 0;
+      aspect-ratio: auto;
+      min-height: 0;
+      margin: 0;
+    }
+    .nl-m-planet,
+    .nl-trail-m {
+      display: none;
+    }
+    .nl-trail-d {
+      display: block;
+    }
+    .nl-step {
       transform: translate(-50%, -50%);
       width: 15.5rem;
-      animation: bob 6s ease-in-out infinite;
+    }
+    .nl-step-card {
+      gap: 0.85rem;
+      padding: 0.85rem 1rem;
+      border-radius: 1rem;
+    }
+    .nl-step-icon {
+      height: 2.2rem;
+      width: 2.2rem;
+    }
+    .nl-step-n {
+      font-size: 0.68rem;
+    }
+    .nl-step-title {
+      font-size: 0.98rem;
+    }
+    .nl-step-note {
+      font-size: 0.8rem;
     }
     .nl-step-1 {
       left: 47%;
@@ -684,17 +814,14 @@ const flowers = Array.from({ length: 70 }, () => ({
     .nl-step-2 {
       left: 56%;
       top: 53%;
-      animation-delay: -1.5s;
     }
     .nl-step-3 {
       left: 69%;
       top: 35%;
-      animation-delay: -3s;
     }
     .nl-step-4 {
       left: 82%;
       top: 17%;
-      animation-delay: -4.5s;
     }
   }
   @keyframes bob {

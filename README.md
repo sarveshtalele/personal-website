@@ -26,7 +26,7 @@ file, open a pull request, merge it, and the site updates itself about two minut
 1. [The 30-second version](#the-30-second-version)
 2. [Publish a new newsletter article](#1-publish-a-new-newsletter-article)
 3. [Covers: what readers and LinkedIn see](#2-covers-what-readers-and-linkedin-see)
-4. [Images inside an article](#3-images-inside-an-article)
+4. [Add an article with images (step by step)](#3-add-an-article-with-images-step-by-step)
 5. [Drafts, edits and taking an article down](#4-drafts-edits-and-taking-an-article-down)
 6. [Add a note to your reading list](#5-add-a-note-to-your-reading-list)
 7. [Update products, podcasts and your profile](#6-update-products-podcasts-and-your-profile)
@@ -120,15 +120,81 @@ the article title, its first tag as the topic, and "Sarvesh's AI Newsletter".
 
 ---
 
-## 3. Images inside an article
+## 3. Add an article with images (step by step)
 
-1. Switch to your article's branch (the branch menu at the top-left of the file list), open the article's folder.
-2. **Add file → Upload files**, drag your images in, and name the folder by uploading them as `images/...`. Commit to
-   the same branch, so they join the same pull request.
-3. In the article text, add an image like this: `![What the image shows](./images/screenshot-1.png)`.
+Every article is **one folder**. The text lives in `index.md`, and its pictures live in an `images/` folder right
+next to it:
 
-The automatic check fails if an image the article mentions is missing, so you can't publish a broken image by
-accident. Images are resized and compressed for you.
+```
+content/newsletter/
+└── claude-code-hooks-explained/        ← folder name = the web address
+    ├── index.md                        ← the article (frontmatter + text)
+    └── images/
+        ├── hooks-flow.png              ← pictures used inside the article
+        └── settings-screen.png
+```
+
+### On github.com (no install needed)
+
+**A. Create the article and its branch**
+
+1. Open [`content/newsletter/`](content/newsletter) → **Add file → Create new file**.
+2. Type `claude-code-hooks-explained/index.md` as the name (use your own article name; lowercase words with dashes).
+3. Paste the frontmatter from [section 1](#1-publish-a-new-newsletter-article) and write the article.
+4. Click **Commit changes…** → choose **"Create a new branch for this commit and start a pull request"** → note the
+   branch name GitHub suggests (e.g. `sarveshtalele-patch-1`) → **Propose changes**. Don't merge yet.
+
+**B. Upload the images to the same branch**
+
+5. At the top-left of the file list, open the **branch menu** and pick the branch from step 4.
+6. Go to `content/newsletter/claude-code-hooks-explained/`.
+7. Click **Add file → Upload files**.
+8. On your computer, put the pictures in a folder called `images`, then drag that **whole folder** onto the upload
+   page. GitHub keeps the folder, so the files land in `images/`. (If your browser won't drag folders, upload the
+   pictures straight into the article folder instead and link them as `./hooks-flow.png` without `images/`.)
+9. Click **Commit changes**, making sure it says **"Commit directly to the `sarveshtalele-patch-1` branch"** (your
+   branch, not `main`). The images now join the same pull request.
+
+**C. Put the images in the text**
+
+10. Open `index.md` on the same branch → pencil icon → add each image where it belongs:
+
+    ```md
+    ![The hook runs before every tool call](./images/hooks-flow.png)
+
+    Some text about the picture...
+
+    ![Where to turn hooks on in settings](./images/settings-screen.png)
+    ```
+
+    The words inside `[ ]` describe the picture for screen readers and Google; write what it shows, in a few words.
+
+11. Commit to the same branch.
+
+**D. Approve and publish**
+
+12. Open the pull request (the **Pull requests** tab). Under **Files changed** you'll see `index.md` and every image.
+13. When the check **"Lint, type-check, validate content, build"** is green, click **Merge pull request**. The article
+    and its images are live about two minutes later.
+
+### Image tips
+
+| Question         | Answer                                                                                                                                  |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| What formats?    | `.png`, `.jpg`, `.jpeg`, `.webp`, `.gif` (`.svg` for diagrams).                                                                         |
+| How big?         | Anything is fine; the site resizes and compresses them. Screenshots look best at 1200–2000 px wide. Keep each file under about 5 MB.    |
+| File names?      | Lowercase, no spaces: `hooks-flow.png`, not `Hooks Flow (1).PNG`. The name in the text must match the file exactly, including capitals. |
+| Captions?        | Put a line of text in _italics_ right under the image: `*Hooks run before and after every tool call.*`                                  |
+| A cover image?   | Not needed: one is generated (section 2). For your own, add `cover: ./images/my-cover.png` and `coverAlt:` to the frontmatter.          |
+| Forgot an image? | The check goes red with `image not found → ./images/name.png`. Upload it to the same branch and the check reruns.                       |
+
+### Bringing an article from elsewhere (Medium, LinkedIn, Notion, Google Docs)
+
+1. Export or copy it as Markdown (Notion: _Export → Markdown_; Google Docs: _File → Download → Markdown_).
+2. Create the folder and `index.md` as above, paste the text under the frontmatter, and delete any `# Title` line at
+   the top (the page already shows the title).
+3. Download its images, upload them to `images/`, and change each image link to `./images/<file-name>`.
+4. If it was first published on Medium, add `canonical: https://medium.com/...` so Google credits the original.
 
 ---
 
