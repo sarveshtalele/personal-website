@@ -15,13 +15,17 @@ import MissionScene from '@components/MissionScene.astro';
 import MissionHUD from '@components/MissionHUD.astro';
 import PodcastCard from '@components/PodcastCard.astro';
 import FollowLinkedIn from '@components/FollowLinkedIn.astro';
-import { getIssues, getProjectSettings, getAppearances } from '@lib/content';
+import { getIssues, getProjectSettings, getAppearances, getNotes } from '@lib/content';
+import NoteCard from '@components/newsletter/NoteCard.astro';
+import { ArrowRight } from '@lucide/astro';
 import { getGithubStats } from '@lib/github';
 import { minutesRead } from '@lib/newsletter';
 import { byDateDesc } from '@utils/format';
 
 const settings = await getProjectSettings();
 const appearances = await getAppearances();
+// Newest reading-list note, shown under the latest articles.
+const [latestNote] = (await getNotes()).items;
 const gh = await getGithubStats();
 const allArticles = await getIssues();
 const posts = allArticles.slice(0, 3);
@@ -142,6 +146,17 @@ const eyebrow = (id: string) => `Sector ${n(id)} · ${ch(id).label}`;
                 </div>
               ))}
             </div>
+            {latestNote && (
+              <div class="mt-12" data-reveal>
+                <div class="mb-4 flex items-end justify-between gap-4">
+                  <h3 class="text-lg font-semibold text-fg">From my notes</h3>
+                  <a href="/newsletter/notes" class="link-arrow text-sm font-semibold">
+                    All notes <ArrowRight class="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </div>
+                <NoteCard note={latestNote} wide />
+              </div>
+            )}
           </Section>
         )
       }

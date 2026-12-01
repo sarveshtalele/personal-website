@@ -946,6 +946,41 @@ const clouds: { cls: string; c: [number, number, number][] }[] = [
       top: 17%;
     }
   }
+  /* Small laptops (1024–1365 px): a narrower copy column and the trail cards
+     nudged right and slightly smaller, so the buttons never meet the cards. */
+  @media (min-width: 1024px) and (max-width: 1365px) {
+    .nl-path-inner {
+      padding: 4rem 2.75rem;
+    }
+    .nl-path-copy {
+      max-width: 26rem;
+    }
+    .nl-path-title {
+      font-size: clamp(2.4rem, 4vw, 3.25rem);
+    }
+    .nl-step {
+      width: 13.25rem;
+    }
+    .nl-step-card {
+      padding: 0.75rem 0.85rem;
+    }
+    .nl-step-1 {
+      left: 60%;
+      top: 82%;
+    }
+    .nl-step-2 {
+      left: 67%;
+      top: 61%;
+    }
+    .nl-step-3 {
+      left: 76%;
+      top: 40%;
+    }
+    .nl-step-4 {
+      left: 86%;
+      top: 19%;
+    }
+  }
   @keyframes bob {
     50% {
       translate: 0 -8px;

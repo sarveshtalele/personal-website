@@ -71,21 +71,21 @@ Node 24 (see `.nvmrc`; minimum 22.23.4), pnpm 11.
 
 ## Where things live
 
-| Want to change…                                                                          | Edit                                                                                |
-| ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Name, headline, hero label, quote, socials, skills, education, achievements, About story | `content/profile/sarvesh.md`                                                        |
-| Dashboard impact tiles and highlights                                                    | `content/dashboard/metrics.md`                                                      |
-| Pinned / hidden repos, category filters, repo description overrides                      | `content/project-settings/projects.md`                                              |
-| Newsletter articles (tag `Claude` → also on `/newsletter/claude`)                        | `content/newsletter/<slug>/index.md` + `images/` (owner guide: `HOW-TO-PUBLISH.md`) |
-| Newsletter products (Topmate)                                                            | `content/products/products.md`                                                      |
-| About page intro, highlights, recognition                                                | `content/profile/sarvesh.md` → `about:`                                             |
-| Notes (reading list on `/newsletter/notes`)                                              | `content/notes/notes.md`                                                            |
-| Podcasts and talks (YouTube ID)                                                          | `content/media/appearances.md`                                                      |
-| Jobs                                                                                     | `content/experience/*.md`                                                           |
-| Certifications (badge + verify link)                                                     | `content/certifications/*.md`                                                       |
-| Papers                                                                                   | `content/publications/*.md`                                                         |
-| Optional project case studies (`/projects/<id>`)                                         | `content/projects/*.mdx`                                                            |
-| Nav links, analytics ID, Giscus                                                          | `src/lib/site.ts`                                                                   |
+| Want to change…                                                                           | Edit                                                                                |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Name, headline, hero label, quote, socials, skills, education, achievements, About story  | `content/profile/sarvesh.md`                                                        |
+| Dashboard impact tiles and highlights                                                     | `content/dashboard/metrics.md`                                                      |
+| Pinned / hidden repos, category filters, repo description overrides                       | `content/project-settings/projects.md`                                              |
+| Newsletter articles (tag `Claude` → also on `/newsletter/claude`)                         | `content/newsletter/<slug>/index.md` + `images/` (owner guide: `HOW-TO-PUBLISH.md`) |
+| Newsletter products (Topmate)                                                             | `content/products/products.md`                                                      |
+| About page intro, highlights, recognition                                                 | `content/profile/sarvesh.md` → `about:`                                             |
+| Notes (reading list on `/newsletter/notes`; newest one on the homepage; optional `image`) | `content/notes/notes.md` + `public/images/notes/`                                   |
+| Podcasts and talks (YouTube ID)                                                           | `content/media/appearances.md`                                                      |
+| Jobs                                                                                      | `content/experience/*.md`                                                           |
+| Certifications (badge + verify link)                                                      | `content/certifications/*.md`                                                       |
+| Papers                                                                                    | `content/publications/*.md`                                                         |
+| Optional project case studies (`/projects/<id>`)                                          | `content/projects/*.mdx`                                                            |
+| Nav links, analytics ID, Giscus                                                           | `src/lib/site.ts`                                                                   |
 
 Owner-facing guides: `README.md` (the full step-by-step guide), `HOW-TO-PUBLISH.md`, `content/README.md`,
 `docs/UPDATING.md`. Claude Prep (mock exam, question bank, PDFs) was removed; `/claude/*` redirects to `/newsletter/claude` (the Claude articles tab). The newsletter home shows articles only (no reading-list notes).

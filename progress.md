@@ -185,3 +185,5 @@ Format: `[YYYY-MM-DD HH:MM UTC] TYPE — note` where TYPE is PLAN, DECISION, ACT
 [2026-11-29 16:08 UTC] DONE — Removed the MIG Welding (8-axis KUKA) certification (content/certifications/kuka-robot-welding.md) at the owner's request; the CEMS job on Experience is unchanged.
 
 [2026-11-29 16:13 UTC] DONE — Removed both CEMS traineeships (industrial robotics, NX11/Teamcenter) from Experience at the owner's request; TCS is now the only role.
+
+[2026-12-01 16:48 UTC] DONE — Notes: optional thumbnail (image/imageAlt) on notes; added my freeCodeCamp article "Learn the AI SDLC – The Complete Guide to Building Agent Skills" with its cover (public/images/notes, 53 KB WebP); newest note shown on the homepage as a wide card ("From my notes"); thumbnail notes render wide on the Notes tab. Fixed newsletter hero overlap at 1024–1365 px (Podcast button vs step cards). Build + SEO gate green, audit clean.
