@@ -187,3 +187,4 @@ Format: `[YYYY-MM-DD HH:MM UTC] TYPE — note` where TYPE is PLAN, DECISION, ACT
 [2026-11-29 16:13 UTC] DONE — Removed both CEMS traineeships (industrial robotics, NX11/Teamcenter) from Experience at the owner's request; TCS is now the only role.
 
 [2026-12-01 16:48 UTC] DONE — Notes: optional thumbnail (image/imageAlt) on notes; added my freeCodeCamp article "Learn the AI SDLC – The Complete Guide to Building Agent Skills" with its cover (public/images/notes, 53 KB WebP); newest note shown on the homepage as a wide card ("From my notes"); thumbnail notes render wide on the Notes tab. Fixed newsletter hero overlap at 1024–1365 px (Podcast button vs step cards). Build + SEO gate green, audit clean.
+[2026-12-01 16:51 UTC] ISSUE — CI audit failed on a new critical advisory in cross-spawn 7.0.x (GHSA-ghv9-86vm-4v8m, dev-only via eslint); not caused by this PR. ACTION — pnpm override cross-spawn >=7.1.0 <8 (resolves to 7.1.2); pnpm audit --audit-level high passes.
