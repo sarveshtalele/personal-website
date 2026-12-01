@@ -229,8 +229,9 @@ After importing, tidy the `tags:` so they match your topics, and add `seoTitle:`
 
 ## 5. Add a note to your reading list
 
-Notes are links to other people's articles, papers or talks that you found useful. They show on the newsletter's
-**Notes** tab and in "From my reading list" on the newsletter home.
+Notes are links to articles, papers or talks worth reading (yours on other sites, like freeCodeCamp, or other
+people's). They show on the newsletter's **Notes** tab, and the newest one also appears under "From my notes" on the
+homepage.
 
 Open [`content/notes/notes.md`](content/notes/notes.md), click the pencil icon, and add an item **at the top** of
 `items:` (keep the two-space indentation):
@@ -243,7 +244,13 @@ Open [`content/notes/notes.md`](content/notes/notes.md), click the pencil icon, 
   added: 2026-12-05
   note: The clearest explanation of when you need an agent and when a simple workflow is enough.
   topics: [Agents, Claude]
+  # optional thumbnail (16:9 works best): upload it to public/images/notes/
+  image: /images/notes/building-effective-agents.webp
+  imageAlt: Cover of the Building effective agents article
 ```
+
+A note with an `image` gets a thumbnail and is shown as a wide card at the top of the Notes tab. Keep the image
+under 300 KB (WebP or JPG, about 1200 × 675).
 
 Commit to a new branch, open the pull request, merge.
 

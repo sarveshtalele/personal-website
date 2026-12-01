@@ -3,3 +3,4 @@ allowBuilds:
 
 overrides:
   yaml@<2.8.3: ">=2.8.3"
+  cross-spawn@>=7.0.0 <7.1.0: ">=7.1.0 <8"

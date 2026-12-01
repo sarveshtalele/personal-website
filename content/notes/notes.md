@@ -8,11 +8,23 @@
 #   author  who wrote it (optional)
 #   added   the date you added it, YYYY-MM-DD
 #   note    one line on why it's worth reading
-#   topics  [Claude, Agents, ...] (become filters, optional)
+#   topics  [Claude, Agents, ...] (optional)
+#   image   thumbnail in public/, e.g. /images/notes/my-article.webp (optional, 16:9)
+#   imageAlt  what the thumbnail shows (optional)
+# The newest note (by `added`) is also shown on the homepage, under the latest articles.
 # ─────────────────────────────────────────────────────────────────────────────
 title: Notes
 intro: My reading list. Articles, papers and talks I keep coming back to, each with a line on why it's worth your time.
 items:
+  - title: Learn the AI SDLC – The Complete Guide to Building Agent Skills
+    url: https://www.freecodecamp.org/news/learn-the-ai-sdlc-the-complete-guide-to-building-agent-skills/
+    source: freeCodeCamp
+    author: Sarvesh Talele
+    added: 2026-12-01
+    note: My complete guide to building Agent Skills, from a single SKILL.md to tested, secure skills your whole team can reuse.
+    topics: [Agent Skills, AI SDLC, Claude]
+    image: /images/notes/learn-the-ai-sdlc-agent-skills.webp
+    imageAlt: 'Cover of the freeCodeCamp article "Learn the AI SDLC – The Complete Guide to Building Agent Skills" by Sarvesh Talele'
   - title: Effective harnesses for long-running agents
     url: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
     source: Anthropic Engineering

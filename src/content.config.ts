@@ -251,6 +251,12 @@ const notes = defineCollection({
           added: z.coerce.date(),
           note: z.string().default(''),
           topics: z.array(z.string()).default([]),
+          /** Optional thumbnail in public/, e.g. /images/notes/my-article.webp (16:9 works best). */
+          image: z
+            .string()
+            .regex(/^\/[^\s]+$/, 'image must be a path in public/, starting with /')
+            .optional(),
+          imageAlt: z.string().optional(),
         }),
       )
       .default([]),

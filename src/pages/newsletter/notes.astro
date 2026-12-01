@@ -30,6 +30,7 @@ const notes = await getNotes();
         description: n.note,
         ...(n.author && { author: { '@type': 'Person', name: n.author } }),
         publisher: { '@type': 'Organization', name: n.source },
+        ...(n.image && { image: `${SITE.url}${n.image}` }),
         keywords: n.topics.join(', '),
       },
     })),
@@ -45,8 +46,8 @@ const notes = await getNotes();
       ) : (
         <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {notes.items.map((n, i) => (
-            <div data-reveal class={`reveal-i-${(i % 3) + 1}`}>
-              <NoteCard note={n} />
+            <div data-reveal class:list={[`reveal-i-${(i % 3) + 1}`, n.image && 'sm:col-span-2 lg:col-span-3']}>
+              <NoteCard note={n} wide={!!n.image} />
             </div>
           ))}
         </div>
